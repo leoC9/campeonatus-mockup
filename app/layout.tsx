@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Eternacamp",
+  title: "Campeonatus",
   description: "Eternatus Card House — eventos, inscrição e standings",
 };
 

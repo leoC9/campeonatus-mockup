@@ -9,7 +9,7 @@ type SidebarItem = string | { label: string; href?: string }
 function Sidebar({
   items,
   active,
-  title = "Eternacamp",
+  title = "Campeonatus",
   footer,
   className,
 }: {

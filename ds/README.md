@@ -1,4 +1,4 @@
-Sistema visual da Eternatus Card House e do Eternacamp — o site da loja, a inscrição por link, a tabela pública e o backoffice do balcão. Creme quente como chão, azul-marinho como estrutura, bordô e dourado como acentos tirados do próprio logo.
+Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a inscrição por link, a tabela pública e o backoffice do balcão. Creme quente como chão, azul-marinho como estrutura, bordô e dourado como acentos tirados do próprio logo.
 
 ## Marca
 

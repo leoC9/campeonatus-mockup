@@ -1,4 +1,4 @@
-# DESIGN.md — Eternacamp (Eternatus Card House)
+# DESIGN.md — Campeonatus (Eternatus Card House)
 
 > Brief de design do projeto. O livro da marca completo (tom de voz, cor, controles, layout) está em
 > [`ds/README.md`](ds/README.md); os valores que o código usa estão em `app/globals.css`.
@@ -12,7 +12,7 @@
 - **Conteúdo real:** nomes de eventos, formatos e preços da loja. Nada de métrica ou depoimento inventado.
 
 ## 2. Design Read e superfícies
-Lendo assim: o sistema do Eternacamp para lojistas e jogadores de TCG, linguagem de balcão de loja (creme quente, azul-marinho de estrutura, bordô e dourado do logo), em Next 16, Tailwind v4 e shadcn/Radix.
+Lendo assim: o sistema do Campeonatus para lojistas e jogadores de TCG, linguagem de balcão de loja (creme quente, azul-marinho de estrutura, bordô e dourado do logo), em Next 16, Tailwind v4 e shadcn/Radix.
 
 | Superfície | Tipo | V | M | D |
 |---|---|---|---|---|
@@ -70,6 +70,7 @@ Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `d
 - **2026-10-28 · Estilo `ui` (14px/20px) na escala.** Tabela, sidebar, toggle e cartão de progresso usavam `text-[14px]` solto, fora da escala. Virou o estilo `type-ui`, documentado em `ds/tokens.json`. Botões passaram a usar `type-body`/`type-small` em vez de 15px/13px soltos.
 - **2026-10-28 · Segmentos com 44px no celular.** `Toggle`/`Segmented` tinham 36px, abaixo do alvo de toque, nos filtros da vitrine pública. Ficam 44px abaixo de `md` e 36px no desktop.
 - **2026-10-28 · Quebra de linha.** Títulos do `Hero`, `SectionHeading` e `CardTitle` com `text-balance`; textos de apoio com `text-pretty`. O hero deixava "quinta-feira." sozinho na 2ª linha.
+- **2026-12-09 · Nome do produto: Campeonatus.** O app passou a se chamar Campeonatus, no lugar de Eternacamp. Mudaram o título da página, o título padrão da `Sidebar`, o exemplo do estilo `display` em `ds/tokens.json` e as URLs de exemplo do `CopyLinkField`. A loja continua Eternatus Card House.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42
