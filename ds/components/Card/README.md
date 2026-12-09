@@ -4,4 +4,5 @@ Cartão `card` sobre `cream`: borda `line`, `radius-lg` e no máximo `shadow-car
 
 - Padding `space-4` no celular e `space-5` no desktop — já vem no componente.
 - `asChild` troca o elemento raiz (por exemplo, `<article>`), como o `EventCard` faz.
+- `CardTitle` longo sem espaço (nome de campeonato, nick) quebra a linha dentro do cartão.
 - Para evento da vitrine use `EventCard`; `Card` é a base para os demais cartões.

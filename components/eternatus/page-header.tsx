@@ -40,7 +40,7 @@ function PageHeader({
       <div className="flex min-w-0 flex-col gap-2">
         {eyebrow ? <Eyebrow tone="muted">{eyebrow}</Eyebrow> : null}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h1 className="m-0 type-h1 text-balance text-ink">{title}</h1>
+          <h1 className="m-0 type-h1 text-balance wrap-anywhere text-ink">{title}</h1>
           {status ? <Badge tone={statusTone}>{status}</Badge> : null}
         </div>
         {meta?.length ? (

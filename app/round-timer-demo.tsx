@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -27,6 +27,8 @@ export function RoundTimerDemo({
   const [started, setRunning] = useState(initialRunning)
   const [adjusting, setAdjusting] = useState(false)
   const [minutes, setMinutes] = useState(Math.ceil(initial / 60))
+  // O Dialog é controlado e não tem Trigger: guarda quem abriu para devolver o foco ao fechar.
+  const opener = useRef<HTMLElement | null>(null)
   const running = started && seconds > 0 && !adjusting
 
   useEffect(() => {
@@ -36,6 +38,10 @@ export function RoundTimerDemo({
   }, [running])
 
   function openAdjust() {
+    opener.current = document.activeElement as HTMLElement | null
+    // O diálogo promete que o relógio fica pausado até a pessoa iniciar de novo, saia ela por
+    // Salvar, Cancelar ou Esc.
+    setRunning(false)
     setMinutes(Math.ceil(seconds / 60))
     setAdjusting(true)
   }
@@ -51,7 +57,13 @@ export function RoundTimerDemo({
         onAdjust={openAdjust}
       />
       <Dialog open={adjusting} onOpenChange={setAdjusting}>
-        <DialogContent showCloseButton={false}>
+        <DialogContent
+          showCloseButton={false}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault()
+            opener.current?.focus()
+          }}
+        >
           <DialogHeader>
             <DialogTitle>Ajustar o tempo da rodada</DialogTitle>
             <DialogDescription>

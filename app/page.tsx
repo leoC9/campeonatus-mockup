@@ -187,7 +187,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Público"
             title="Standings"
-            description="Top 3 com troféu e medalhas. Tabela no desktop, uma linha por jogador no celular."
+            description="Top 3 com troféu e medalhas. Tabela no desktop, uma linha por jogador no celular. Crédito só no standings final do backoffice; o público nunca mostra."
           />
           <StandingsTable
             className="hidden md:block"
@@ -295,7 +295,7 @@ export default function Home() {
               Você é o 19º inscrito da Liguinha #24. Chegue até 19h15 para o pagamento no balcão.
             </Alert>
             <Alert tone="warn" title="Late reg até a rodada 2">
-              Quem entrar agora começa com uma derrota na tabela.
+              Quem entrar agora leva derrota em cada rodada já jogada, inclusive a atual.
             </Alert>
             <Alert
               tone="danger"
@@ -417,7 +417,7 @@ export default function Home() {
             <ConfirmDialog
               trigger={<Button variant="secondary">Encerrar rodada</Button>}
               action="encerrar a rodada 3"
-              consequence="As 3 mesas sem resultado contam como empate e a rodada 4 pareia agora. Não dá para reabrir a rodada."
+              consequence="O standings da rodada 3 fica gravado. A rodada 4 só pareia quando você gerar."
               confirmLabel="Encerrar rodada"
             />
           </div>
