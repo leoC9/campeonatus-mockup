@@ -1,4 +1,4 @@
-Botão de ação em outline, do jeito que o Eternacamp usa em todas as telas.
+Botão de ação em outline, do jeito que o Campeonatus usa em todas as telas.
 
 **Você fornece:** `children` (verbo no infinitivo: "Inscrever-se", "Confirmar inscrição"), `onClick`, e opcionalmente `variant`, `size`, `block`, `disabled`.
 

@@ -237,8 +237,8 @@ export default function Home() {
             <div className="flex flex-col gap-4">
               <FileUpload label="Imagem do evento" />
               <FileUpload label="Logo da loja" error="Arquivo com 3,4 MB. O limite é 2 MB." />
-              <CopyLinkField url="https://eternacamp.app/e/liguinha-24/inscricao?src=balcao" active />
-              <CopyLinkField url="https://eternacamp.app/e/glc-08/inscricao" active={false} label="Link do GLC #08" />
+              <CopyLinkField url="https://campeonatus.app/e/liguinha-24/inscricao?src=balcao" active />
+              <CopyLinkField url="https://campeonatus.app/e/glc-08/inscricao" active={false} label="Link do GLC #08" />
             </div>
           </div>
         </section>
