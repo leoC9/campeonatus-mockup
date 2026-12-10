@@ -72,6 +72,7 @@ Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `d
 - **2026-10-28 · Quebra de linha.** Títulos do `Hero`, `SectionHeading` e `CardTitle` com `text-balance`; textos de apoio com `text-pretty`. O hero deixava "quinta-feira." sozinho na 2ª linha.
 - **2026-12-09 · Nome do produto: Campeonatus.** O app passou a se chamar Campeonatus, no lugar de Eternacamp. Mudaram o título da página, o título padrão da `Sidebar`, o exemplo do estilo `display` em `ds/tokens.json` e as URLs de exemplo do `CopyLinkField`. A loja continua Eternatus Card House.
 - **2026-12-09 · Texto longo quebra a linha.** O título do `PageHeader` e o `CardTitle` (e com ele o `EventCard`) vazavam com um nome de campeonato ou nick longo sem espaço. Ganharam `wrap-anywhere`. Na mesma revisão, os textos de exemplo da home passaram a seguir as regras do campeonato: fechar a rodada não pareia a seguinte, late reg conta derrota em cada rodada já jogada, inclusive a atual, e o standings público nunca mostra crédito.
+- **2026-12-09 · Sair no rodapé da Sidebar.** O backoffice precisa de uma ação Sair, e o DS não tinha botão para o navy fora do `Hero`. O `hero-ghost` em `size="sm"` passa a valer também no rodapé da `Sidebar`, abaixo do nome do lojista. Sobre `navy-800`, o texto `on-navy` dá 12,6:1, a borda `on-navy-muted` 7,6:1 e o foco `gold` 4,9:1.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42

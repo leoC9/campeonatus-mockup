@@ -16,7 +16,8 @@ const buttonVariants = cva(
           "border-control-border bg-card text-ink hover:bg-neutral-soft",
         // Ação de linha em tabela ou cartão ("Abrir", "Standings", "Drop").
         link: "h-auto! border-transparent bg-transparent px-1! text-info-ink underline-offset-3 hover:underline",
-        // Só dentro de Hero, sobre navy-950.
+        // hero: só dentro de Hero, sobre navy-950. hero-ghost: no Hero e, em size="sm", no Sair
+        // do rodapé da Sidebar, sobre navy-800.
         hero: "border-gold bg-transparent text-gold hover:bg-gold/12 focus-visible:outline-gold",
         "hero-ghost":
           "border-on-navy-muted bg-transparent text-on-navy hover:bg-on-navy/8 focus-visible:outline-gold",

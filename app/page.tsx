@@ -462,7 +462,14 @@ export default function Home() {
         <Sidebar
           items={["Campeonatos", "Jogadores", "Eventos do site"]}
           active="Campeonatos"
-          footer="Loja Eternatus · lojista"
+          footer={
+            <div className="flex flex-col items-start gap-3">
+              <span>Loja Eternatus · lojista</span>
+              <Button variant="hero-ghost" size="sm">
+                Sair
+              </Button>
+            </div>
+          }
         />
         <div className="flex flex-1 flex-col gap-6 bg-cream p-8">
           <div className="flex items-center justify-between gap-4">
