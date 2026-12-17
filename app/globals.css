@@ -37,6 +37,8 @@
   --danger-ink: #8a2436;
   --neutral-soft: #eae9e5;
   --neutral-ink: #5f5e5a;
+  --ready-soft: #dbe9dd;
+  --ready-ink: #23563a;
 
   /* ── Papéis do shadcn apontando para a marca ─────── */
   --background: var(--cream);
@@ -134,6 +136,8 @@
   --color-danger-ink: var(--danger-ink);
   --color-neutral-soft: var(--neutral-soft);
   --color-neutral-ink: var(--neutral-ink);
+  --color-ready-soft: var(--ready-soft);
+  --color-ready-ink: var(--ready-ink);
 
   /* Tipografia: uma família, Inter */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

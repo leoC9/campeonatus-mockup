@@ -14,6 +14,7 @@ function Segmented({
   value,
   defaultValue,
   onChange,
+  size = "md",
   className,
 }: {
   options: SegmentedOption[]
@@ -22,6 +23,8 @@ function Segmented({
   value?: string
   defaultValue?: string
   onChange?: (value: string) => void
+  /** `sm` fica com 32px no desktop, para alinhar com `Button size="sm"`. No celular, 44px. */
+  size?: "md" | "sm"
   className?: string
 }) {
   const items = options.map((o) =>
@@ -44,7 +47,11 @@ function Segmented({
       className={className}
     >
       {items.map((item) => (
-        <ToggleGroupItem key={item.value} value={item.value}>
+        <ToggleGroupItem
+          key={item.value}
+          value={item.value}
+          className={size === "sm" ? "md:h-7.5 md:type-small md:font-medium" : undefined}
+        >
           {item.label}
         </ToggleGroupItem>
       ))}
