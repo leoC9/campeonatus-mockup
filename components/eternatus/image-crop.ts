@@ -51,13 +51,17 @@ function detectFill(image: HTMLImageElement): ImageCrop["fill"] {
     context.drawImage(image, 0, 0, size, size)
     const { data } = context.getImageData(0, 0, size, size)
     const last = size * size - 1
-    const corners = [0, size - 1, last - size + 1, last].map((i) => data.slice(i * 4, i * 4 + 4))
-    if (corners.every((c) => c[3] < 10)) return "transparent"
-    const [first] = corners
+    const pixel = (i: number) =>
+      Array.from(data.subarray(i * 4, i * 4 + 4)) as [number, number, number, number]
+    const first = pixel(0)
+    const corners = [first, pixel(size - 1), pixel(last - size + 1), pixel(last)]
+    if (corners.every(([, , , alpha]) => alpha < 10)) return "transparent"
+    const [r, g, b] = first
     const same = corners.every(
-      (c) => c[3] > 250 && [0, 1, 2].reduce((sum, i) => sum + Math.abs(c[i] - first[i]), 0) < 40
+      ([cr, cg, cb, alpha]) =>
+        alpha > 250 && Math.abs(cr - r) + Math.abs(cg - g) + Math.abs(cb - b) < 40
     )
-    return same ? [first[0], first[1], first[2]] : "blur"
+    return same ? [r, g, b] : "blur"
   } catch {
     // Imagem de outro domínio sem CORS: o canvas não deixa ler a cor.
     return "blur"
