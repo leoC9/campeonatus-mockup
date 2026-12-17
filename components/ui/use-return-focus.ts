@@ -5,6 +5,14 @@ type AutoFocusHandlers = {
   onCloseAutoFocus?: (event: Event) => void
 }
 
+// A última entrada foi o teclado? O foco inicial de uma janela é dado por script,
+// e aí o `:focus-visible` mostra o contorno até para quem abriu com o mouse.
+let keyboard = false
+if (typeof window !== "undefined") {
+  window.addEventListener("keydown", () => (keyboard = true), true)
+  window.addEventListener("pointerdown", () => (keyboard = false), true)
+}
+
 // O Radix só devolve o foco ao próprio Trigger. Uma janela controlada, sem
 // Trigger, deixaria o foco perdido no body: aqui ela guarda quem estava com o
 // foco ao abrir e devolve ao fechar. O handler de quem usa vem antes e pode
@@ -15,6 +23,11 @@ function useReturnFocus({ onOpenAutoFocus, onCloseAutoFocus }: AutoFocusHandlers
   return {
     onOpenAutoFocus(event: Event) {
       opener.current = document.activeElement
+      const content = event.currentTarget
+      if (!keyboard && content instanceof HTMLElement) {
+        content.dataset.pointer = ""
+        content.addEventListener("keydown", () => delete content.dataset.pointer, { once: true })
+      }
       onOpenAutoFocus?.(event)
     },
     onCloseAutoFocus(event: Event) {

@@ -47,9 +47,7 @@ function ActionMenu({
     chosen.current = null
     if (!item) return
     event.preventDefault()
-    // Escolhido com o mouse, o contorno de foco não aparece no "⋮" nem na janela que abrir.
-    const focusVisible = (event.currentTarget as HTMLElement).dataset.keyboard !== undefined
-    trigger.current?.focus({ focusVisible } as FocusOptions)
+    trigger.current?.focus()
     item.onSelect()
   }
 
