@@ -60,6 +60,8 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         className={cn(
           "fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-32px)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl border border-line bg-card p-6 text-ink shadow-panel outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800",
+          // Aberta com o mouse, o Cancelar recebe o foco sem contorno; a primeira tecla o mostra.
+          "data-pointer:[&_button:focus]:outline-none",
           className
         )}
         {...returnFocus}
