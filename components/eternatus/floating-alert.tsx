@@ -35,6 +35,7 @@ function notify(notice: FloatingNotice) {
   else toast(render, { toastId: ID, ariaLabel: "Aviso" })
 }
 
+// Só no backoffice e só para sucesso: erro nunca some sozinho, vai no `Alert`.
 // Confirmação que flutua no topo e some sozinha em 8 segundos. Espera enquanto
 // o mouse ou o foco está em cima. Fila, tempo e atalho (Alt+T) são do
 // react-toastify, na versão sem estilo; o visual é o `Alert`. Uma vez por
