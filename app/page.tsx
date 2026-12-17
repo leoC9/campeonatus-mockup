@@ -88,7 +88,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Ações"
             title="Botões"
-            description="Outline em todas as telas. Verbo no infinitivo, sem ícone decorativo."
+            description="Um principal preenchido por tela; os outros, em outline ou sem borda. Verbo no infinitivo, sem ícone decorativo."
           />
           <div className="flex flex-wrap items-center gap-3">
             <Button>Confirmar inscrição</Button>
@@ -113,6 +113,7 @@ export default function Home() {
             <Badge tone="danger">Últimas vagas</Badge>
             <Badge tone="neutral">Em breve</Badge>
             <Badge tone="warn">Late reg · R2</Badge>
+            <Badge tone="ready">Pronta para fechar</Badge>
             <Badge tone="outline">Inscrições</Badge>
             <Badge tone="info">Rodada 3 de 4</Badge>
           </div>
