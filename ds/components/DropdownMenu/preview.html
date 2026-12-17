@@ -1,0 +1,19 @@
+<!-- @dsCard group="Actions" height=200 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>DropdownMenu</title></head>
+<body>
+<div id="r" style="padding:24px"></div>
+<script>
+var E=window.Eternatus,h=React.createElement;
+// O canvas roda React 18: o gatilho é o botão do próprio menu (com ref), sem asChild.
+var trigger='inline-flex h-11 items-center rounded-md border border-control-border bg-card px-3 type-ui text-ink';
+ReactDOM.createRoot(document.getElementById('r')).render(
+  h(E.DropdownMenu,{open:true},
+    h(E.DropdownMenuTrigger,{className:trigger},'Ações'),
+    h(E.DropdownMenuContent,{align:'start'},
+      h(E.DropdownMenuItem,null,'Editar'),
+      h(E.DropdownMenuItem,{tone:'danger'},'Remover'))));
+</script>
+</body>
+</html>

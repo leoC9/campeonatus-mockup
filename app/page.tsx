@@ -42,6 +42,7 @@ import {
   TextField,
 } from "@/components/eternatus"
 
+import { ActionMenuDemo } from "./action-menu-demo"
 import { RoundTimerDemo } from "./round-timer-demo"
 
 type Championship = {
@@ -420,6 +421,24 @@ export default function Home() {
               consequence="O standings da rodada 3 fica gravado. A rodada 4 só pareia quando você gerar."
               confirmLabel="Encerrar rodada"
             />
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Linha de tabela"
+            title="Menu de ações"
+            description="ActionMenu guarda as ações secundárias atrás do ⋯. O item bloqueado diz o motivo; o que não volta abre um ConfirmDialog."
+          />
+          <div className="flex max-w-[520px] flex-col rounded-lg border border-line bg-card">
+            <div className="flex items-center justify-between gap-3 py-1 pr-2 pl-4">
+              <span className="type-ui">rafa.nog</span>
+              <ActionMenuDemo player="rafa.nog" pending />
+            </div>
+            <div className="flex items-center justify-between gap-3 border-t border-line py-1 pr-2 pl-4">
+              <span className="type-ui">nanda.tcg</span>
+              <ActionMenuDemo player="nanda.tcg" />
+            </div>
           </div>
         </section>
 

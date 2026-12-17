@@ -1,3 +1,4 @@
+export { ActionMenu, type ActionMenuItem } from "./action-menu"
 export { ConfirmDialog } from "./confirm-dialog"
 export { CopyLinkField } from "./copy-link-field"
 export { DataTable, type DataTableColumn } from "./data-table"
