@@ -2,10 +2,12 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { ImagePlusIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
+
+import { FileDropArea } from "./file-drop-area"
+import { fileRules } from "./file-rules"
 
 // Imagem do evento ou logo da loja: área de soltar ou clicar, preview do
 // arquivo escolhido, "Trocar" e "Remover". A restrição (tipos e tamanho)
@@ -42,7 +44,6 @@ function FileUpload({
   const inputRef = React.useRef<HTMLInputElement>(null)
   const [file, setFile] = React.useState<File | null>(null)
   const [localError, setLocalError] = React.useState<string>()
-  const [dragging, setDragging] = React.useState(false)
   const [removed, setRemoved] = React.useState(false)
 
   const objectUrl = React.useMemo(
@@ -56,14 +57,7 @@ function FileUpload({
     [objectUrl]
   )
 
-  const types = accept
-    .split(",")
-    .map((t) => t.trim())
-    .filter(Boolean)
-  const typeLabel = types
-    .map((t) => t.replace(/^image\//, "").replace("jpeg", "JPG").toUpperCase())
-    .join(" ou ")
-  const restriction = `${typeLabel} até ${maxSizeMb} MB`
+  const { check, restriction } = fileRules(accept, maxSizeMb)
   const message = error ?? localError
   const messageId = message ? `${inputId}-error` : undefined
   const restrictionId = `${inputId}-restriction`
@@ -71,11 +65,12 @@ function FileUpload({
 
   function pick(next: File | undefined) {
     if (!next) return
-    if (types.length && !types.includes(next.type)) {
+    const problem = check(next)
+    if (problem === "type") {
       setLocalError(`Arquivo em ${next.type || "formato desconhecido"}. Envie ${restriction}.`)
       return
     }
-    if (next.size > maxSizeMb * 1024 * 1024) {
+    if (problem === "size") {
       setLocalError(`Arquivo com ${(next.size / 1024 / 1024).toFixed(1)} MB. O limite é ${maxSizeMb} MB.`)
       return
     }
@@ -134,32 +129,13 @@ function FileUpload({
           </div>
         </div>
       ) : (
-        <label
-          htmlFor={inputId}
-          onDragOver={(e) => {
-            e.preventDefault()
-            setDragging(true)
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={(e) => {
-            e.preventDefault()
-            setDragging(false)
-            pick(e.dataTransfer.files?.[0])
-          }}
-          className={cn(
-            "flex min-h-[140px] cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed bg-card px-6 py-6 text-center transition-colors hover:bg-neutral-soft peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy-800 [&_svg]:size-6 [&_svg]:stroke-[1.5]",
-            message ? "border-danger-ink" : "border-control-border",
-            dragging && "bg-info-soft"
-          )}
-        >
-          <ImagePlusIcon aria-hidden className="text-ink-muted" />
-          <span className="type-body text-ink">
-            Soltar a imagem aqui ou clicar para escolher
-          </span>
-          <span id={restrictionId} className="type-small text-ink-muted">
-            {restriction}
-          </span>
-        </label>
+        <FileDropArea
+          inputId={inputId}
+          restriction={restriction}
+          restrictionId={restrictionId}
+          invalid={Boolean(message)}
+          onFile={pick}
+        />
       )}
       {shown ? (
         <span id={restrictionId} className="sr-only">
