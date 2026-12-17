@@ -92,8 +92,8 @@ export function EventsTableDemo() {
   const sorted = rows.filter(matches).sort((a, b) => sign * a[key].localeCompare(b[key], "pt-BR"))
 
   return (
-    <Card className="gap-3 px-0 pb-2 md:px-0 md:pb-2">
-      <div className="flex flex-wrap items-center gap-2 px-4 md:px-6">
+    <Card className="gap-2 px-0 pt-0 pb-2 md:px-0 md:pt-0 md:pb-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 md:px-6">
         <SearchField label="Buscar evento" value={search} onChange={setSearch} className="md:w-72" />
         <FilterSelect label="Situação" options={statuses} value={status} onChange={setStatus} />
         <FilterSelect label="Formato" options={formats} value={format} onChange={setFormat} />
