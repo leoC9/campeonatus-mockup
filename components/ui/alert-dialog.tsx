@@ -7,9 +7,9 @@ import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 import { buttonVariants } from "@/components/ui/button"
 import { useReturnFocus } from "@/components/ui/use-return-focus"
 
-// Confirmação de ação destrutiva (drop, excluir campeonato, encerrar rodada).
-// Não fecha ao clicar fora: a pessoa precisa escolher. Confirmar em outline
-// `danger-ink`, cancelar em `secondary`.
+// Confirmação (drop, excluir campeonato, encerrar rodada, publicar).
+// Não fecha ao clicar fora: a pessoa precisa escolher. Confirmar
+// preenchido em `danger-ink` ou, no que não tira nada, em `primary`; cancelar em `secondary`.
 function AlertDialog({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
@@ -60,6 +60,8 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         className={cn(
           "fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-32px)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl border border-line bg-card p-6 text-ink shadow-panel outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800",
+          // Aberta com o mouse, o Cancelar recebe o foco sem contorno; a primeira tecla o mostra.
+          "data-pointer:[&_button:focus]:outline-none",
           className
         )}
         {...returnFocus}
@@ -76,7 +78,7 @@ function AlertDialogHeader({
   return (
     <div
       data-slot="alert-dialog-header"
-      className={cn("flex flex-col gap-1.5", className)}
+      className={cn("flex flex-col gap-2", className)}
       {...props}
     />
   )
@@ -127,14 +129,19 @@ function AlertDialogDescription({
 // Verbo no infinitivo que diz o que acontece: "Dropar jogador", "Excluir".
 function AlertDialogAction({
   className,
+  tone = "danger",
   ...props
-}: React.ComponentProps<typeof AlertDialogPrimitive.Action>) {
+}: React.ComponentProps<typeof AlertDialogPrimitive.Action> & {
+  /** `default` para o que não tira nada do lugar: "Publicar". */
+  tone?: "danger" | "default"
+}) {
   return (
     <AlertDialogPrimitive.Action
       data-slot="alert-dialog-action"
       className={cn(
-        buttonVariants({ variant: "secondary" }),
-        "border-danger-ink text-danger-ink hover:bg-danger-soft",
+        buttonVariants({ variant: "primary" }),
+        tone === "danger" &&
+          "border-danger-ink bg-danger-ink hover:border-transparent hover:bg-danger-ink/88",
         className
       )}
       {...props}

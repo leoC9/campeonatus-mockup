@@ -29,8 +29,11 @@ function Tooltip({
   )
 }
 
+// Ao fechar uma janela, o foco volta ao botão que a abriu: com o mouse, a dica
+// não reabre. O foco só a abre para quem usa o teclado.
 function TooltipTrigger({
   className,
+  onFocus,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
   return (
@@ -40,6 +43,10 @@ function TooltipTrigger({
         "rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800",
         className
       )}
+      onFocus={(event) => {
+        onFocus?.(event)
+        if (!event.currentTarget.matches(":focus-visible")) event.preventDefault()
+      }}
       {...props}
     />
   )
@@ -57,7 +64,7 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "z-50 max-w-[260px] rounded-md bg-navy-800 px-2.5 py-1.5 type-caption text-balance text-on-navy shadow-panel",
+          "z-50 max-w-[min(260px,var(--radix-tooltip-content-available-width))] rounded-md bg-navy-800 px-2.5 py-1.5 type-caption text-balance text-on-navy shadow-panel",
           className
         )}
         {...props}

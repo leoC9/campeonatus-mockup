@@ -1,4 +1,4 @@
-<!-- @dsCard group="Content" height=210 -->
+<!-- @dsCard group="Content" height=400 -->
 <!doctype html>
 <html lang="pt-BR">
 <head><meta charset="utf-8"><title>DataTable</title></head>
@@ -6,13 +6,18 @@
 <div id="r" style="padding:24px"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
-ReactDOM.createRoot(document.getElementById('r')).render(h(E.DataTable,{columns:[
+var nada=function(){};
+ReactDOM.createRoot(document.getElementById('r')).render(h('div',{style:{display:'grid',gap:32}},h(E.DataTable,{columns:[
 {key:'n',label:'Campeonato'},{key:'d',label:'Data',numeric:true},{key:'f',label:'Formato'},{key:'j',label:'Jogadores',numeric:true},
 {key:'s',label:'Situação',render:function(r){return h(E.Badge,{tone:r.t},r.s);}},
 {key:'a',label:'',align:'right',render:function(r){return h(E.Button,{variant:'link'},r.a);}}],
 rows:[{n:'Liguinha Eternatus #24',d:'18/09',f:'Suíço 4 · Bo3',j:18,s:'Rodada 3 de 4',t:'info',a:'Abrir'},
 {n:'Gym Leader Challenge #08',d:'20/09',f:'Suíço 3 · Bo1',j:14,s:'Inscrições',t:'outline',a:'Abrir'},
-{n:'Liguinha Eternatus #23',d:'11/09',f:'Suíço 4 · Bo3',j:22,s:'Finalizado',t:'neutral',a:'Standings'}]}));
+{n:'Liguinha Eternatus #23',d:'11/09',f:'Suíço 4 · Bo3',j:22,s:'Finalizado',t:'neutral',a:'Standings'}]}),
+h(E.DataTable,{sort:{key:'d',direction:'asc'},onSortChange:nada,rowHref:function(){return '#';},isRowHighlighted:function(r){return r.id===26;},columns:[
+{key:'n',label:'Evento',rowLink:true},{key:'d',label:'Data',numeric:true,sortable:true},{key:'s',label:'Situação',sortable:true,render:function(r){return h(E.Badge,{tone:r.t},r.s);}},
+{key:'a',label:'Ações',actions:true,render:function(r){return h(E.ActionMenu,{label:'Ações de '+r.n,items:[{label:'Editar',onSelect:nada}]});}}],
+rows:[{id:25,n:'Liguinha Eternatus #25',d:'25/09 · 19h30',s:'Publicado',t:'info'},{id:26,n:'Liguinha Eternatus #26',d:'02/10 · 19h30',s:'Rascunho',t:'outline'}]})));
 </script>
 </body>
 </html>

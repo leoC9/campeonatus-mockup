@@ -62,7 +62,11 @@ function Alert({
           </div>
         ) : null}
         {action ? (
-          <div data-slot="alert-action" className="mt-1 flex flex-wrap gap-2 [&_[data-slot=button]]:text-current">
+          // Sem fundo próprio, o botão segue a cor do aviso; preenchido, mantém a dele.
+          <div
+            data-slot="alert-action"
+            className="mt-1 flex flex-wrap gap-2 [&_[data-variant=ghost]]:text-current [&_[data-variant=link]]:text-current"
+          >
             {action}
           </div>
         ) : null}

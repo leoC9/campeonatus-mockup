@@ -22,7 +22,7 @@ Lendo assim: o sistema do Campeonatus para lojistas e jogadores de TCG, linguage
 
 ## 3. Direção visual e proibições
 - Bordas antes de sombra; cantos suaves, nunca pílula em botão.
-- Botões sempre em outline; nenhum fundo sólido.
+- Fundo sólido só no botão `primary` (`navy-800`), um por tela, e no confirmar de uma janela (`danger-ink` quando não volta). Os outros botões são outline ou sem borda.
 - O único campo escuro das telas públicas é o `Hero`.
 - **Exceção ao catálogo, com motivo:** o eyebrow acima do título é padrão da marca porque carrega dado (data e hora do evento, nome da liga, rótulo de painel), nunca enfeite como "NOVO" ou "INTRODUCING".
 - **Exceção ao catálogo, com motivo:** uma família só (a fonte Inter) em todo o sistema; o contraste vem de peso e tamanho. É superfície de operação, densa, onde uma display com personalidade atrapalharia a leitura.
@@ -31,7 +31,7 @@ Lendo assim: o sistema do Campeonatus para lojistas e jogadores de TCG, linguage
 
 ```design-tokens
 fonts: Inter
-colors: #e7e3d8, #f7f4ed, #fcfbf8, #dedad0, #8f8a7c, #141d3e, #1d2a56, #2b3a6e, #424773, #1c2344, #5b5f70, #7c2934, #c8903a, #8a5d17, #f3e6cc, #5c6270, #e6e8ec, #7d4a2a, #efdfd3, #b9bfd6, #d9e1ee, #2f3f75, #f5d0d8, #8a2436, #eae9e5, #5f5e5a
+colors: #e7e3d8, #f7f4ed, #fcfbf8, #dedad0, #8f8a7c, #141d3e, #1d2a56, #2b3a6e, #424773, #1c2344, #5b5f70, #7c2934, #c8903a, #8a5d17, #f3e6cc, #5c6270, #e6e8ec, #7d4a2a, #efdfd3, #b9bfd6, #d9e1ee, #2f3f75, #f5d0d8, #8a2436, #eae9e5, #5f5e5a, #dbe9dd, #23563a
 radii: 0, 6px, 8px, 12px, 16px, 999px
 ```
 
@@ -64,7 +64,9 @@ Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `d
 |---|---|
 | Status em `Badge` com palavra | Cor sozinha dizendo o estado |
 | Valores em reais só onde o jogador paga | Crédito ou valor na tabela pública |
-| Um botão `primary` por tela | Emoji em botão, badge ou lista |
+| Um botão `primary` por tela | Dois botões preenchidos na mesma tela |
+| Verde (`ready`) só no que está pronto para avançar | Verde como sucesso geral |
+| Texto puro | Emoji em botão, badge ou lista |
 
 ## 11. Decision log
 - **2026-10-28 · Estilo `ui` (14px/20px) na escala.** Tabela, sidebar, toggle e cartão de progresso usavam `text-[14px]` solto, fora da escala. Virou o estilo `type-ui`, documentado em `ds/tokens.json`. Botões passaram a usar `type-body`/`type-small` em vez de 15px/13px soltos.
@@ -74,6 +76,12 @@ Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `d
 - **2026-12-09 · Texto longo quebra a linha.** O título do `PageHeader` e o `CardTitle` (e com ele o `EventCard`) vazavam com um nome de campeonato ou nick longo sem espaço. Ganharam `wrap-anywhere`. Na mesma revisão, os textos de exemplo da home passaram a seguir as regras do campeonato: fechar a rodada não pareia a seguinte, late reg conta derrota em cada rodada já jogada, inclusive a atual, e o standings público nunca mostra crédito.
 - **2026-12-09 · Sair no rodapé da Sidebar.** O backoffice precisa de uma ação Sair, e o DS não tinha botão para o navy fora do `Hero`. O `hero-ghost` em `size="sm"` passa a valer também no rodapé da `Sidebar`, abaixo do nome do lojista. Sobre `navy-800`, o texto `on-navy` dá 12,6:1, a borda `on-navy-muted` 7,6:1 e o foco `gold` 4,9:1.
 - **2026-12-16 · Menu de ações "⋯".** As tabelas de jogadores e de mesas têm mais ações do que cabem na linha. Entram o `DropdownMenu` (Radix) e, sobre ele, o `ActionMenu`. O item bloqueado não some nem fica fora do teclado: mostra o motivo. Na mesma mudança, `Dialog` e `AlertDialog` abertos sem `Trigger` passam a devolver o foco a quem os abriu.
+- **2026-12-17 · Botão principal preenchido.** Nas telas de eventos, "Criar" e "Salvar" em outline se confundiam com "Cancelar". O `primary` passa a ter fundo `navy-800` em todo o produto, com texto `on-navy` (12,6:1; no hover `navy-700`, 9,9:1). Entram também o `ghost` (botão só com ícone), o `danger-ghost` (tirar o que dá para pôr de volta) e o tamanho `icon`.
+- **2026-12-17 · Tom `ready`.** A rodada com todas as mesas reportadas pede uma ação do lojista e ficava igual às outras. "Pronta para fechar" ganha um verde próprio (`ready-ink` sobre `ready-soft`, 6,8:1), restrito ao que está pronto para avançar.
+- **2026-12-17 · Menu da linha mais leve.** O "⋯" vira "⋮", com 32px no desktop e hover translúcido, que funciona sobre a linha destacada. O motivo do item bloqueado sai do menu e vai para um `Tooltip`, aberto pelo mouse ou pelo foco; o leitor de tela continua lendo.
+- **2026-12-17 · Peças da lista e do formulário de eventos.** `DataTable` ordena, abre pela linha e destaca a que mudou. `Tabs` ganha `variant="line"` para as partes de um formulário. `EventCard` aceita capa 5:2. `ConfirmDialog` aceita a pergunta curta em `title` e `tone="default"` para o que não tira nada do lugar. `Segmented` ganha `size="sm"`.
+- **2026-12-17 · Confirmar destrutivo preenchido.** Com o `primary` preenchido, o confirmar em outline ficava mais fraco que o "Publicar" da mesma janela. "Excluir" e "Dropar" passam a ter fundo `danger-ink` com texto `on-navy` (8,0:1). O foco inicial continua em Cancelar.
+- **2026-12-17 · Relógio da rodada em outline.** "Iniciar" e "Pausar" preenchidos disputavam com "Reportar rodada" na mesma tela. Os botões do `RoundTimer` passam todos a `secondary`.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42

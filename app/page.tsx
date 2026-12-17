@@ -3,6 +3,7 @@ import { InboxIcon } from "lucide-react"
 import { Alert } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
   Dialog,
@@ -43,6 +44,7 @@ import {
 } from "@/components/eternatus"
 
 import { ActionMenuDemo } from "./action-menu-demo"
+import { EventsTableDemo } from "./events-table-demo"
 import { RoundTimerDemo } from "./round-timer-demo"
 
 type Championship = {
@@ -84,7 +86,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Ações"
             title="Botões"
-            description="Outline em todas as telas. Verbo no infinitivo, sem ícone decorativo."
+            description="Um principal preenchido por tela; os outros, em outline ou sem borda. Verbo no infinitivo, sem ícone decorativo."
           />
           <div className="flex flex-wrap items-center gap-3">
             <Button>Confirmar inscrição</Button>
@@ -92,6 +94,9 @@ export default function Home() {
             <Button variant="link">Inscrever-se</Button>
             <Button size="sm">Novo campeonato</Button>
             <Button disabled>Indisponível</Button>
+            <Button variant="danger-ghost" size="sm">
+              Remover
+            </Button>
           </div>
         </section>
 
@@ -106,6 +111,7 @@ export default function Home() {
             <Badge tone="danger">Últimas vagas</Badge>
             <Badge tone="neutral">Em breve</Badge>
             <Badge tone="warn">Late reg · R2</Badge>
+            <Badge tone="ready">Pronta para fechar</Badge>
             <Badge tone="outline">Inscrições</Badge>
             <Badge tone="info">Rodada 3 de 4</Badge>
           </div>
@@ -342,6 +348,20 @@ export default function Home() {
               <p className="m-0 text-ink-muted">18 jogadores inscritos · 2 pelo balcão</p>
             </TabsContent>
           </Tabs>
+          <Card>
+            <Tabs defaultValue="geral" className="gap-6">
+              <TabsList variant="line" aria-label="Partes do cadastro" className="-mx-4 -mt-4 md:-mx-6 md:-mt-6">
+                <TabsTrigger value="geral">Geral</TabsTrigger>
+                <TabsTrigger value="configuracoes">Configurações</TabsTrigger>
+              </TabsList>
+              <TabsContent value="geral" className="type-body text-ink-muted">
+                Imagem, nome, data e preço.
+              </TabsContent>
+              <TabsContent value="configuracoes" className="type-body text-ink-muted">
+                Formato, partida, timer e vagas.
+              </TabsContent>
+            </Tabs>
+          </Card>
           <div className="flex flex-col gap-6">
             <Stepper steps={["Presença", "Recomendação", "Início"]} current={1} />
             <Stepper
@@ -428,7 +448,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Linha de tabela"
             title="Menu de ações"
-            description="ActionMenu guarda as ações secundárias atrás do ⋯. O item bloqueado diz o motivo; o que não volta abre um ConfirmDialog."
+            description="ActionMenu guarda as ações secundárias atrás do ⋮. O item bloqueado diz o motivo em um tooltip; o que não volta abre um ConfirmDialog."
           />
           <div className="flex max-w-[520px] flex-col rounded-lg border border-line bg-card">
             <div className="flex items-center justify-between gap-3 py-1 pr-2 pl-4">
@@ -440,6 +460,15 @@ export default function Home() {
               <ActionMenuDemo player="nanda.tcg" />
             </div>
           </div>
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Lista de eventos"
+            title="Tabela que ordena e abre pela linha"
+            description="DataTable com colunas ordenáveis, linha inteira clicável e destaque na que acabou de mudar. Publicar confirma em primary; excluir, em danger."
+          />
+          <EventsTableDemo />
         </section>
 
         <section className="flex flex-col gap-6">

@@ -1,7 +1,7 @@
 export { ActionMenu, type ActionMenuItem } from "./action-menu"
 export { ConfirmDialog } from "./confirm-dialog"
 export { CopyLinkField } from "./copy-link-field"
-export { DataTable, type DataTableColumn } from "./data-table"
+export { DataTable, type DataTableColumn, type DataTableSort } from "./data-table"
 export { EmptyState } from "./empty-state"
 export { EventCard } from "./event-card"
 export { Eyebrow, eyebrowVariants } from "./eyebrow"

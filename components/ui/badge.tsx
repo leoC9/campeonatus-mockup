@@ -17,6 +17,8 @@ const badgeVariants = cva(
         neutral: "bg-neutral-soft text-neutral-ink",
         // Late reg.
         warn: "bg-gold-soft text-gold-deep",
+        // Pronto para avançar: "Pronta para fechar". Não é cor de sucesso geral.
+        ready: "bg-ready-soft text-ready-ink",
         // Inscrições (estado ainda não iniciado na lista do backoffice).
         outline: "bg-card text-neutral-ink inset-ring inset-ring-control-border",
       },

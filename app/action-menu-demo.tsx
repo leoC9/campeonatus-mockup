@@ -5,7 +5,7 @@ import { useState } from "react"
 import { ActionMenu, ConfirmDialog } from "@/components/eternatus"
 
 // Demo da home: o ConfirmDialog vive fora do menu e é controlado, então o
-// foco volta para o "⋯" quando a janela fecha.
+// foco volta para o "⋮" quando a janela fecha.
 export function ActionMenuDemo({ player, pending = false }: { player: string; pending?: boolean }) {
   const [dropping, setDropping] = useState(false)
 
