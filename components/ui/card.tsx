@@ -12,7 +12,7 @@ const cardVariants = cva(
       // O cartão inteiro é um link (`asChild` + `<a>`/`<Link>`): borda `navy-800`
       // e fundo `info-soft` a 45% sobre `card` no hover; anel `ring` no foco.
       interactive: {
-        true: "cursor-pointer transition-colors hover:border-navy-800 hover:bg-[color-mix(in_srgb,var(--info-soft)_45%,var(--card))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
+        true: "cursor-pointer transition-colors hover:border-navy-800 hover:bg-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
         false: "",
       },
     },
