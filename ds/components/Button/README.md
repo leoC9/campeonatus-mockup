@@ -14,4 +14,4 @@ Botão de ação: o principal preenchido em `navy-800`, os outros em outline ou 
 
 - `size="icon"` — só o ícone: 44px no celular, 32px no desktop.
 
-Fundo sólido só no `primary`. Nunca pílula; não coloque ícone decorativo.
+Fundo sólido só no `primary` e no confirmar do `ConfirmDialog`. Nunca pílula; não coloque ícone decorativo.

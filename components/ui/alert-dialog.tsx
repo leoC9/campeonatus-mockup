@@ -8,8 +8,8 @@ import { buttonVariants } from "@/components/ui/button"
 import { useReturnFocus } from "@/components/ui/use-return-focus"
 
 // Confirmação (drop, excluir campeonato, encerrar rodada, publicar).
-// Não fecha ao clicar fora: a pessoa precisa escolher. Confirmar em outline
-// `danger-ink` ou, no que não tira nada, em `primary`; cancelar em `secondary`.
+// Não fecha ao clicar fora: a pessoa precisa escolher. Confirmar
+// preenchido em `danger-ink` ou, no que não tira nada, em `primary`; cancelar em `secondary`.
 function AlertDialog({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
@@ -137,8 +137,9 @@ function AlertDialogAction({
     <AlertDialogPrimitive.Action
       data-slot="alert-dialog-action"
       className={cn(
-        buttonVariants({ variant: tone === "danger" ? "secondary" : "primary" }),
-        tone === "danger" && "border-danger-ink text-danger-ink hover:bg-danger-soft",
+        buttonVariants({ variant: "primary" }),
+        tone === "danger" &&
+          "border-danger-ink bg-danger-ink hover:border-transparent hover:bg-danger-ink/88",
         className
       )}
       {...props}
