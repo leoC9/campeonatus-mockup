@@ -6,11 +6,10 @@
 <div id="r" style="min-height:120px"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
-// Sem onClose de verdade: no preview, o aviso não some.
-var aviso={title:'Cópia criada como rascunho',text:'Liguinha Eternatus #25',
-  action:h(E.Button,{variant:'link',size:'sm'},'Editar')};
-ReactDOM.createRoot(document.getElementById('r')).render(
-  h(E.FloatingAlert,{notice:aviso,onClose:function(){}}));
+// No preview, o aviso volta quando some.
+function avisar(){E.notify({title:'Cópia criada como rascunho',text:'Liguinha Eternatus #25'})}
+ReactDOM.createRoot(document.getElementById('r')).render(h(E.FloatingAlert));
+avisar();setInterval(avisar,7000);
 </script>
 </body>
 </html>

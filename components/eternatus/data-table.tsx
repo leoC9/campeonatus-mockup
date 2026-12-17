@@ -16,6 +16,8 @@ type DataTableColumn<Row> = {
   key: string
   label: string
   align?: "left" | "right"
+  /** "40%": segura a largura quando um filtro troca as linhas. */
+  width?: string
   /** Algarismos tabulares (datas, contagens, placar). */
   numeric?: boolean
   /** O cabeçalho vira botão de ordenar. Precisa de `sort` e `onSortChange`. */
@@ -65,6 +67,7 @@ function DataTable<Row extends { id?: string | number }>({
             return (
               <TableHead
                 key={c.key}
+                style={{ width: c.width }}
                 aria-sort={
                   direction ? (direction === "asc" ? "ascending" : "descending") : undefined
                 }
@@ -95,7 +98,7 @@ function DataTable<Row extends { id?: string | number }>({
             className={cn(
               "data-highlighted:bg-info-soft/45",
               rowHref &&
-                "relative transition-colors focus-within:bg-info-soft/45 hover:bg-info-soft/45"
+                "relative transition-colors hover:bg-info-soft/45 has-[a:focus-visible]:bg-info-soft/45 has-[[aria-expanded=true]]:bg-info-soft/45"
             )}
           >
             {columns.map((c) => {

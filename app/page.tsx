@@ -45,7 +45,6 @@ import {
 
 import { ActionMenuDemo } from "./action-menu-demo"
 import { CoverImageDemo } from "./cover-image-demo"
-import { EventFiltersDemo } from "./event-filters-demo"
 import { EventsTableDemo } from "./events-table-demo"
 import { RoundTimerDemo } from "./round-timer-demo"
 
@@ -467,8 +466,8 @@ export default function Home() {
         <section className="flex flex-col gap-6">
           <SectionHeading
             eyebrow="Lista de eventos"
-            title="Tabela que ordena e abre pela linha"
-            description="DataTable com colunas ordenáveis, linha inteira clicável e destaque na que acabou de mudar. Publicar confirma em primary; excluir, em danger."
+            title="Lista com busca e filtros"
+            description="SearchField e FilterSelect em cima, DataTable embaixo: ordena e abre pela linha. O FloatingAlert confirma a ação e some em 8 segundos."
           />
           <EventsTableDemo />
         </section>
@@ -480,15 +479,6 @@ export default function Home() {
             description="ImageCropField ajusta o trecho que aparece no cartão. CroppedImage mostra o mesmo corte em qualquer largura."
           />
           <CoverImageDemo />
-        </section>
-
-        <section className="flex flex-col gap-6">
-          <SectionHeading
-            eyebrow="Listas"
-            title="Busca, filtros e aviso"
-            description="SearchField e FilterSelect ficam acima da tabela, com borda navy quando filtram. FloatingAlert confirma a ação e some em 8 segundos."
-          />
-          <EventFiltersDemo />
         </section>
 
         <section className="flex flex-col gap-6">

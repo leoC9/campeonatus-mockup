@@ -1,10 +1,10 @@
 Confirmação que flutua no topo da tela e some sozinha em 8 segundos.
 
-**Você fornece:** `notice` (`{ title, text?, action? }` ou `null`) e `onClose`. Opcional: `className`, para a posição.
+**Você fornece:** `<FloatingAlert />` uma vez no layout e, na hora de avisar, `notify({ title, text?, action? })`. Opcional: `className`, para a posição.
 
 - Só para o que deu certo e volta para uma lista: "Evento criado", "Cópia criada como rascunho". Erro e pendência ficam no `Alert` em linha, que não some.
-- Espera enquanto o mouse ou o foco está em cima; ao sair, a contagem recomeça.
-- Guarde o `notice` em estado. Cada objeto novo troca o aviso e recomeça a contagem.
-- Uma ação, em `Button variant="link" size="sm"`. "Fechar" já vem. A ação que resolve o aviso chama o mesmo `onClose` da tela.
-- Deixe o componente montado o tempo todo, mesmo com `notice={null}`: o leitor de tela só anuncia numa região que já existia.
+- Um por vez: o novo troca o que está na tela e recomeça a contagem. Espera enquanto o mouse ou o foco está em cima. O X fecha, e Alt+T leva o foco até o aviso.
+- `action` (`{ label, onClick }`) só quando o resultado não está à vista: "Ver na lista", com a linha fora do filtro.
+- Por baixo é o `react-toastify` na versão sem estilo. Use `notify`, e não o `toast` da lib: `react-toastify` e `react-toastify/unstyled` não dividem a fila.
+- A contagem é a animação `floating-alert-timer`, do `app/globals.css`. Sem ela, o aviso não some.
 - Com a `Sidebar` de 200px, `className="left-50"` centraliza no conteúdo.

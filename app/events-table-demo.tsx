@@ -3,7 +3,17 @@
 import { useState } from "react"
 import { GlobeCheckIcon, GlobeIcon } from "lucide-react"
 
-import { ActionMenu, ConfirmDialog, DataTable, type DataTableSort } from "@/components/eternatus"
+import {
+  ActionMenu,
+  ConfirmDialog,
+  DataTable,
+  EmptyState,
+  FilterSelect,
+  FloatingAlert,
+  SearchField,
+  notify,
+  type DataTableSort,
+} from "@/components/eternatus"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -14,29 +24,80 @@ type EventRow = {
   name: string
   startsAt: string
   date: string
+  format: "standard" | "glc"
   published: boolean
   live?: boolean
 }
 
 const initial: EventRow[] = [
-  { id: 24, name: "Liguinha Eternatus #24", startsAt: "2026-09-18", date: "18/09 · 19h30", published: true, live: true },
-  { id: 25, name: "Liguinha Eternatus #25", startsAt: "2026-09-25", date: "25/09 · 19h30", published: true },
-  { id: 26, name: "Liguinha Eternatus #26", startsAt: "2026-10-02", date: "02/10 · 19h30", published: false },
+  { id: 24, name: "Liguinha Eternatus #24", startsAt: "2026-09-18", date: "18/09 · 19h30", format: "standard", published: true, live: true },
+  { id: 25, name: "Liguinha Eternatus #25", startsAt: "2026-09-25", date: "25/09 · 19h30", format: "standard", published: true },
+  { id: 9, name: "Gym Leader Challenge #09", startsAt: "2026-09-27", date: "27/09 · 14h", format: "glc", published: true },
+  { id: 26, name: "Liguinha Eternatus #26", startsAt: "2026-10-02", date: "02/10 · 19h30", format: "standard", published: false },
 ]
 
-// Demo da home: ordena, publica com confirmação e destaca a linha que mudou.
+const statuses = [
+  { value: "todos", label: "Todos" },
+  { value: "andamento", label: "Em andamento" },
+  { value: "rascunho", label: "Rascunho" },
+  { value: "publicado", label: "Publicado" },
+]
+const formats = [
+  { value: "todos", label: "Todos" },
+  { value: "standard", label: "Standard" },
+  { value: "glc", label: "GLC" },
+]
+const statusOf = (row: EventRow) =>
+  row.live ? "andamento" : row.published ? "publicado" : "rascunho"
+
+// Demo da home: busca, filtra, ordena, publica com confirmação, avisa e destaca a
+// linha que mudou.
 export function EventsTableDemo() {
   const [rows, setRows] = useState(initial)
   const [sort, setSort] = useState<DataTableSort>({ key: "startsAt", direction: "asc" })
   const [changed, setChanged] = useState<number | null>(null)
   const [asking, setAsking] = useState<{ action: "publish" | "delete"; row: EventRow } | null>(null)
 
+  const [search, setSearch] = useState("")
+  const [status, setStatus] = useState("todos")
+  const [format, setFormat] = useState("todos")
+
+  const matches = (row: EventRow) =>
+    row.name.toLowerCase().includes(search.trim().toLowerCase()) &&
+    (status === "todos" || statusOf(row) === status) &&
+    (format === "todos" || row.format === format)
+  function clearFilters() {
+    setSearch("")
+    setStatus("todos")
+    setFormat("todos")
+  }
+  // Fora do filtro, a linha que mudou não está à vista: o aviso leva até ela.
+  function changedTo(row: EventRow, title: string) {
+    setChanged(row.id)
+    notify({
+      title,
+      text: row.name,
+      action: matches(row) ? undefined : { label: "Ver na lista", onClick: clearFilters },
+    })
+  }
+  function duplicate(row: EventRow) {
+    const id = Math.max(...rows.map((r) => r.id)) + 1
+    const copy = { ...row, id, name: `${row.name} (cópia)`, published: false, live: false }
+    setRows([...rows, copy])
+    changedTo(copy, "Cópia criada como rascunho")
+  }
+
   const sign = sort.direction === "asc" ? 1 : -1
   const key = sort.key === "name" ? "name" : "startsAt"
-  const sorted = [...rows].sort((a, b) => sign * a[key].localeCompare(b[key], "pt-BR"))
+  const sorted = rows.filter(matches).sort((a, b) => sign * a[key].localeCompare(b[key], "pt-BR"))
 
   return (
-    <Card className="px-0 pb-2 md:px-0 md:pb-2">
+    <Card className="gap-3 px-0 pb-2 md:px-0 md:pb-2">
+      <div className="flex flex-wrap items-center gap-2 px-4 md:px-6">
+        <SearchField label="Buscar evento" value={search} onChange={setSearch} className="md:w-72" />
+        <FilterSelect label="Situação" options={statuses} value={status} onChange={setStatus} />
+        <FilterSelect label="Formato" options={formats} value={format} onChange={setFormat} />
+      </div>
       <DataTable<EventRow>
         rows={sorted}
         sort={sort}
@@ -44,11 +105,12 @@ export function EventsTableDemo() {
         rowHref={(row) => `#evento-${row.id}`}
         isRowHighlighted={(row) => row.id === changed}
         columns={[
-          { key: "name", label: "Evento", sortable: true, rowLink: true },
-          { key: "startsAt", label: "Data", numeric: true, sortable: true, render: (row) => row.date },
+          { key: "name", label: "Evento", width: "42%", sortable: true, rowLink: true },
+          { key: "startsAt", label: "Data", width: "20%", numeric: true, sortable: true, render: (row) => row.date },
           {
             key: "status",
             label: "Situação",
+            width: "20%",
             render: (row) =>
               row.live ? (
                 <Badge tone="ready">Pronta para fechar</Badge>
@@ -82,6 +144,7 @@ export function EventsTableDemo() {
                   label={`Ações de ${row.name}`}
                   items={[
                     { label: "Editar", onSelect: () => setChanged(row.id) },
+                    { label: "Duplicar", onSelect: () => duplicate(row) },
                     {
                       label: "Excluir",
                       tone: "danger",
@@ -95,6 +158,18 @@ export function EventsTableDemo() {
           },
         ]}
       />
+      {sorted.length ? null : (
+        <div className="px-4 pb-2 md:px-6 md:pb-4">
+          <EmptyState
+            title="Nenhum evento encontrado"
+            description="Tente outro nome ou troque o filtro."
+          >
+            <Button variant="secondary" onClick={clearFilters}>
+              Limpar filtros
+            </Button>
+          </EmptyState>
+        </div>
+      )}
       <ConfirmDialog
         open={asking?.action === "publish"}
         onOpenChange={(open) => !open && setAsking(null)}
@@ -104,8 +179,9 @@ export function EventsTableDemo() {
         tone="default"
         onConfirm={() => {
           if (!asking) return
-          setRows(rows.map((row) => (row.id === asking.row.id ? { ...row, published: true } : row)))
-          setChanged(asking.row.id)
+          const row = { ...asking.row, published: true }
+          setRows(rows.map((r) => (r.id === row.id ? row : r)))
+          changedTo(row, "Evento publicado")
         }}
       />
       <ConfirmDialog
@@ -114,8 +190,13 @@ export function EventsTableDemo() {
         title={`Excluir ${asking?.row.name}?`}
         consequence="O evento sai da lista e do site, com as inscrições. Não dá para desfazer."
         confirmLabel="Excluir"
-        onConfirm={() => asking && setRows(rows.filter((row) => row.id !== asking.row.id))}
+        onConfirm={() => {
+          if (!asking) return
+          setRows(rows.filter((row) => row.id !== asking.row.id))
+          notify({ title: "Evento excluído", text: asking.row.name })
+        }}
       />
+      <FloatingAlert />
     </Card>
   )
 }

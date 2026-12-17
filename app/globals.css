@@ -245,3 +245,13 @@
     @apply bg-background text-foreground type-body antialiased;
   }
 }
+
+/* A contagem do FloatingAlert: o react-toastify fecha o aviso quando ela acaba. */
+@keyframes floating-alert-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
