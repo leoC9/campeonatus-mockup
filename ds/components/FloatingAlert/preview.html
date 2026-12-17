@@ -1,0 +1,16 @@
+<!-- @dsCard group="Status" height=120 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>FloatingAlert</title></head>
+<body>
+<div id="r" style="min-height:120px"></div>
+<script>
+var E=window.Eternatus,h=React.createElement;
+// Sem onClose de verdade: no preview, o aviso não some.
+var aviso={title:'Cópia criada como rascunho',text:'Liguinha Eternatus #25',
+  action:h(E.Button,{variant:'link',size:'sm'},'Editar')};
+ReactDOM.createRoot(document.getElementById('r')).render(
+  h(E.FloatingAlert,{notice:aviso,onClose:function(){}}));
+</script>
+</body>
+</html>

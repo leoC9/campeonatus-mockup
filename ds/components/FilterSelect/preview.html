@@ -1,0 +1,25 @@
+<!-- @dsCard group="Forms" height=300 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>FilterSelect</title></head>
+<body>
+<div id="r" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;padding:24px;min-height:252px"></div>
+<script>
+var E=window.Eternatus,h=React.createElement;
+var situacoes=[['todos','Todos'],['andamento','Em andamento'],['rascunho','Rascunho'],['publicado','Publicado'],['encerrado','Encerrado']].map(function(o){return {value:o[0],label:o[1]}});
+var formatos=[['todos','Todos'],['standard','Standard'],['glc','GLC']].map(function(o){return {value:o[0],label:o[1]}});
+function Filtro(p){
+  var s=React.useState(p.inicial);
+  return h(E.FilterSelect,{label:p.label,options:p.options,value:s[0],onChange:s[1]});
+}
+var root=document.getElementById('r');
+ReactDOM.createRoot(root).render(h(React.Fragment,null,
+  h(Filtro,{label:'Situação',options:situacoes,inicial:'publicado'}),
+  h(Filtro,{label:'Formato',options:formatos,inicial:'todos'})));
+// Abre pelo teclado, para o preview mostrar as opções.
+setTimeout(function(){
+  root.querySelector('button').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+},50);
+</script>
+</body>
+</html>

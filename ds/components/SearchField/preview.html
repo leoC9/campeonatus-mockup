@@ -1,0 +1,17 @@
+<!-- @dsCard group="Forms" height=90 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>SearchField</title></head>
+<body>
+<div id="r" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;padding:24px"></div>
+<script>
+var E=window.Eternatus,h=React.createElement;
+function Busca(p){
+  var s=React.useState(p.inicial);
+  return h(E.SearchField,{label:'Buscar evento',value:s[0],onChange:s[1]});
+}
+ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
+  h(Busca,{inicial:''}),h(Busca,{inicial:'liguinha'})));
+</script>
+</body>
+</html>

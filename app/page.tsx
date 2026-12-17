@@ -46,6 +46,7 @@ import {
 import { ActionMenuDemo } from "./action-menu-demo"
 import { EventsTableDemo } from "./events-table-demo"
 import { CoverImageDemo } from "./cover-image-demo"
+import { EventFiltersDemo } from "./event-filters-demo"
 import { RoundTimerDemo } from "./round-timer-demo"
 
 type Championship = {
@@ -478,6 +479,15 @@ export default function Home() {
             description="ImageCropField ajusta o trecho que aparece no cartão. CroppedImage mostra o mesmo corte em qualquer largura."
           />
           <CoverImageDemo />
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Listas"
+            title="Busca, filtros e aviso"
+            description="SearchField e FilterSelect ficam acima da tabela, com borda navy quando filtram. FloatingAlert confirma a ação e some em 8 segundos."
+          />
+          <EventFiltersDemo />
         </section>
 
         <section className="flex flex-col gap-6">
