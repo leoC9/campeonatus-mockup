@@ -55,8 +55,10 @@ function DropdownMenuItem({
       data-slot="dropdown-menu-item"
       data-tone={tone}
       className={cn(
-        "flex min-h-11 cursor-pointer flex-col justify-center rounded-sm px-3 py-2 type-ui font-medium outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy-800 data-highlighted:bg-neutral-soft data-disabled:pointer-events-none data-disabled:opacity-45 md:min-h-10",
-        tone === "danger" ? "text-danger-ink" : "text-ink",
+        "flex min-h-11 cursor-pointer flex-col justify-center rounded-sm px-3 py-2 type-ui font-medium outline-none select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-navy-800 data-disabled:pointer-events-none data-disabled:opacity-45 md:min-h-10",
+        tone === "danger"
+          ? "text-danger-ink data-highlighted:bg-danger-soft"
+          : "text-ink data-highlighted:bg-info-soft/45",
         className
       )}
       {...props}
