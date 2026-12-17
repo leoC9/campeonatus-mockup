@@ -5,6 +5,8 @@ import { cn } from "cn"
 import { XIcon } from "lucide-react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 
+import { useReturnFocus } from "@/components/ui/use-return-focus"
+
 // Janela modal sobre a tela: conteúdo `card` com radius-xl e shadow-panel
 // (é o que flutua). Título em h3, ações à direita no rodapé.
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
@@ -46,11 +48,15 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   /** Esconde o botão "Fechar" do canto quando o rodapé já resolve a saída. */
   showCloseButton?: boolean
 }) {
+  const returnFocus = useReturnFocus({ onOpenAutoFocus, onCloseAutoFocus })
+
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -60,6 +66,7 @@ function DialogContent({
           "fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-32px)] max-w-[480px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl border border-line bg-card p-6 text-ink shadow-panel outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800",
           className
         )}
+        {...returnFocus}
         {...props}
       >
         {children}

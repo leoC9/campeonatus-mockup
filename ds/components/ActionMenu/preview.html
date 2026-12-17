@@ -1,0 +1,21 @@
+<!-- @dsCard group="Actions" height=260 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>ActionMenu</title></head>
+<body>
+<div id="r" style="display:flex;align-items:center;justify-content:space-between;padding:24px"></div>
+<script>
+var E=window.Eternatus,h=React.createElement,nada=function(){};
+var root=document.getElementById('r');
+ReactDOM.createRoot(root).render(h(React.Fragment,null,
+  h('span',{className:'type-ui'},'Mesa 3 · pedro.hbk e bia.charizard'),
+  h(E.ActionMenu,{label:'Ações da mesa 3',items:[
+    {label:'Limpar resultado',onSelect:nada,disabledReason:'A mesa ainda não tem resultado.'},
+    {label:'Double loss',onSelect:nada,tone:'danger'}]})));
+// Abre pelo teclado, para o preview mostrar os itens.
+setTimeout(function(){
+  root.querySelector('button').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+},50);
+</script>
+</body>
+</html>

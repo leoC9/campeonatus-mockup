@@ -50,7 +50,8 @@ for (const name of names) {
 
   const html = read(`components/${name}/preview.html`)
     .replace("<html", `<html data-theme="${theme}"`)
-    .replace("<head>", `<head>${head}`)
+    // Função, não texto: o bundle minificado pode conter "$&", que o replace expandiria.
+    .replace("<head>", () => `<head>${head}`)
   await page.setContent(html, { waitUntil: "networkidle" })
   await page.waitForTimeout(150)
 

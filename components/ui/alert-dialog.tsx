@@ -5,6 +5,7 @@ import { cn } from "cn"
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
 import { buttonVariants } from "@/components/ui/button"
+import { useReturnFocus } from "@/components/ui/use-return-focus"
 
 // Confirmação de ação destrutiva (drop, excluir campeonato, encerrar rodada).
 // Não fecha ao clicar fora: a pessoa precisa escolher. Confirmar em outline
@@ -46,8 +47,12 @@ function AlertDialogOverlay({
 
 function AlertDialogContent({
   className,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
+  const returnFocus = useReturnFocus({ onOpenAutoFocus, onCloseAutoFocus })
+
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
@@ -57,6 +62,7 @@ function AlertDialogContent({
           "fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-32px)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-xl border border-line bg-card p-6 text-ink shadow-panel outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800",
           className
         )}
+        {...returnFocus}
         {...props}
       />
     </AlertDialogPortal>

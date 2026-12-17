@@ -6,3 +6,4 @@ Janela modal sobre a tela: conteúdo `card` com `radius-xl` e `shadow-panel`, t�
 - O botão de fechar (X da Lucide, 44px) fica no canto; `showCloseButton={false}` quando o rodapé já resolve a saída.
 - Rodapé: ações à direita no desktop, empilhadas no celular com a principal por último (em cima).
 - Título sempre presente, no padrão verbo no infinitivo mais o objeto ("Editar inscrição", "Ajustar o tempo da rodada"): é o nome acessível da janela. Para confirmar o que não volta, use `ConfirmDialog`.
+- Ao fechar, o foco volta para quem abriu, com ou sem `DialogTrigger`.

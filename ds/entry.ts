@@ -43,6 +43,13 @@ export {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+/** Menu suspenso `card` com radius-md e shadow-panel. Para ações de linha, use o ActionMenu. */
+export {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 export { Input } from "@/components/ui/input"
 export { Label } from "@/components/ui/label"
 export { Progress } from "@/components/ui/progress"
