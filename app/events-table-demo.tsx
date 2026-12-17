@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { GlobeCheckIcon, GlobeIcon } from "lucide-react"
 
 import {
@@ -59,6 +59,7 @@ export function EventsTableDemo() {
   const [asking, setAsking] = useState<{ action: "publish" | "delete"; row: EventRow } | null>(null)
 
   const [search, setSearch] = useState("")
+  const filters = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState("todos")
   const [format, setFormat] = useState("todos")
 
@@ -93,7 +94,10 @@ export function EventsTableDemo() {
 
   return (
     <Card className="gap-2 px-0 pt-0 pb-2 md:px-0 md:pt-0 md:pb-2">
-      <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 md:px-6">
+      <div
+        ref={filters}
+        className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3 md:px-6"
+      >
         <SearchField label="Buscar evento" value={search} onChange={setSearch} className="md:w-72" />
         <FilterSelect label="Situação" options={statuses} value={status} onChange={setStatus} />
         <FilterSelect label="Formato" options={formats} value={format} onChange={setFormat} />
@@ -164,7 +168,14 @@ export function EventsTableDemo() {
             title="Nenhum evento encontrado"
             description="Tente outro nome ou troque o filtro."
           >
-            <Button variant="secondary" onClick={clearFilters}>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                clearFilters()
+                // O botão some com o filtro: o foco segue para a busca.
+                filters.current?.querySelector("input")?.focus()
+              }}
+            >
               Limpar filtros
             </Button>
           </EmptyState>
