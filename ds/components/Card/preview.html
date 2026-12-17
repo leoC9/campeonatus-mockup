@@ -1,12 +1,13 @@
-<!-- @dsCard group="Content" height=180 -->
+<!-- @dsCard group="Content" height=360 -->
 <!doctype html>
 <html lang="pt-BR">
 <head><meta charset="utf-8"><title>Card</title></head>
 <body>
-<div id="r" style="padding:24px;max-width:380px"></div>
+<div id="r" style="display:flex;flex-direction:column;gap:16px;padding:24px;max-width:380px"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
-ReactDOM.createRoot(document.getElementById('r')).render(h(E.Card,null,h(E.CardHeader,null,h(E.Eyebrow,null,'Sábado · 14h'),h(E.Badge,{tone:'neutral'},'Em breve')),h(E.CardTitle,null,'Pré-release Coroa Real'),h(E.CardDescription,null,'Selado · 6 pacotes · Bo1'),h(E.CardFooter,null,h('span',null,'R$ 90,00 · 0/32'),h(E.Button,{variant:'link'},'Avise-me'))));
+ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,h(E.Card,null,h(E.CardHeader,null,h(E.Eyebrow,null,'Sábado · 14h'),h(E.Badge,{tone:'neutral'},'Em breve')),h(E.CardTitle,null,'Pré-release Coroa Real'),h(E.CardDescription,null,'Selado · 6 pacotes · Bo1'),h(E.CardFooter,null,h('span',null,'R$ 90,00 · 0/32'),h(E.Button,{variant:'link'},'Avise-me'))),
+h(E.Card,{asChild:true,interactive:true},h('a',{href:'#'},h(E.CardTitle,null,'Liguinha Eternatus #24'),h(E.CardDescription,null,'Standard · Bo3 · Rodada 3 de 4')))));
 </script>
 </body>
 </html>

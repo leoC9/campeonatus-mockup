@@ -1,0 +1,12 @@
+<!-- @dsCard group="Status" height=130 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>ProgressLine</title></head>
+<body>
+<div id="r" style="display:flex;flex-direction:column;gap:20px;padding:24px;max-width:320px"></div>
+<script>
+var E=window.Eternatus,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,h(E.ProgressLine,{label:'Rodada 3 de 4',detail:'5 de 8 mesas',value:5,max:8}),h(E.ProgressLine,{label:'Rodada 2 de 4',detail:'6 de 6 mesas',value:6,max:6})));
+</script>
+</body>
+</html>
