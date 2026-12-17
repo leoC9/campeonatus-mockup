@@ -76,12 +76,15 @@ function ImageCropField({
   const lastPick = React.useRef(0)
   const drag = React.useRef<{ clientX: number; clientY: number; x: number; y: number } | null>(null)
   const sliding = React.useRef(false)
-  const [problem, setProblem] = React.useState<string>()
+  // O problema vale para a imagem que estava na tela: outra no lugar o apaga.
+  const [refusal, setRefusal] = React.useState<{ src?: string; text: string }>()
   // A imagem salva é medida aqui: serve de corte quando ela veio sem um.
   const [saved, setSaved] = React.useState<{ src: string; crop?: ImageCrop }>()
   const [movedSrc, setMovedSrc] = React.useState<string>()
 
   const src = value?.src
+  const problem = refusal && refusal.src === src ? refusal.text : undefined
+  const setProblem = (text?: string) => setRefusal(text ? { src, text } : undefined)
   const isNew = Boolean(value?.file)
   const measured = saved?.src === src ? saved : undefined
   const broken = Boolean(measured && !measured.crop)
@@ -123,7 +126,7 @@ function ImageCropField({
     latestChange.current = onChange
   })
 
-  const { check, restriction, typeLabel } = fileRules(accept, maxSizeMb)
+  const { check, restriction, typeMessage } = fileRules(accept, maxSizeMb)
   const message = problem ?? error ?? (broken ? "Não deu para abrir a imagem salva. Troque ou remova." : undefined)
   const messageId = message ? `${inputId}-error` : undefined
   const restrictionId = `${inputId}-restriction`
@@ -142,7 +145,7 @@ function ImageCropField({
       const size = (file.size / 1024 / 1024).toFixed(1).replace(".", ",")
       setProblem(
         refused === "type"
-          ? `Use uma imagem ${typeLabel}.`
+          ? typeMessage
           : `Arquivo com ${size} MB. O limite é ${maxSizeMb} MB.`
       )
       return
@@ -275,7 +278,7 @@ function ImageCropField({
                 e.preventDefault()
                 moveTo(place.x + step[0], place.y + step[1])
               }}
-              className="relative aspect-5/2 w-full max-w-160 outline-none before:pointer-events-none before:absolute before:-inset-0.5 before:z-1 before:border-2 before:border-card before:outline-1 before:outline-control-border/60 focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:z-2 focus-visible:after:border-2 focus-visible:after:border-navy-800"
+              className="relative aspect-5/2 w-full max-w-160 outline-none before:pointer-events-none before:absolute before:-inset-0.5 before:z-1 before:border-2 before:border-card before:outline-1 before:outline-control-border/60 focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:z-2 focus-visible:after:border-2 focus-visible:after:border-navy-800 focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-card"
             >
               {/* Embaixo, a imagem toda, com a sobra apagada; por cima, o trecho que vai para o cartão. */}
               {movable ? (

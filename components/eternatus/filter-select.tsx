@@ -5,6 +5,8 @@ import { cn } from "cn"
 import { CheckIcon, ChevronDownIcon } from "lucide-react"
 import { Select as SelectPrimitive } from "radix-ui"
 
+import { keyboardOutline, keyboardOutlineItem } from "@/components/ui/keyboard-outline"
+
 type FilterOption = { value: string; label: string }
 
 // Filtro de lista com opção única: "Situação: Todos". A primeira opção é o
@@ -60,14 +62,18 @@ function FilterSelect({
           align="start"
           sideOffset={6}
           collisionPadding={16}
-          className="z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) overflow-hidden rounded-md border border-line bg-card text-ink shadow-panel"
+          {...keyboardOutline}
+          className="group/menu z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) overflow-hidden rounded-md border border-line bg-card text-ink shadow-panel"
         >
           <SelectPrimitive.Viewport className="min-w-46 p-1.5">
             {options.map((option) => (
               <SelectPrimitive.Item
                 key={option.value}
                 value={option.value}
-                className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-sm p-2 type-ui outline-none select-none data-highlighted:bg-info-soft/45 data-[state=checked]:font-medium data-[state=checked]:text-navy-800 md:min-h-9"
+                className={cn(
+                  "flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-sm p-2 type-ui select-none data-highlighted:bg-info-soft/45 data-[state=checked]:font-medium data-[state=checked]:text-navy-800 md:min-h-9",
+                  keyboardOutlineItem
+                )}
               >
                 <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
                 <SelectPrimitive.ItemIndicator>

@@ -27,13 +27,14 @@ const minZoom = (ratio: number) => {
 const clamp = (value: number, limit: number) => Math.min(limit, Math.max(-limit, value))
 
 // Onde a imagem fica no quadro, em frações da largura e da altura dele.
-// `maxX` e `maxY` dizem quanto ela anda sem abrir buraco; zero, não anda.
+// `maxX` e `maxY` dizem quanto ela anda sem abrir buraco; zero, não anda. Sobra
+// de até 1% não conta: é a imagem que já veio quase em 5:2.
 // O ponto escolhido fica em `crop` mesmo quando não cabe: afastar e voltar não o perde.
 const cropPlacement = (crop: ImageCrop) => {
   const width = Math.max(1, crop.ratio / FRAME_RATIO) * crop.zoom
   const height = Math.max(1, FRAME_RATIO / crop.ratio) * crop.zoom
-  const maxX = width > 1.001 ? (width - 1) / 2 : 0
-  const maxY = height > 1.001 ? (height - 1) / 2 : 0
+  const maxX = width > 1.01 ? (width - 1) / 2 : 0
+  const maxY = height > 1.01 ? (height - 1) / 2 : 0
   const x = clamp(crop.x * crop.zoom, maxX)
   const y = clamp(crop.y * crop.zoom, maxY)
   return { width, height, left: (1 - width) / 2 + x, top: (1 - height) / 2 + y, x, y, maxX, maxY }

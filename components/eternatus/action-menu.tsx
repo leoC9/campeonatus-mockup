@@ -42,6 +42,12 @@ function ActionMenu({
   const trigger = React.useRef<HTMLButtonElement>(null)
   const chosen = React.useRef<ActionMenuItem | null>(null)
 
+  // O Esc tira o item da tela sem `onBlur`: o motivo é limpo aqui.
+  function changeOpen(next: boolean) {
+    setOpen(next)
+    setExplained(null)
+  }
+
   function finish(event: Event) {
     const item = chosen.current
     chosen.current = null
@@ -52,7 +58,7 @@ function ActionMenu({
   }
 
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen}>
+    <DropdownMenu open={open} onOpenChange={changeOpen}>
       {/* O gatilho é o botão do próprio Radix: no canvas do DS (React 18) o Button não repassa ref. */}
       <DropdownMenuTrigger
         ref={trigger}
@@ -97,7 +103,7 @@ function ActionMenu({
                       <span aria-hidden className="pointer-events-none absolute inset-0" />
                     </TooltipTrigger>
                     {/* O Esc chega primeiro ao tooltip: sem isto, o menu só fecharia no segundo. */}
-                    <TooltipContent side="left" onEscapeKeyDown={() => setOpen(false)}>
+                    <TooltipContent side="left" onEscapeKeyDown={() => changeOpen(false)}>
                       {item.disabledReason}
                     </TooltipContent>
                   </Tooltip>

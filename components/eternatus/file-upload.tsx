@@ -71,7 +71,7 @@ function FileUpload({
       return
     }
     if (problem === "size") {
-      setLocalError(`Arquivo com ${(next.size / 1024 / 1024).toFixed(1)} MB. O limite é ${maxSizeMb} MB.`)
+      setLocalError(`Arquivo com ${(next.size / 1024 / 1024).toFixed(1).replace(".", ",")} MB. O limite é ${maxSizeMb} MB.`)
       return
     }
     setLocalError(undefined)

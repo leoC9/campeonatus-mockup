@@ -19,13 +19,20 @@ type FloatingNotice = {
 
 const ID = "floating-alert"
 
+// O aviso mais novo. Fica aqui, e não na fila da lib, para valer também quando
+// vários chegam antes de o `FloatingAlert` montar.
+let latest: { notice: FloatingNotice; turn: number } | undefined
+
 // Mostra o aviso no `FloatingAlert` da página. Um por vez: o novo troca o que
 // está na tela e recomeça a contagem. Pode vir antes de navegar, com o
 // `FloatingAlert` no layout.
 function notify(notice: FloatingNotice) {
-  const render = (props: ToastContentProps) => <Notice notice={notice} close={props.closeToast} />
-  if (toast.isActive(ID)) toast.update(ID, { render, ariaLabel: notice.title })
-  else toast(render, { toastId: ID, ariaLabel: notice.title })
+  latest = { notice, turn: (latest?.turn ?? 0) + 1 }
+  // A `key` nova faz o leitor de tela anunciar até um aviso igual ao anterior.
+  const render = ({ closeToast }: ToastContentProps) =>
+    latest ? <Notice key={latest.turn} notice={latest.notice} close={closeToast} /> : null
+  if (toast.isActive(ID)) toast.update(ID, { render })
+  else toast(render, { toastId: ID, ariaLabel: "Aviso" })
 }
 
 // Confirmação que flutua no topo e some sozinha em 8 segundos. Espera enquanto
@@ -56,9 +63,15 @@ function FloatingAlert({
         // O react-toastify retoma ao sair o mouse; com o foco dentro, segue parado.
         if (e.currentTarget.contains(document.activeElement)) toast.pause({ id: ID })
       }}
+      onKeyDown={(e) => {
+        // No Esc, o react-toastify retoma a contagem mesmo com o foco no aviso.
+        if (e.key === "Escape") e.nativeEvent.stopPropagation()
+      }}
       onClick={(e) => {
-        // Fechar tira do lugar o botão com o foco: ele volta para onde estava.
+        // Fechar tira do lugar o botão com o foco: ele volta para onde estava,
+        // a não ser que a ação já o tenha levado a outro lugar.
         if (!(e.target as Element).closest("[data-slot=button]")) return
+        if (!e.currentTarget.contains(document.activeElement)) return
         const back = cameFrom.current
         cameFrom.current = null
         if (back?.isConnected) back.focus({ preventScroll: true })

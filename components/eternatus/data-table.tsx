@@ -16,7 +16,7 @@ type DataTableColumn<Row> = {
   key: string
   label: string
   align?: "left" | "right"
-  /** "40%": segura a largura quando um filtro troca as linhas. */
+  /** "40%": segura a largura quando as linhas mudam. O nome que não cabe corta com "…". */
   width?: string
   /** Algarismos tabulares (datas, contagens, placar). */
   numeric?: boolean
@@ -58,8 +58,17 @@ function DataTable<Row extends { id?: string | number }>({
   // A linha clicável tem fundo no hover: o texto não pode encostar na borda dele.
   const edge = rowHref && "first:pl-4 last:pr-4 md:first:pl-6 md:last:pr-6"
 
+  // Com largura definida, o conteúdo não empurra as colunas; em tela estreita, a tabela rola.
+  const fixed = columns.some((c) => c.width)
+
   return (
-    <Table className={cn(rowHref && "[&_tbody_tr:last-child_td]:border-b-0", className)}>
+    <Table
+      className={cn(
+        rowHref && "[&_tbody_tr:last-child_td]:border-b-0",
+        fixed && "min-w-180 table-fixed",
+        className
+      )}
+    >
       <TableHeader>
         <TableRow>
           {columns.map((c) => {
@@ -98,7 +107,7 @@ function DataTable<Row extends { id?: string | number }>({
             className={cn(
               "data-highlighted:bg-info-soft/45",
               rowHref &&
-                "relative transition-colors hover:bg-info-soft/45 has-[a:focus-visible]:bg-info-soft/45 has-[[aria-expanded=true]]:bg-info-soft/45"
+                "transition-colors hover:bg-info-soft/45 has-[a:focus-visible]:bg-info-soft/45 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-navy-800 has-[[aria-expanded=true]]:bg-info-soft/45"
             )}
           >
             {columns.map((c) => {
@@ -111,22 +120,35 @@ function DataTable<Row extends { id?: string | number }>({
                   className={cn(
                     c.align === "right" && "text-right",
                     c.numeric && "tabular-nums",
+                    fixed && !c.actions && "truncate",
+                    rowHref && "relative",
                     edge
                   )}
                 >
+                  {/* O link cobre cada célula, e não a linha: até o Safari 26, `relative` em
+                      <tr> não vale, e o link da última linha cobriria a tabela toda. */}
+                  {rowHref && !c.rowLink ? (
+                    <Link
+                      href={rowHref(row)}
+                      aria-hidden
+                      tabIndex={-1}
+                      className="absolute inset-0 outline-none"
+                    />
+                  ) : null}
                   {rowHref && c.rowLink ? (
                     <Link
                       href={rowHref(row)}
-                      className="font-medium text-ink no-underline outline-none after:absolute after:inset-0 focus-visible:after:rounded-sm focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-navy-800"
+                      title={fixed && typeof content === "string" ? content : undefined}
+                      className="font-medium text-ink no-underline outline-none after:absolute after:inset-0"
                     >
                       {content}
                     </Link>
                   ) : rowHref && c.actions ? (
                     <div
                       className={cn(
-                        "pointer-events-none relative z-1 flex items-center gap-1 *:pointer-events-auto",
+                        "relative z-1 flex w-fit items-center gap-1",
                         // O desenho do ícone, e não a área de toque, alinha com o título da coluna.
-                        c.align === "right" ? "-mr-3.5 justify-end md:-mr-2" : "-ml-3.5 md:-ml-2"
+                        c.align === "right" ? "-mr-3.5 ml-auto md:-mr-2" : "-ml-3.5 md:-ml-2"
                       )}
                     >
                       {content}

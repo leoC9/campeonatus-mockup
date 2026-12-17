@@ -57,7 +57,7 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "z-50 max-w-[260px] rounded-md bg-navy-800 px-2.5 py-1.5 type-caption text-balance text-on-navy shadow-panel",
+          "z-50 max-w-[min(260px,var(--radix-tooltip-content-available-width))] rounded-md bg-navy-800 px-2.5 py-1.5 type-caption text-balance text-on-navy shadow-panel",
           className
         )}
         {...props}

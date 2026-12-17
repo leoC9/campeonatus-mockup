@@ -6,7 +6,7 @@
 <div id="r" style="min-height:120px"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
-// No preview, o aviso volta quando some.
+// No preview, o aviso recomeça antes de sumir.
 function avisar(){E.notify({title:'Cópia criada como rascunho',text:'Liguinha Eternatus #25'})}
 ReactDOM.createRoot(document.getElementById('r')).render(h(E.FloatingAlert));
 avisar();setInterval(avisar,7000);

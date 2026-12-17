@@ -4,6 +4,8 @@ import * as React from "react"
 import { cn } from "cn"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 
+import { keyboardOutline, keyboardOutlineItem } from "./keyboard-outline"
+
 // Menu suspenso: lista `card` com radius-md e shadow-panel (é o que flutua),
 // aberta por um botão. Não modal: a tela atrás continua rolando.
 function DropdownMenu({
@@ -28,12 +30,6 @@ function DropdownMenuContent({
   onPointerMove,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
-  // O Radix foca o item também no mouse, e o `:focus-visible` não separa os dois.
-  // O contorno segue a última entrada: tecla mostra, mouse esconde.
-  const keyboard = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    event.currentTarget.dataset.keyboard = ""
-  }
-
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
@@ -42,16 +38,15 @@ function DropdownMenuContent({
         sideOffset={sideOffset}
         collisionPadding={16}
         onKeyDown={(event) => {
-          keyboard(event)
+          keyboardOutline.onKeyDown(event)
           onKeyDown?.(event)
         }}
-        // O menu aberto por Enter só recebe a soltura da tecla.
         onKeyUp={(event) => {
-          keyboard(event)
+          keyboardOutline.onKeyUp(event)
           onKeyUp?.(event)
         }}
         onPointerMove={(event) => {
-          delete event.currentTarget.dataset.keyboard
+          keyboardOutline.onPointerMove(event)
           onPointerMove?.(event)
         }}
         className={cn(
@@ -77,7 +72,8 @@ function DropdownMenuItem({
       data-slot="dropdown-menu-item"
       data-tone={tone}
       className={cn(
-        "flex min-h-11 cursor-pointer flex-col justify-center rounded-sm px-3 py-2 type-ui font-medium outline-none select-none group-data-keyboard/menu:focus:outline-2 group-data-keyboard/menu:focus:-outline-offset-2 group-data-keyboard/menu:focus:outline-navy-800 group-data-keyboard/menu:focus:outline-solid data-disabled:pointer-events-none data-disabled:opacity-45 md:min-h-10",
+        "flex min-h-11 cursor-pointer flex-col justify-center rounded-sm px-3 py-2 type-ui font-medium select-none data-disabled:pointer-events-none data-disabled:opacity-45 md:min-h-10",
+        keyboardOutlineItem,
         tone === "danger"
           ? "text-danger-ink data-highlighted:bg-danger-soft"
           : "text-ink data-highlighted:bg-info-soft/45",

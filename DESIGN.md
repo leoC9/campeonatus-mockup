@@ -54,7 +54,7 @@ O `npm run ds:build` falha se este bloco divergir de `ds/tokens.json`. Papéis e
 - Kit: shadcn sobre Radix, em `components/ui`; identidade em `components/eternatus`.
 
 ## 8. Movimento
-Só troca de cor em hover e foco (`transition-colors`), e a barra de progresso; tudo com `motion-reduce`.
+Só troca de cor em hover e foco (`transition-colors`), a barra de progresso e a seta que gira ao abrir um menu; tudo com `motion-reduce`.
 
 ## 9. Imagem e conteúdo
 Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `ds/README.md`.
@@ -84,6 +84,7 @@ Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `d
 - **2026-12-17 · Busca e filtro de 36px.** Acima da tabela, um `Segmented` por filtro não cabe. Entram o `SearchField` e o `FilterSelect` (Select do Radix), com 36px no desktop e 44px no celular. Borda navy diz que a lista está filtrada. A seta do `FilterSelect` gira ao abrir, com `motion-reduce`.
 - **2026-12-17 · Aviso flutuante.** Criar, duplicar ou excluir volta para uma lista, onde um `Alert` em linha empurraria a tabela. Entra o `FloatingAlert`, no topo e sobre o próprio `Alert`: some em 8 segundos, espera com o mouse ou o foco em cima e fecha no X. Fila e tempo são do `react-toastify` sem estilo, chamado por `notify`. Só confirma; erro e pendência continuam no `Alert` em linha.
 - **2026-12-17 · Confirmar destrutivo preenchido.** Com o `primary` preenchido, o confirmar em outline ficava mais fraco que o "Publicar" da mesma janela. "Excluir" e "Dropar" passam a ter fundo `danger-ink` com texto `on-navy` (8,0:1). O foco inicial continua em Cancelar.
+- **2026-12-17 · Relógio da rodada em outline.** "Iniciar" e "Pausar" preenchidos disputavam com "Reportar rodada" na mesma tela. Os botões do `RoundTimer` passam todos a `secondary`.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42
