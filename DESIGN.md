@@ -80,6 +80,7 @@ Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `d
 - **2026-12-17 · Tom `ready`.** A rodada com todas as mesas reportadas pede uma ação do lojista e ficava igual às outras. "Pronta para fechar" ganha um verde próprio (`ready-ink` sobre `ready-soft`, 6,8:1), restrito ao que está pronto para avançar.
 - **2026-12-17 · Menu da linha mais leve.** O "⋯" vira "⋮", com 32px no desktop e hover translúcido, que funciona sobre a linha destacada. O motivo do item bloqueado sai do menu e vai para um `Tooltip`, aberto pelo mouse ou pelo foco; o leitor de tela continua lendo.
 - **2026-12-17 · Peças da lista e do formulário de eventos.** `DataTable` ordena, abre pela linha e destaca a que mudou. `Tabs` ganha `variant="line"` para as partes de um formulário. `EventCard` aceita capa 5:2. `ConfirmDialog` aceita a pergunta curta em `title` e `tone="default"` para o que não tira nada do lugar. `Segmented` ganha `size="sm"`.
+- **2026-12-17 · Capa com ajuste de corte.** O cartão do evento mostra a capa em 5:2, e o `FileUpload` só mostra o arquivo inteiro. Entram o `ImageCropField` (arrastar, setas, zoom, Inteira/Preencher) e o `CroppedImage`, que desenha o quadro do campo e a prévia com o mesmo corte. O corte é salvo em proporções, não em pixels, para o servidor gerar a imagem final com a conta de `cropPlacement`. Tipo e tamanho do arquivo passam pela mesma regra do `FileUpload`.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42

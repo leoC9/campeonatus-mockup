@@ -45,6 +45,7 @@ import {
 
 import { ActionMenuDemo } from "./action-menu-demo"
 import { EventsTableDemo } from "./events-table-demo"
+import { CoverImageDemo } from "./cover-image-demo"
 import { RoundTimerDemo } from "./round-timer-demo"
 
 type Championship = {
@@ -468,6 +469,15 @@ export default function Home() {
             description="DataTable com colunas ordenáveis, linha inteira clicável e destaque na que acabou de mudar. Publicar confirma em primary; excluir, em danger."
           />
           <EventsTableDemo />
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Formulários"
+            title="Imagem de capa"
+            description="ImageCropField ajusta o trecho que aparece no cartão. CroppedImage mostra o mesmo corte em qualquer largura."
+          />
+          <CoverImageDemo />
         </section>
 
         <section className="flex flex-col gap-6">
