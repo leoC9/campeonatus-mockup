@@ -44,9 +44,9 @@ import {
 } from "@/components/eternatus"
 
 import { ActionMenuDemo } from "./action-menu-demo"
-import { EventsTableDemo } from "./events-table-demo"
 import { CoverImageDemo } from "./cover-image-demo"
 import { EventFiltersDemo } from "./event-filters-demo"
+import { EventsTableDemo } from "./events-table-demo"
 import { RoundTimerDemo } from "./round-timer-demo"
 
 type Championship = {
