@@ -22,7 +22,7 @@ Lendo assim: o sistema do Campeonatus para lojistas e jogadores de TCG, linguage
 
 ## 3. Direção visual e proibições
 - Bordas antes de sombra; cantos suaves, nunca pílula em botão.
-- Fundo sólido só no botão `primary` (`navy-800`), um por tela. Os outros botões são outline ou sem borda.
+- Fundo sólido só no botão `primary` (`navy-800`), um por tela, e no confirmar de uma janela (`danger-ink` quando não volta). Os outros botões são outline ou sem borda.
 - O único campo escuro das telas públicas é o `Hero`.
 - **Exceção ao catálogo, com motivo:** o eyebrow acima do título é padrão da marca porque carrega dado (data e hora do evento, nome da liga, rótulo de painel), nunca enfeite como "NOVO" ou "INTRODUCING".
 - **Exceção ao catálogo, com motivo:** uma família só (a fonte Inter) em todo o sistema; o contraste vem de peso e tamanho. É superfície de operação, densa, onde uma display com personalidade atrapalharia a leitura.
@@ -83,6 +83,7 @@ Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `d
 - **2026-12-17 · Capa com ajuste de corte.** O cartão do evento mostra a capa em 5:2, e o `FileUpload` só mostra o arquivo inteiro. Entram o `ImageCropField` (arrastar, setas, zoom, Inteira/Preencher) e o `CroppedImage`, que desenha o quadro do campo e a prévia com o mesmo corte. O corte é salvo em proporções, não em pixels, para o servidor gerar a imagem final com a conta de `cropPlacement`. Tipo e tamanho do arquivo passam pela mesma regra do `FileUpload`.
 - **2026-12-17 · Busca e filtro de 36px.** Acima da tabela, um `Segmented` por filtro não cabe. Entram o `SearchField` e o `FilterSelect` (Select do Radix), com 36px no desktop e 44px no celular. Borda navy diz que a lista está filtrada. A seta do `FilterSelect` gira ao abrir, com `motion-reduce`.
 - **2026-12-17 · Aviso flutuante.** Criar, duplicar ou excluir volta para uma lista, onde um `Alert` em linha empurraria a tabela. Entra o `FloatingAlert`, no topo e sobre o próprio `Alert`: some em 8 segundos e espera com o mouse ou o foco em cima. Só confirma; erro e pendência continuam no `Alert` em linha.
+- **2026-12-17 · Confirmar destrutivo preenchido.** Com o `primary` preenchido, o confirmar em outline ficava mais fraco que o "Publicar" da mesma janela. "Excluir" e "Dropar" passam a ter fundo `danger-ink` com texto `on-navy` (8,0:1). O foco inicial continua em Cancelar.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42
