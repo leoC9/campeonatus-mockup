@@ -16,6 +16,8 @@ type DataTableColumn<Row> = {
   key: string
   label: string
   align?: "left" | "right"
+  /** "40%": segura a largura quando as linhas mudam. O nome que não cabe corta com "…". */
+  width?: string
   /** Algarismos tabulares (datas, contagens, placar). */
   numeric?: boolean
   /** O cabeçalho vira botão de ordenar. Precisa de `sort` e `onSortChange`. */
@@ -56,8 +58,17 @@ function DataTable<Row extends { id?: string | number }>({
   // A linha clicável tem fundo no hover: o texto não pode encostar na borda dele.
   const edge = rowHref && "first:pl-4 last:pr-4 md:first:pl-6 md:last:pr-6"
 
+  // Com largura definida, o conteúdo não empurra as colunas; em tela estreita, a tabela rola.
+  const fixed = columns.some((c) => c.width)
+
   return (
-    <Table className={cn(rowHref && "[&_tbody_tr:last-child_td]:border-b-0", className)}>
+    <Table
+      className={cn(
+        rowHref && "[&_tbody_tr:last-child_td]:border-b-0",
+        fixed && "min-w-180 table-fixed",
+        className
+      )}
+    >
       <TableHeader>
         <TableRow>
           {columns.map((c) => {
@@ -65,6 +76,7 @@ function DataTable<Row extends { id?: string | number }>({
             return (
               <TableHead
                 key={c.key}
+                style={{ width: c.width }}
                 aria-sort={
                   direction ? (direction === "asc" ? "ascending" : "descending") : undefined
                 }
@@ -108,6 +120,7 @@ function DataTable<Row extends { id?: string | number }>({
                   className={cn(
                     c.align === "right" && "text-right",
                     c.numeric && "tabular-nums",
+                    fixed && !c.actions && "truncate",
                     rowHref && "relative",
                     edge
                   )}
@@ -125,6 +138,7 @@ function DataTable<Row extends { id?: string | number }>({
                   {rowHref && c.rowLink ? (
                     <Link
                       href={rowHref(row)}
+                      title={fixed && typeof content === "string" ? content : undefined}
                       className="font-medium text-ink no-underline outline-none after:absolute after:inset-0"
                     >
                       {content}

@@ -44,6 +44,7 @@ import {
 } from "@/components/eternatus"
 
 import { ActionMenuDemo } from "./action-menu-demo"
+import { CoverImageDemo } from "./cover-image-demo"
 import { EventsTableDemo } from "./events-table-demo"
 import { RoundTimerDemo } from "./round-timer-demo"
 
@@ -465,10 +466,19 @@ export default function Home() {
         <section className="flex flex-col gap-6">
           <SectionHeading
             eyebrow="Lista de eventos"
-            title="Tabela que ordena e abre pela linha"
-            description="DataTable com colunas ordenáveis, linha inteira clicável e destaque na que acabou de mudar. Publicar confirma em primary; excluir, em danger."
+            title="Lista com busca e filtros"
+            description="SearchField e FilterSelect em cima, DataTable embaixo: ordena e abre pela linha. O FloatingAlert confirma a ação e some em 8 segundos."
           />
           <EventsTableDemo />
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Formulários"
+            title="Imagem de capa"
+            description="ImageCropField ajusta o trecho que aparece no cartão. CroppedImage mostra o mesmo corte em qualquer largura."
+          />
+          <CoverImageDemo />
         </section>
 
         <section className="flex flex-col gap-6">
