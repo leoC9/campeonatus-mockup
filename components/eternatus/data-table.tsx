@@ -95,7 +95,7 @@ function DataTable<Row extends { id?: string | number }>({
             className={cn(
               "data-highlighted:bg-info-soft/45",
               rowHref &&
-                "relative transition-colors focus-within:bg-info-soft/45 hover:bg-info-soft/45"
+                "transition-colors hover:bg-info-soft/45 has-[a:focus-visible]:bg-info-soft/45 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-navy-800 has-[[aria-expanded=true]]:bg-info-soft/45"
             )}
           >
             {columns.map((c) => {
@@ -108,22 +108,33 @@ function DataTable<Row extends { id?: string | number }>({
                   className={cn(
                     c.align === "right" && "text-right",
                     c.numeric && "tabular-nums",
+                    rowHref && "relative",
                     edge
                   )}
                 >
+                  {/* O link cobre cada célula, e não a linha: até o Safari 26, `relative` em
+                      <tr> não vale, e o link da última linha cobriria a tabela toda. */}
+                  {rowHref && !c.rowLink ? (
+                    <Link
+                      href={rowHref(row)}
+                      aria-hidden
+                      tabIndex={-1}
+                      className="absolute inset-0 outline-none"
+                    />
+                  ) : null}
                   {rowHref && c.rowLink ? (
                     <Link
                       href={rowHref(row)}
-                      className="font-medium text-ink no-underline outline-none after:absolute after:inset-0 focus-visible:after:rounded-sm focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-navy-800"
+                      className="font-medium text-ink no-underline outline-none after:absolute after:inset-0"
                     >
                       {content}
                     </Link>
                   ) : rowHref && c.actions ? (
                     <div
                       className={cn(
-                        "pointer-events-none relative z-1 flex items-center gap-1 *:pointer-events-auto",
+                        "relative z-1 flex w-fit items-center gap-1",
                         // O desenho do ícone, e não a área de toque, alinha com o título da coluna.
-                        c.align === "right" ? "-mr-3.5 justify-end md:-mr-2" : "-ml-3.5 md:-ml-2"
+                        c.align === "right" ? "-mr-3.5 ml-auto md:-mr-2" : "-ml-3.5 md:-ml-2"
                       )}
                     >
                       {content}

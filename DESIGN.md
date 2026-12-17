@@ -81,6 +81,7 @@ Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `d
 - **2026-12-17 · Menu da linha mais leve.** O "⋯" vira "⋮", com 32px no desktop e hover translúcido, que funciona sobre a linha destacada. O motivo do item bloqueado sai do menu e vai para um `Tooltip`, aberto pelo mouse ou pelo foco; o leitor de tela continua lendo.
 - **2026-12-17 · Peças da lista e do formulário de eventos.** `DataTable` ordena, abre pela linha e destaca a que mudou. `Tabs` ganha `variant="line"` para as partes de um formulário. `EventCard` aceita capa 5:2. `ConfirmDialog` aceita a pergunta curta em `title` e `tone="default"` para o que não tira nada do lugar. `Segmented` ganha `size="sm"`.
 - **2026-12-17 · Confirmar destrutivo preenchido.** Com o `primary` preenchido, o confirmar em outline ficava mais fraco que o "Publicar" da mesma janela. "Excluir" e "Dropar" passam a ter fundo `danger-ink` com texto `on-navy` (8,0:1). O foco inicial continua em Cancelar.
+- **2026-12-17 · Relógio da rodada em outline.** "Iniciar" e "Pausar" preenchidos disputavam com "Reportar rodada" na mesma tela. Os botões do `RoundTimer` passam todos a `secondary`.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42

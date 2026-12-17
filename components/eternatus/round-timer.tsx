@@ -72,11 +72,16 @@ function RoundTimer({
       </div>
       <div className="grid grid-cols-2 gap-3 md:flex md:flex-wrap">
         {running ? (
-          <Button onClick={onPause} className="col-span-2 md:col-span-1">
+          <Button variant="secondary" onClick={onPause} className="col-span-2 md:col-span-1">
             Pausar
           </Button>
         ) : (
-          <Button onClick={onStart} disabled={over} className="col-span-2 md:col-span-1">
+          <Button
+            variant="secondary"
+            onClick={onStart}
+            disabled={over}
+            className="col-span-2 md:col-span-1"
+          >
             Iniciar
           </Button>
         )}
