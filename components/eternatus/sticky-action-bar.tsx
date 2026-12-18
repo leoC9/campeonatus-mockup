@@ -59,7 +59,9 @@ function StickyActionBar({
 
 /** Verdadeiro enquanto alguma parte do elemento `id` está na tela, acima da barra. */
 function useInView(id: string | undefined) {
-  const [inView, setInView] = React.useState(false)
+  // Com id, começa oculta: o servidor não sabe onde o elemento está, e a barra não pisca sobre ele
+  // antes da hidratação. O observer mostra a barra se o elemento não estiver na tela.
+  const [inView, setInView] = React.useState(Boolean(id))
 
   React.useEffect(() => {
     if (!id) return
