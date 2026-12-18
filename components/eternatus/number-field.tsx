@@ -5,12 +5,15 @@ import { cn } from "cn"
 import { MinusIcon, PlusIcon } from "lucide-react"
 
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+
+import { FieldLabel } from "./field-label"
 
 // Número pequeno com botões − e + de 44px (vagas, rodadas, mesas).
 // Label e hint como no TextField; o valor nunca sai de `min`…`max`.
 function NumberField({
   label,
+  help,
+  helpLabel,
   hint,
   error,
   id,
@@ -28,6 +31,10 @@ function NumberField({
   hint?: string
   /** Mensagem de erro; deixa a borda e o texto em `danger`. */
   error?: string
+  /** Dica no "?" ao lado do rótulo, num `Tooltip`. Só no backoffice. */
+  help?: string
+  /** Nome do "?" para o leitor de tela. Padrão: "Ajuda sobre {label}". */
+  helpLabel?: string
   id?: string
   value?: number
   defaultValue?: number
@@ -60,7 +67,7 @@ function NumberField({
 
   return (
     <div data-slot="number-field" className={cn("flex flex-col gap-1.5", className)}>
-      <Label htmlFor={inputId}>{label}</Label>
+      <FieldLabel htmlFor={inputId} label={label} help={help} helpLabel={helpLabel} />
       <div
         className={cn(
           "inline-flex w-fit overflow-hidden rounded-md border bg-card",
