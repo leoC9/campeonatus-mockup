@@ -27,6 +27,7 @@ import {
   CopyLinkField,
   DataTable,
   EmptyState,
+  CroppedImage,
   EventCard,
   FileUpload,
   Hero,
@@ -198,6 +199,45 @@ export default async function Home() {
             >
               <span>R$ 25,00</span>
               <Button variant="link">Avise-me</Button>
+            </EventCard>
+          </div>
+          {/* Site: cartões com e sem capa e nome longo; `stretch` iguala a fileira e alinha a ação. */}
+          <div data-demo="event-card-stretch" className="grid gap-4 md:grid-cols-3">
+            <EventCard
+              stretch
+              footer="block"
+              when="Sexta, 25/09 · 19h30"
+              status="Inscrições abertas"
+              title="Liguinha Eternatus #25"
+              meta="Standard · Bo3 · R$ 25,00 · 24 vagas"
+              cover={<CroppedImage src="/demo/capa-evento.svg" alt="" />}
+            >
+              <Button variant="secondary" block>
+                Ver evento
+              </Button>
+            </EventCard>
+            <EventCard
+              stretch
+              footer="block"
+              when="Sábado, 26/09 · 14h"
+              status="Últimas vagas"
+              statusTone="danger"
+              title="Pré-release Destinos Ancestrais com troca de pacotes"
+              meta="Selado · Bo1 · R$ 160,00 · 32 vagas"
+            >
+              <Button variant="secondary" block>
+                Ver evento
+              </Button>
+            </EventCard>
+            <EventCard
+              stretch
+              when="Quinta · 19h30"
+              status="Abertas"
+              title="Liguinha Eternatus #24"
+              meta="Standard · Suíço 4 · Bo3"
+            >
+              <span>R$ 25,00 · 18/24</span>
+              <Button variant="link">Inscrever-se</Button>
             </EventCard>
           </div>
         </section>
