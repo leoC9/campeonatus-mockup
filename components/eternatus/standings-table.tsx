@@ -16,7 +16,7 @@ type StandingsPlayer = {
   position: number
   /** Nickname do jogador. */
   name: string
-  /** "4–0–0". */
+  /** Campanha em vitórias–derrotas–empates (V–D–E), ex.: "3–0–1". */
   record: string
   points: number
   /** "61,1%". */
@@ -56,7 +56,7 @@ function StandingsTable({
           <TableRow className="bg-cream">
             <TableHead className="w-14">#</TableHead>
             <TableHead>Jogador</TableHead>
-            <TableHead className="text-right">V–E–D</TableHead>
+            <TableHead className="text-right">V–D–E</TableHead>
             <TableHead className="text-right">Pts</TableHead>
             <TableHead className="text-right">OWR</TableHead>
             {hasOowr ? <TableHead className="text-right">OOWR</TableHead> : null}
