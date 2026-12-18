@@ -43,7 +43,7 @@ function notify(notice: FloatingNotice) {
 function FloatingAlert({
   className,
 }: {
-  /** Posição: com a Sidebar de 200px, `left-50` centraliza no conteúdo. */
+  /** Posição. Com a `Sidebar` fixa na lateral, ele já centraliza no conteúdo. */
   className?: string
 }) {
   const cameFrom = React.useRef<HTMLElement | null>(null)
@@ -92,7 +92,9 @@ function FloatingAlert({
         // A contagem é esta animação: sem ela, o aviso não some.
         progressClassName="animate-[floating-alert-timer_8s_linear_forwards]"
         className={cn(
-          "pointer-events-none fixed inset-x-0 top-6 z-50 flex justify-center px-4 outline-none",
+          // Com a Sidebar fixa na lateral (`sticky`, o padrão), centraliza no conteúdo e acompanha
+          // quando ela recolhe. Numa vitrine com a Sidebar `static`, fica no centro da tela.
+          "pointer-events-none fixed inset-x-0 top-6 z-50 flex justify-center px-4 outline-none transition-[left] duration-200 in-[body:has([data-slot=sidebar].sticky)]:left-63 in-[body:has([data-slot=sidebar].sticky[data-collapsed])]:left-16 motion-reduce:transition-none",
           className
         )}
         toastClassName="pointer-events-auto max-w-full rounded-lg shadow-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800 md:max-w-140"

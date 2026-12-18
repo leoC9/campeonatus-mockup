@@ -22,7 +22,13 @@ export { RoundTimer } from "./round-timer"
 export { SearchField } from "./search-field"
 export { SectionHeading } from "./section-heading"
 export { Segmented, type SegmentedOption } from "./segmented"
-export { Sidebar, type SidebarItem } from "./sidebar"
+export {
+  Sidebar,
+  type SidebarAccount,
+  type SidebarItem,
+  type SidebarLiveTournament,
+} from "./sidebar"
+export { SIDEBAR_COOKIE, SIDEBAR_COOKIE_MAX_AGE, isSidebarCollapsed } from "./sidebar-state"
 export { SiteHeader } from "./site-header"
 export { StandingsRow } from "./standings-row"
 export { StandingsTable, type StandingsPlayer } from "./standings-table"

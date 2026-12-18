@@ -1,4 +1,5 @@
-import { InboxIcon } from "lucide-react"
+import { cookies } from "next/headers"
+import { CalendarIcon, InboxIcon } from "lucide-react"
 
 import { Alert } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -29,11 +30,13 @@ import {
   EventCard,
   FileUpload,
   Hero,
+  isSidebarCollapsed,
   NumberField,
   PageHeader,
   ProgressCard,
   SectionHeading,
   Segmented,
+  SIDEBAR_COOKIE,
   Sidebar,
   SiteHeader,
   StandingsRow,
@@ -65,7 +68,15 @@ const championships: Championship[] = [
   { id: 23, name: "Liguinha Eternatus #23", date: "11/09", format: "Suíço 4 · Bo3", players: 22, status: "Finalizado", tone: "neutral", action: "Standings" },
 ]
 
-export default function Home() {
+// No app, é a server action que encerra a sessão. Aqui não faz nada.
+async function signOut() {
+  "use server"
+}
+
+export default async function Home() {
+  // Como no app: o cookie é lido no servidor e a Sidebar já abre na largura certa.
+  const sidebarCollapsed = isSidebarCollapsed((await cookies()).get(SIDEBAR_COOKIE)?.value)
+
   return (
     <div className="flex flex-1 flex-col bg-paper">
       <SiteHeader>
@@ -518,16 +529,18 @@ export default function Home() {
 
       <section className="mx-auto mb-12 flex w-full max-w-[1120px] overflow-hidden rounded-xl shadow-panel">
         <Sidebar
-          items={["Campeonatos", "Jogadores", "Eventos do site"]}
-          active="Campeonatos"
-          footer={
-            <div className="flex flex-col items-start gap-3">
-              <span>Loja Eternatus · lojista</span>
-              <Button variant="hero-ghost" size="sm">
-                Sair
-              </Button>
-            </div>
-          }
+          className="static h-auto"
+          items={[{ label: "Eventos", href: "#", icon: <CalendarIcon aria-hidden />, current: true }]}
+          live={[
+            { id: 1, name: "Liguinha Eternatus", edition: "#24", round: 3, status: "running", href: "#" },
+            { id: 2, name: "GLC de quinta", round: 2, status: "ready", href: "#" },
+            { id: 3, name: "Liguinha Iniciante", edition: "#03", round: 1, status: "running", href: "#" },
+          ]}
+          siteHref="#"
+          subtitle="Eternatus TCG"
+          account={{ name: "Admin Eternatus", role: "Organizador", href: "#" }}
+          defaultCollapsed={sidebarCollapsed}
+          onSignOut={signOut}
         />
         <div className="flex flex-1 flex-col gap-6 bg-cream p-8">
           <div className="flex items-center justify-between gap-4">
