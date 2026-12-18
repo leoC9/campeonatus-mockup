@@ -66,7 +66,9 @@ function useInView(id: string | undefined) {
     const target = document.getElementById(id)
     if (!target) return
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        // Numa rolagem rápida, um callback traz várias mudanças do mesmo alvo: vale a última.
+        const entry = entries.at(-1)
         if (entry) setInView(entry.isIntersecting)
       },
       // A faixa de baixo é a da barra (com hint, ~90px): o que fica atrás dela não conta.
