@@ -11,8 +11,9 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
 // Detalhe público de um evento finalizado (E1-PUB-03 + E1-PUB-06), com dados fixos.
-// Reproduz a estrutura de app/(public)/(content)/eventos/[id]/page.tsx do app: container
-// de 1120px com padding 24/32, conteúdo em max-w-2xl, e o rodapé da loja.
+// Container de 1120px com padding 24/32, como app/(public)/(content)/eventos/[id]/page.tsx.
+// Até lg, uma coluna de leitura (max-w-2xl); no desktop, duas colunas: o evento à
+// esquerda e o standings à direita. Rodapé da loja com o link "Legal e Termos" (CAM-71).
 // Fica numa rota própria porque a StickyActionBar é fixa e cobriria a vitrine inteira.
 // O standings público nunca mostra crédito, nome completo nem POPID.
 
@@ -48,29 +49,31 @@ export default function EventoFinalizado() {
 
       <main className="flex-1 px-6 py-12 md:px-8">
         <div className="mx-auto max-w-[1120px]">
-          <div className="flex max-w-2xl flex-col gap-6">
-            <div className="overflow-hidden rounded-lg border border-line">
-              <CroppedImage src="/demo/capa-evento.svg" alt="" />
-            </div>
-            <header className="flex flex-col gap-2">
-              <Eyebrow>Quinta, 18/09 · 19h30</Eyebrow>
-              <h1 className="m-0 type-h1 text-balance wrap-anywhere">Liguinha Eternatus #24</h1>
-              <p className="m-0 type-small text-ink-muted tabular-nums">
-                Standard · Bo3 · 18 jogadores · 4 rodadas
-              </p>
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Badge tone="neutral">Finalizado</Badge>
-                <Badge tone="outline">Campeonato</Badge>
-                <Button asChild variant="link" className="hidden md:inline-flex">
-                  <a href="#standings">Standings</a>
-                </Button>
+          {/* Celular e tablet: uma coluna. Desktop (lg): o evento numa coluna de 340px que
+              acompanha a rolagem, e o standings no resto da largura. */}
+          <div className="flex max-w-2xl flex-col gap-6 lg:grid lg:max-w-none lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-14">
+            <aside className="flex flex-col gap-6 lg:sticky lg:top-6 lg:gap-5">
+              <div className="overflow-hidden rounded-lg border border-line">
+                {/* A capa vem em 5:2; na coluna do desktop ela fica 4:3 e corta as laterais. */}
+                <CroppedImage src="/demo/capa-evento.svg" alt="" className="lg:aspect-4/3" />
               </div>
-            </header>
+              <header className="flex flex-col gap-2">
+                <Eyebrow>Quinta, 18/09 · 19h30</Eyebrow>
+                <h1 className="m-0 type-h1 text-balance wrap-anywhere">Liguinha Eternatus #24</h1>
+                <p className="m-0 type-small text-ink-muted tabular-nums">
+                  Standard · Bo3 · 18 jogadores · 4 rodadas
+                </p>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <Badge tone="neutral">Finalizado</Badge>
+                  <Badge tone="outline">Campeonato</Badge>
+                </div>
+              </header>
 
-            <p className="m-0 type-body text-pretty wrap-anywhere">
-              Liguinha semanal da casa, em suíço com partidas em melhor de 3. Pagamento no balcão até
-              19h15, antes da chamada de presença.
-            </p>
+              <p className="m-0 type-body text-pretty wrap-anywhere">
+                Liguinha semanal da casa, em suíço com partidas em melhor de 3. Pagamento no balcão
+                até 19h15, antes da chamada de presença.
+              </p>
+            </aside>
 
             <section id="standings" className="flex scroll-mt-6 flex-col gap-4">
               <div className="flex flex-col gap-1">
@@ -111,13 +114,13 @@ export default function EventoFinalizado() {
                 </p>
               ) : null}
             </section>
-
-            <StickyActionBar className="md:hidden" hideWhenInView="standings">
-              <Button asChild block>
-                <a href="#standings">Ver standings</a>
-              </Button>
-            </StickyActionBar>
           </div>
+
+          <StickyActionBar className="md:hidden" hideWhenInView="standings">
+            <Button asChild block>
+              <a href="#standings">Ver standings</a>
+            </Button>
+          </StickyActionBar>
         </div>
       </main>
 
@@ -125,6 +128,12 @@ export default function EventoFinalizado() {
         <div className="mx-auto flex max-w-[1120px] flex-col gap-1">
           <p className="m-0 type-small font-medium text-ink">Eternatus Card House</p>
           <p className="m-0 type-small text-ink-muted">Campeonatos de Pokémon TCG</p>
+          <a
+            href="#legal"
+            className="self-start type-small text-navy-800 underline underline-offset-3"
+          >
+            Legal e Termos
+          </a>
         </div>
       </footer>
     </div>
