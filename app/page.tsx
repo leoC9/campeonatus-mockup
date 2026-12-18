@@ -254,7 +254,7 @@ export default async function Home() {
             showCredit
             players={[
               { position: 1, name: "rafa.nog", record: "4–0–0", points: 12, owr: "61,1%", oowr: "55,8%", credit: "R$ 60,00" },
-              { position: 2, name: "nanda.tcg", record: "3–1–0", points: 9, owr: "58,3%", oowr: "54,2%", credit: "R$ 42,00" },
+              { position: 2, name: "nanda.tcg", record: "3–0–1", points: 10, owr: "58,3%", oowr: "54,2%", credit: "R$ 42,00" },
               { position: 3, name: "lipe.pkm", record: "3–1–0", points: 9, owr: "55,0%", oowr: "51,7%", credit: "R$ 30,00" },
               { position: 4, name: "pedro.hbk", record: "3–1–0", points: 9, owr: "52,4%", oowr: "50,1%", credit: "R$ 18,00" },
               { position: 5, name: "bia.charizard", record: "2–2–0", points: 6, owr: "49,0%", oowr: "48,3%" },
@@ -263,7 +263,7 @@ export default async function Home() {
           />
           <div className="flex max-w-[360px] flex-col gap-2 md:hidden">
             <StandingsRow position={1} name="rafa.nog" owr="61,1%" points={12} record="4–0–0" highlight />
-            <StandingsRow position={2} name="nanda.tcg" owr="58,3%" points={9} record="3–1–0" />
+            <StandingsRow position={2} name="nanda.tcg" owr="58,3%" points={10} record="3–0–1" />
             <StandingsRow position={3} name="lipe.pkm" owr="55,0%" points={9} record="3–1–0" />
             <StandingsRow position={4} name="pedro.hbk" owr="52,4%" points={9} record="3–1–0" me />
             <StandingsRow position={17} name="joao.dropou" owr="40,2%" points={3} record="1–1–0" dropped />

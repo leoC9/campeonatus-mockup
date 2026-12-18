@@ -9,7 +9,8 @@ import { Badge } from "@/components/ui/badge"
 
 import { podium, PositionChip } from "./podium"
 
-// Linha da tabela pública no celular: posição, jogador, OWR, pontos e V-E-D.
+// Linha da tabela pública no celular: posição, jogador, OWR, pontos e V–D–E
+// (vitórias–derrotas–empates, ex.: "3–0–1").
 // Top 3 com medalha e moldura tingida (ouro, prata, bronze); `highlight`
 // reforça o líder. `credit` só no standings final.
 // Com `oowr`, a linha expande (Radix Collapsible) para mostrar OWR e OOWR.
@@ -34,7 +35,7 @@ function StandingsRow({
   /** "54,2%". Quando vem, OWR e OOWR ficam numa área expansível. */
   oowr?: string
   points: number
-  /** "4–0–0". */
+  /** Campanha em vitórias–derrotas–empates (V–D–E), ex.: "3–0–1". */
   record: string
   /** "R$ 42,00". Só no standings final; nunca na tabela ao vivo. */
   credit?: string
