@@ -1,3 +1,5 @@
+"use client"
+
 import { cn } from "cn"
 
 import { Progress } from "@/components/ui/progress"
@@ -5,6 +7,8 @@ import { Progress } from "@/components/ui/progress"
 // Progresso compacto, dentro de um cartão: "Rodada 3 de 4" à esquerda (medium),
 // "5 de 8 mesas" à direita (ink-muted), sobre a barra de 6px. Para o painel da
 // rodada, com o número grande, use o ProgressCard.
+// É "use client" porque passa uma função (getValueLabel) ao Progress, e um
+// componente do servidor não pode fazer isso.
 function ProgressLine({
   label,
   detail,
