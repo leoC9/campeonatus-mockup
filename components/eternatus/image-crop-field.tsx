@@ -13,11 +13,11 @@ import { MAX_ZOOM, clamp, cropPlacement, initialCrop, minZoom, type ImageCrop } 
 import { Segmented } from "./segmented"
 
 type ImageCropValue = {
-  /** URL da imagem salva ou, com `file`, o object URL que o campo criou. */
+  /** URL da capa salva (já cortada em 5:2) ou, com `file`, o object URL que o campo criou. */
   src: string
-  /** O corte. Uma imagem salva sem corte aparece preenchendo, pelo centro. */
+  /** O corte da imagem escolhida agora. Sem `file`, é ignorado: a capa salva já vem cortada. */
   crop?: ImageCrop
-  /** O arquivo escolhido agora, para o envio. Ausente na imagem já salva. */
+  /** O arquivo escolhido agora, para o envio. Ausente na capa já salva. */
   file?: File
 }
 
@@ -44,6 +44,7 @@ function sliderToZoom(position: number, min: number) {
 
 // Capa do evento: soltar ou escolher a imagem e ajustar o trecho que aparece no
 // cartão. Controlado: `value` guarda a imagem e o corte; a prévia é o CroppedImage.
+// A capa já salva (sem `file`) aparece pronta, sem ajuste: para mudar, envia-se outra.
 function ImageCropField({
   label = "Imagem",
   value,
@@ -55,7 +56,7 @@ function ImageCropField({
   className,
 }: {
   label?: string
-  /** `null` sem imagem. Numa edição, `{ src, crop }` do que está salvo. */
+  /** `null` sem imagem. Numa edição, `{ src }` da capa já cortada. */
   value: ImageCropValue | null
   /** A cada imagem escolhida ou ajuste; `null` quando a pessoa remove. */
   onChange: (value: ImageCropValue | null) => void
@@ -78,33 +79,14 @@ function ImageCropField({
   const sliding = React.useRef(false)
   // O problema vale para a imagem que estava na tela: outra no lugar o apaga.
   const [refusal, setRefusal] = React.useState<{ src?: string; text: string }>()
-  // A imagem salva é medida aqui: serve de corte quando ela veio sem um.
-  const [saved, setSaved] = React.useState<{ src: string; crop?: ImageCrop }>()
   const [movedSrc, setMovedSrc] = React.useState<string>()
 
   const src = value?.src
   const problem = refusal && refusal.src === src ? refusal.text : undefined
   const setProblem = (text?: string) => setRefusal(text ? { src, text } : undefined)
-  const isNew = Boolean(value?.file)
-  const measured = saved?.src === src ? saved : undefined
-  const broken = Boolean(measured && !measured.crop)
-  const crop = broken ? undefined : (value?.crop ?? measured?.crop)
-
-  React.useEffect(() => {
-    if (!src || isNew) return
-    let current = true
-    const image = new Image()
-    image.onload = () => {
-      if (current) setSaved({ src, crop: { ...initialCrop(image), zoom: 1 } })
-    }
-    image.onerror = () => {
-      if (current) setSaved({ src })
-    }
-    image.src = src
-    return () => {
-      current = false
-    }
-  }, [src, isNew])
+  // A capa salva já vem cortada em 5:2: aparece como está, sem medir nem ajustar.
+  const saved = Boolean(value && !value.file)
+  const crop = saved ? undefined : value?.crop
 
   // O object URL só é liberado quando outra imagem entra no lugar: com o campo
   // fora da tela (outra aba do formulário), o valor continua com quem usa.
@@ -127,7 +109,7 @@ function ImageCropField({
   })
 
   const { check, restriction, typeMessage } = fileRules(accept, maxSizeMb)
-  const message = problem ?? error ?? (broken ? "Não deu para abrir a imagem salva. Troque ou remova." : undefined)
+  const message = problem ?? error
   const messageId = message ? `${inputId}-error` : undefined
   const restrictionId = `${inputId}-restriction`
   const hintId = `${inputId}-hint`
@@ -268,8 +250,8 @@ function ImageCropField({
             <div
               ref={frameRef}
               data-slot="image-crop-frame"
-              role="group"
-              aria-label="Posição da imagem no cartão"
+              role={saved ? "img" : "group"}
+              aria-label={saved ? "Capa salva" : "Posição da imagem no cartão"}
               aria-describedby={hintId}
               tabIndex={movable ? 0 : -1}
               onKeyDown={(e) => {
@@ -292,9 +274,7 @@ function ImageCropField({
                   {flat ? null : <span className="absolute bg-navy-950/50" style={layer} />}
                 </div>
               ) : null}
-              {broken ? null : (
-                <CroppedImage src={value.src} crop={crop} alt="" className="absolute inset-0" />
-              )}
+              <CroppedImage src={value.src} crop={crop} alt="" className="absolute inset-0" />
               {movable && !offCenter && movedSrc !== src ? (
                 <span
                   aria-hidden
@@ -324,11 +304,13 @@ function ImageCropField({
             </div>
           </div>
           <span id={hintId} className="sr-only">
-            {movable
-              ? "Arraste para escolher o trecho que aparece no cartão. Use as setas do teclado para mover."
-              : min === 1
-                ? "A imagem já está na proporção do cartão."
-                : "A imagem aparece inteira no cartão."}
+            {saved
+              ? "A capa como aparece no cartão. Para mudar, envie outra imagem."
+              : movable
+                ? "Arraste para escolher o trecho que aparece no cartão. Use as setas do teclado para mover."
+                : min === 1
+                  ? "A imagem já está na proporção do cartão."
+                  : "A imagem aparece inteira no cartão."}
           </span>
         </>
       ) : (
