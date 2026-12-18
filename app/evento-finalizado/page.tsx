@@ -41,7 +41,7 @@ export default function EventoFinalizado() {
   const hasDrop = players.some((p) => p.dropped)
 
   return (
-    <div className="flex flex-1 flex-col bg-paper max-md:pb-[calc(68px+env(safe-area-inset-bottom))] [&_[data-slot=sticky-action-bar-spacer]]:hidden">
+    <div className="flex flex-1 flex-col bg-paper max-md:has-[[data-slot=sticky-action-bar]:not([data-hidden])]:pb-[calc(68px+env(safe-area-inset-bottom))] [&_[data-slot=sticky-action-bar-spacer]]:hidden">
       <SiteHeader>
         <Button variant="link">Eventos</Button>
       </SiteHeader>
@@ -112,7 +112,7 @@ export default function EventoFinalizado() {
               ) : null}
             </section>
 
-            <StickyActionBar className="md:hidden">
+            <StickyActionBar className="md:hidden" hideWhenInView="standings">
               <Button asChild block>
                 <a href="#standings">Ver standings</a>
               </Button>
