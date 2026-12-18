@@ -80,6 +80,8 @@ function ImageCropField({
   // O problema vale para a imagem que estava na tela: outra no lugar o apaga.
   const [refusal, setRefusal] = React.useState<{ src?: string; text: string }>()
   const [movedSrc, setMovedSrc] = React.useState<string>()
+  // A capa salva que não abriu (404, link vencido): guarda o src para o aviso.
+  const [brokenSrc, setBrokenSrc] = React.useState<string>()
 
   const src = value?.src
   const problem = refusal && refusal.src === src ? refusal.text : undefined
@@ -87,6 +89,22 @@ function ImageCropField({
   // A capa salva já vem cortada em 5:2: aparece como está, sem medir nem ajustar.
   const saved = Boolean(value && !value.file)
   const crop = saved ? undefined : value?.crop
+  const broken = saved && brokenSrc === src
+
+  // Só o erro da capa salva: a imagem nova já foi aberta em pick(). Abre de novo
+  // aqui, e não no onError da <img>, porque o erro pode chegar antes da hidratação.
+  React.useEffect(() => {
+    if (!saved || !src) return
+    let current = true
+    const image = new Image()
+    image.onerror = () => {
+      if (current) setBrokenSrc(src)
+    }
+    image.src = src
+    return () => {
+      current = false
+    }
+  }, [saved, src])
 
   // O object URL só é liberado quando outra imagem entra no lugar: com o campo
   // fora da tela (outra aba do formulário), o valor continua com quem usa.
@@ -109,7 +127,7 @@ function ImageCropField({
   })
 
   const { check, restriction, typeMessage } = fileRules(accept, maxSizeMb)
-  const message = problem ?? error
+  const message = problem ?? error ?? (broken ? "Não deu para abrir a imagem salva. Troque ou remova." : undefined)
   const messageId = message ? `${inputId}-error` : undefined
   const restrictionId = `${inputId}-restriction`
   const hintId = `${inputId}-hint`

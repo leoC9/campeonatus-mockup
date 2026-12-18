@@ -17,6 +17,7 @@ function Campo(p){
 ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
   h(Campo,{label:'Imagem nova, em ajuste',inicial:{src:foto,crop:{ratio:1.5,zoom:1,x:0,y:0.1,fill:'blur'},file:new File([''],'capa.png',{type:'image/png'})}}),
   h(Campo,{label:'Capa salva, na edição',inicial:{src:salva}}),
+  h(Campo,{label:'Capa salva que não abre',inicial:{src:'/capa-que-nao-existe.png'}}),
   h(Campo,{label:'Sem imagem',inicial:null})));
 </script>
 </body>
