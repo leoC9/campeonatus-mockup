@@ -9,6 +9,8 @@ import { Card } from "@/components/ui/card"
 // Cartão que é um link inteiro: nome com status ao lado, meta embaixo e, no pé,
 // o que o cartão acompanha (um ProgressLine, por exemplo). Na lista de eventos,
 // os campeonatos em andamento: "Em andamento" em info, "Pronta para fechar" em ready.
+// Em cartão estreito (`@max-md`: até 448px de conteúdo), o nome ocupa a linha inteira e o status
+// desce, para os cartões de uma grade ficarem alinhados.
 // O aria-label diz tudo o que o cartão mostra e para onde ele leva.
 function LinkCard({
   href,
@@ -40,12 +42,12 @@ function LinkCard({
     <Card
       asChild
       interactive
-      className={cn("justify-between gap-5 px-6 py-5 md:py-5", className)}
+      className={cn("@container justify-between gap-5 px-6 py-5 md:py-5", className)}
     >
       <Link href={href} {...props}>
         <div className="flex min-w-0 flex-col gap-1.5">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="min-w-0 type-h3 wrap-anywhere text-ink">{title}</span>
+            <span className="min-w-0 type-h3 wrap-anywhere text-ink @max-md:basis-full">{title}</span>
             {status ? <Badge tone={statusTone}>{status}</Badge> : null}
           </div>
           {meta ? <span className="type-ui text-ink-muted tabular-nums">{meta}</span> : null}
