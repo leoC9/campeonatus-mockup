@@ -14,8 +14,10 @@ import {
 import { Eyebrow } from "./eyebrow"
 
 // Cartão de evento da vitrine: data, status, nome, formato e ação.
-// Rodapé: "R$ 25,00 · 18/24" à esquerda, <Button variant="link"> à direita.
-// Com `cover`, a capa 5:2 fica no topo e a ação ocupa a largura toda, sem divisória.
+// Rodapé `split`: "R$ 25,00 · 18/24" à esquerda, <Button variant="link"> à direita, com divisória.
+// Rodapé `block`: a ação ocupa a largura toda (<Button block>), sem divisória.
+// Com `cover`, a capa 5:2 fica no topo e o rodapé é `block`. Sem capa, o mesmo
+// cartão com `footer="block"` é o card com capa sem o topo.
 // Evento fechado: status neutral "Em breve" e ação "Avise-me".
 function EventCard({
   when,
@@ -24,6 +26,7 @@ function EventCard({
   status,
   statusTone = "info",
   cover,
+  footer = cover ? "block" : "split",
   children,
   className,
 }: {
@@ -36,6 +39,8 @@ function EventCard({
   statusTone?: VariantProps<typeof badgeVariants>["tone"]
   /** Capa do evento, cortada em 5:2: um `<img className="size-full object-cover">`, por exemplo. */
   cover?: React.ReactNode
+  /** "split": preço à esquerda e link à direita, com divisória. "block": uma ação larga, sem divisória. Padrão: "block" com capa, "split" sem. */
+  footer?: "split" | "block"
   children?: React.ReactNode
   className?: string
 }) {
@@ -48,7 +53,7 @@ function EventCard({
       <CardTitle>{title}</CardTitle>
       <CardDescription>{meta}</CardDescription>
       {children ? (
-        <CardFooter className={cover ? "border-t-0 pt-0" : undefined}>{children}</CardFooter>
+        <CardFooter className={footer === "block" ? "border-t-0 pt-0" : undefined}>{children}</CardFooter>
       ) : null}
     </>
   )
