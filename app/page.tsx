@@ -1,4 +1,5 @@
 import { cookies } from "next/headers"
+import Link from "next/link"
 import { CalendarIcon, InboxIcon } from "lucide-react"
 
 import { Alert } from "@/components/ui/alert"
@@ -246,8 +247,11 @@ export default async function Home() {
           <SectionHeading
             eyebrow="Público"
             title="Standings"
-            description="Top 3 com troféu e medalhas. Tabela no desktop, uma linha por jogador no celular. Crédito só no standings final do backoffice; o público nunca mostra."
+            description="Top 3 com troféu e medalhas. Tabela no desktop, uma linha por jogador no celular. O público mostra OWR e OOWR e nunca o crédito, que fica só no standings final do backoffice."
           />
+          <Button asChild variant="link" className="self-start">
+            <Link href="/evento-finalizado">Ver o standings no detalhe do evento finalizado</Link>
+          </Button>
           <StandingsTable
             className="hidden md:block"
             caption="Standings final da Liguinha #24"
