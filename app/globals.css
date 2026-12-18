@@ -33,6 +33,8 @@
   --bronze-soft: #efdfd3;
   --on-navy: #f7f4ed;
   --on-navy-muted: #b9bfd6;
+  --on-navy-info: #6ea8fe;
+  --on-navy-ready: #34d399;
   --info-soft: #d9e1ee;
   --info-ink: #2f3f75;
   --danger-soft: #f5d0d8;
@@ -133,6 +135,8 @@
   --color-bronze-soft: var(--bronze-soft);
   --color-on-navy: var(--on-navy);
   --color-on-navy-muted: var(--on-navy-muted);
+  --color-on-navy-info: var(--on-navy-info);
+  --color-on-navy-ready: var(--on-navy-ready);
   --color-info-soft: var(--info-soft);
   --color-info-ink: var(--info-ink);
   --color-danger-soft: var(--danger-soft);

@@ -11,4 +11,4 @@ Confirmação que flutua no topo da tela e some sozinha em 8 segundos.
 - No desktop, o `text` fica em uma linha e corta com "…": ponha o nome do item, e não uma explicação.
 - Por baixo é o `react-toastify` na versão sem estilo. Use `notify`, e não o `toast` da lib: `react-toastify` e `react-toastify/unstyled` não dividem a fila.
 - A contagem é a animação `floating-alert-timer`, do `app/globals.css`. Sem ela, o aviso não some.
-- Com a `Sidebar` de 200px, `className="left-50"` centraliza no conteúdo.
+- Com a `Sidebar` fixa na lateral (o padrão, `sticky`), centraliza sozinho no conteúdo, expandida ou recolhida. Com a `Sidebar` em `static`, como numa vitrine, fica no centro da tela.

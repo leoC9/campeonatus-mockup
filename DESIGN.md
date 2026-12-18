@@ -31,7 +31,7 @@ Lendo assim: o sistema do Campeonatus para lojistas e jogadores de TCG, linguage
 
 ```design-tokens
 fonts: Inter
-colors: #e7e3d8, #f7f4ed, #fcfbf8, #eceff3, #dedad0, #8f8a7c, #141d3e, #1d2a56, #2b3a6e, #424773, #1c2344, #5b5f70, #7c2934, #c8903a, #8a5d17, #f3e6cc, #5c6270, #e6e8ec, #7d4a2a, #efdfd3, #b9bfd6, #d9e1ee, #2f3f75, #f5d0d8, #8a2436, #eae9e5, #5f5e5a, #dbe9dd, #23563a
+colors: #e7e3d8, #f7f4ed, #fcfbf8, #eceff3, #dedad0, #8f8a7c, #141d3e, #1d2a56, #2b3a6e, #424773, #1c2344, #5b5f70, #7c2934, #c8903a, #8a5d17, #f3e6cc, #5c6270, #e6e8ec, #7d4a2a, #efdfd3, #b9bfd6, #d9e1ee, #2f3f75, #f5d0d8, #8a2436, #eae9e5, #5f5e5a, #dbe9dd, #23563a, #6ea8fe, #34d399
 radii: 0, 6px, 8px, 12px, 16px, 999px
 ```
 
@@ -86,6 +86,7 @@ Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `d
 - **2026-12-17 · Confirmar destrutivo preenchido.** Com o `primary` preenchido, o confirmar em outline ficava mais fraco que o "Publicar" da mesma janela. "Excluir" e "Dropar" passam a ter fundo `danger-ink` com texto `on-navy` (8,0:1). O foco inicial continua em Cancelar.
 - **2026-12-17 · Relógio da rodada em outline.** "Iniciar" e "Pausar" preenchidos disputavam com "Reportar rodada" na mesma tela. Os botões do `RoundTimer` passam todos a `secondary`.
 - **2026-12-17 · Cartão clicável e progresso compacto.** Os campeonatos em andamento, no topo da lista de eventos, são cartões que abrem a rodada (CAM-95), e o DS não tinha cartão que fosse link. O `Card` ganha `interactive`: com `asChild` sobre um link, borda `navy-800` e fundo `card-hover` (`info-soft` a 45% sobre `card`, token novo) no hover, anel `ring` no foco, troca de cor com `motion-reduce`. Sobre ele vem o `LinkCard` (nome, status, meta e um pé livre) e, para o pé, o `ProgressLine` ("Rodada 3 de 4" e "5 de 8 mesas" sobre a barra de 6px). O verde de "Pronta para fechar" é o tom `ready`, não um hex da tela. A grade de até três por linha fica com a tela.
+- **2026-12-17 · Sidebar que recolhe.** O backoffice ganha os campeonatos ao vivo no menu, e o lojista precisa de largura para a tabela de mesas. A `Sidebar` passa a ter 252px e recolhe para 64px pelo botão do topo ou por Ctrl+B (⌘+B no Mac); recolhida, a marca vira o botão de expandir e cada item mostra uma dica à direita. A escolha vale para todas as telas: fica no cookie `sidebar_recolhida`, que o app lê no servidor para abrir já na largura certa. O item ativo deixa de ter fundo e ganha traço mais grosso no ícone. Entram `on-navy-info` e `on-navy-ready`, só para os pontos dos campeonatos ao vivo.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42
