@@ -4,13 +4,16 @@ import * as React from "react"
 import { cn } from "cn"
 
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+
+import { FieldLabel } from "./field-label"
 
 // Campo de texto com label acima, como no formulário de inscrição por link.
 // `hint` explica o porquê do campo ("Usado para o seu histórico na liga.");
 // `error` põe a borda e a mensagem em `danger`, ligadas ao campo.
 function TextField({
   label,
+  help,
+  helpLabel,
   hint,
   error,
   id,
@@ -21,6 +24,10 @@ function TextField({
   hint?: string
   /** "POPID com 7 dígitos." */
   error?: string
+  /** Dica no "?" ao lado do rótulo, num `Tooltip`. Só no backoffice. */
+  help?: string
+  /** Nome do "?" para o leitor de tela. Padrão: "Ajuda sobre {label}". */
+  helpLabel?: string
   id?: string
 }) {
   const autoId = React.useId()
@@ -30,7 +37,7 @@ function TextField({
 
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <Label htmlFor={inputId}>{label}</Label>
+      <FieldLabel htmlFor={inputId} label={label} help={help} helpLabel={helpLabel} />
       <Input
         id={inputId}
         aria-invalid={error ? true : undefined}
