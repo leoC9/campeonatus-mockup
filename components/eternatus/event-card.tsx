@@ -37,7 +37,7 @@ function EventCard({
   meta: string
   status?: string
   statusTone?: VariantProps<typeof badgeVariants>["tone"]
-  /** Capa do evento, cortada em 5:2: um `<img className="size-full object-cover">`, por exemplo. */
+  /** Capa do evento, cortada em 5:2: um `<CroppedImage alt="">` com a capa salva. */
   cover?: React.ReactNode
   /** "split": preço à esquerda e link à direita, com divisória. "block": uma ação larga, sem divisória. Padrão: "block" com capa, "split" sem. */
   footer?: "split" | "block"
