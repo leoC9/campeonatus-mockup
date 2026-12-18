@@ -5,7 +5,7 @@ Botão de ação: o principal preenchido em `navy-800`, os outros em outline ou 
 - `primary` — fundo `navy-800`, texto `on-navy`; a ação principal da tela. Uma por tela.
 - `secondary` — outline `control-border`, texto `ink` ("Cancelar", "Importar da anterior").
 - `link` — ação de linha em tabela ou cartão ("Abrir", "Standings", "Drop").
-- `ghost` — sem borda, `ink-muted`, para botão só com ícone numa linha de tabela. Leva `aria-label` e `Tooltip`. Bloqueado com motivo: `aria-disabled` no lugar de `disabled`, para continuar no teclado.
+- `ghost` — sem borda, `ink-muted`, para botão só com ícone numa linha de tabela. Leva `aria-label` e `Tooltip`. Com texto, em `size="sm"`, só para "Limpar filtros" no fim da faixa de filtros do `DataTable`. Bloqueado com motivo: `aria-disabled` no lugar de `disabled`, para continuar no teclado.
 - `danger-ghost` — sem borda, texto `danger-ink`, para tirar algo que dá para pôr de volta ("Remover" a imagem). O que não volta abre um `ConfirmDialog`.
 - `hero` / `hero-ghost` — só dentro de `Hero`, sobre `navy-950`: dourado para a principal, claro para a secundária. A exceção é o Sair do backoffice: `hero-ghost` `size="sm"` no rodapé da `Sidebar`, sobre `navy-800`.
 - `block` ocupa a largura toda — use no celular para o CTA do formulário.
