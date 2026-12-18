@@ -2,12 +2,12 @@ import { cn } from "cn"
 import { MedalIcon, TrophyIcon } from "lucide-react"
 
 // Celebração do top 3 no standings: a linha inteira no tom soft do lugar e
-// a medalha um degrau mais escura (deep a 18% por cima do soft), texto deep.
+// a medalha sem fundo, com ícone e número no tom deep.
 // Troféu no 1º e medalha no 2º e 3º. Do 4º em diante, só o número.
 const PODIUM = {
-  1: { chip: "bg-gold-deep/18 text-gold-deep", row: "bg-gold-soft", rail: "border-l-gold", label: "1º lugar" },
-  2: { chip: "bg-silver-deep/18 text-silver-deep", row: "bg-silver-soft", rail: "border-l-silver-deep", label: "2º lugar" },
-  3: { chip: "bg-bronze-deep/18 text-bronze-deep", row: "bg-bronze-soft", rail: "border-l-bronze-deep", label: "3º lugar" },
+  1: { chip: "text-gold-deep", row: "bg-gold-soft", rail: "border-l-gold", label: "1º lugar" },
+  2: { chip: "text-silver-deep", row: "bg-silver-soft", rail: "border-l-silver-deep", label: "2º lugar" },
+  3: { chip: "text-bronze-deep", row: "bg-bronze-soft", rail: "border-l-bronze-deep", label: "3º lugar" },
 } as const
 
 type PodiumPlace = keyof typeof PODIUM
@@ -34,7 +34,7 @@ function PositionChip({ position, className }: { position: number; className?: s
       role="img"
       aria-label={place.label}
       className={cn(
-        "inline-flex h-7 min-w-7 items-center justify-center gap-1 rounded-full px-1.5 font-semibold tabular-nums",
+        "inline-flex h-7 min-w-7 items-center justify-center gap-1 font-semibold tabular-nums",
         place.chip,
         className
       )}
