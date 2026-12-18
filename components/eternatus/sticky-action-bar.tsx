@@ -31,6 +31,8 @@ function StickyActionBar({
         data-slot="sticky-action-bar-spacer"
         className={cn(
           "md:hidden",
+          // Sem a barra, o espaço reservado para ela também sai.
+          hidden && "hidden",
           hint
             ? "h-[calc(90px+env(safe-area-inset-bottom))]"
             : "h-[calc(68px+env(safe-area-inset-bottom))]"
