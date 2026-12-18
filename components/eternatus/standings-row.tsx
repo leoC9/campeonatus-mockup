@@ -72,7 +72,7 @@ function StandingsRow({
           {dropped ? <Badge tone="neutral">Drop</Badge> : null}
         </span>
         {!expandable ? (
-          <span className="text-[11px] leading-4 font-normal text-ink-muted">
+          <span className="type-caption font-normal text-ink-muted">
             OWR {owr}
           </span>
         ) : null}
