@@ -44,11 +44,13 @@ function Switch({
   if (!label) return control
 
   // A linha inteira é o label: tocar em qualquer ponto dela alterna o controle.
+  // Desabilitado, só o label apaga: a descrição costuma dizer o motivo da trava e
+  // continua legível.
   return (
     <label
       data-slot="switch-field"
       className={cn(
-        "flex min-h-11 cursor-pointer items-start gap-3 py-2.5 select-none has-[:disabled]:cursor-not-allowed has-[:disabled]:[&>span]:opacity-45",
+        "flex min-h-11 cursor-pointer items-start gap-3 py-2.5 select-none has-[:disabled]:cursor-not-allowed has-[:disabled]:[&>span>span:first-child]:opacity-45",
         className
       )}
     >

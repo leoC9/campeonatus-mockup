@@ -1,16 +1,19 @@
-<!-- @dsCard group="Content" height=360 -->
+<!-- @dsCard group="Content" height=380 -->
 <!doctype html>
 <html lang="pt-BR">
 <head><meta charset="utf-8"><title>EventCard</title></head>
 <body>
-<div id="r" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:24px"></div>
+<div id="r" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px;align-items:start"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
-function foot(a,b){return h(React.Fragment,null,h('span',null,a),h(E.Button,{variant:'link'},b));}
+var capa='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="600"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#2b3a6e"/><stop offset="1" stop-color="#c8903a"/></linearGradient></defs><rect width="1500" height="600" fill="url(#g)"/><rect x="480" y="90" width="150" height="210" rx="16" fill="#7c2934"/><rect x="675" y="135" width="150" height="210" rx="16" fill="#f7f4ed"/><rect x="870" y="180" width="150" height="210" rx="16" fill="#141d3e"/></svg>');
+function ver(){return h(E.Button,{variant:'secondary',block:true},'Ver evento');}
 ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
-h(E.EventCard,{when:'Quinta · 19h30',status:'Abertas',statusTone:'info',title:'Liguinha Eternatus #24',meta:'Standard · Suíço 4 · Bo3'},foot('R$ 25,00 · 18/24','Inscrever-se')),
-h(E.EventCard,{when:'Sábado · 14h',status:'Últimas vagas',statusTone:'danger',title:'Gym Leader Challenge #08',meta:'GLC · Suíço 3 · Bo1'},foot('R$ 20,00 · 14/16','Inscrever-se')),
-h(E.EventCard,{when:'Sexta, 25/09 · 19h30',status:'Inscrições abertas',title:'Liguinha Eternatus #25',meta:'Standard · Bo3 · R$ 25,00 · 24 vagas',cover:h('div',{style:{height:'100%',background:'var(--info-soft)'}})},h(E.Button,{block:true},'Inscrever-se'))));
+// Site: com capa, o topo 5:2; sem capa, o mesmo cartão sem o topo.
+h(E.EventCard,{when:'Sexta, 25/09 · 19h30',status:'Inscrições abertas',title:'Liguinha Eternatus #25',meta:'Standard · Bo3 · R$ 25,00 · 24 vagas',footer:'block',cover:h(E.CroppedImage,{src:capa,alt:''})},ver()),
+h(E.EventCard,{when:'Sábado, 26/09 · 14h',status:'Últimas vagas',statusTone:'danger',title:'Gym Leader Challenge #08',meta:'GLC · Bo1 · R$ 20,00 · 16 vagas',footer:'block'},ver()),
+// Rodapé split: preço à esquerda, link à direita, com divisória.
+h(E.EventCard,{when:'Quinta · 19h30',status:'Abertas',title:'Liguinha Eternatus #24',meta:'Standard · Suíço 4 · Bo3'},h('span',null,'R$ 25,00 · 18/24'),h(E.Button,{variant:'link'},'Inscrever-se'))));
 </script>
 </body>
 </html>
