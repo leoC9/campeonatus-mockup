@@ -6,4 +6,4 @@ Barra do CTA das telas públicas: fixa no rodapé do celular, estática no fluxo
 - O componente já rende um espaçador do tamanho da barra, para o fim do conteúdo não ficar escondido.
 - No desktop a barra perde fundo e borda e vira uma linha normal da página; o botão pode deixar de ser `block`.
 - Uma barra por tela, com uma ação. Hint com números em tabular.
-- `hideWhenInView` (id de um elemento da página): no celular, a barra some quando esse elemento chega à metade de cima da tela e volta se a pessoa rolar para cima. Use quando a ação leva a um trecho da mesma página, como o "Ver standings" do detalhe do evento finalizado: dentro do standings, a barra não tem mais o que fazer.
+- `hideWhenInView` (id de um elemento da página): no celular, a barra some enquanto qualquer parte desse elemento aparece na tela, acima da barra, e volta quando ele sai. Se o elemento já aparece ao abrir a página, a barra nem chega a aparecer. Use quando a ação leva a um trecho da mesma página, como o "Ver standings" do detalhe do evento finalizado: dentro do standings, a barra não tem mais o que fazer.

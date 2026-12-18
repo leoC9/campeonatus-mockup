@@ -6,9 +6,9 @@ import { cn } from "cn"
 // Barra do CTA das telas públicas. No celular fica fixa no rodapé, acima da
 // área segura do aparelho; a partir de 768px entra no fluxo da página.
 // `children`: um `Button block`. O espaçador evita que a barra cubra o fim
-// do conteúdo. Com `hideWhenInView`, a barra some no celular quando o
-// elemento com esse id chega à metade de cima da tela (ex.: o "Ver standings"
-// some quando o standings aparece) e volta se a pessoa rolar para cima.
+// do conteúdo. Com `hideWhenInView`, a barra some no celular enquanto
+// qualquer parte do elemento com esse id está na tela, acima da barra (ex.: o
+// "Ver standings" some quando o standings aparece). Volta quando ele sai.
 function StickyActionBar({
   hint,
   hideWhenInView,
@@ -17,12 +17,12 @@ function StickyActionBar({
 }: {
   /** Linha curta acima do botão ("R$ 25,00 no balcão · 18 de 24 vagas"). */
   hint?: React.ReactNode
-  /** Id do elemento que, ao chegar à metade de cima da tela, esconde a barra. */
+  /** Id do elemento que esconde a barra enquanto aparece na tela. */
   hideWhenInView?: string
   children: React.ReactNode
   className?: string
 }) {
-  const hidden = useReached(hideWhenInView)
+  const hidden = useInView(hideWhenInView)
 
   return (
     <>
@@ -55,9 +55,9 @@ function StickyActionBar({
   )
 }
 
-/** Verdadeiro com o elemento `id` na metade de cima da tela ou já acima dela. */
-function useReached(id: string | undefined) {
-  const [reached, setReached] = React.useState(false)
+/** Verdadeiro enquanto alguma parte do elemento `id` está na tela, acima da barra. */
+function useInView(id: string | undefined) {
+  const [inView, setInView] = React.useState(false)
 
   React.useEffect(() => {
     if (!id) return
@@ -65,17 +65,16 @@ function useReached(id: string | undefined) {
     if (!target) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry) return
-        // Fora da faixa, conta como alcançado se o elemento já subiu além da tela.
-        setReached(entry.isIntersecting || entry.boundingClientRect.top < 0)
+        if (entry) setInView(entry.isIntersecting)
       },
-      { rootMargin: "0px 0px -50% 0px" }
+      // A faixa de baixo é a da barra (com hint, ~90px): o que fica atrás dela não conta.
+      { rootMargin: "0px 0px -96px 0px" }
     )
     observer.observe(target)
     return () => observer.disconnect()
   }, [id])
 
-  return reached
+  return inView
 }
 
 export { StickyActionBar }
