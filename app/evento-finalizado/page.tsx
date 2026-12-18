@@ -107,7 +107,7 @@ export default function EventoFinalizado() {
 
               {hasDrop ? (
                 <p className="m-0 type-caption text-ink-muted">
-                  Jogador com drop mantém a posição e os pontos até a saída.
+                  Quem deu drop fica na posição que os pontos dão.
                 </p>
               ) : null}
             </section>
