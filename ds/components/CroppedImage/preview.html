@@ -3,15 +3,21 @@
 <html lang="pt-BR">
 <head><meta charset="utf-8"><title>CroppedImage</title></head>
 <body>
-<div id="r" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;padding:24px"></div>
+<div id="r" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding:24px"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
 var foto='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#2b3a6e"/><stop offset="1" stop-color="#c8903a"/></linearGradient></defs><rect width="900" height="600" fill="url(#g)"/><rect x="180" y="150" width="150" height="210" rx="16" fill="#7c2934"/><rect x="375" y="195" width="150" height="210" rx="16" fill="#f7f4ed"/><rect x="570" y="240" width="150" height="210" rx="16" fill="#141d3e"/></svg>');
-function capa(zoom,y){
-  return h('div',{style:{overflow:'hidden',border:'1px solid var(--line)',borderRadius:'var(--radius-lg)'}},
-    h(E.CroppedImage,{src:foto,alt:'Capa da Liguinha #24',crop:{ratio:1.5,zoom:zoom,x:0,y:y,fill:'blur'}}));
+// Uma imagem que não abre: fica o fundo, sem o ícone de imagem quebrada.
+var quebrada='data:image/png;base64,AAAA';
+function caixa(filho){
+  return h('div',{style:{overflow:'hidden',border:'1px solid var(--line)',borderRadius:'var(--radius-lg)'}},filho);
 }
-ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,capa(0.6,0),capa(1,0.1),capa(1.6,-0.1)));
+function capa(zoom,y){
+  return caixa(h(E.CroppedImage,{src:foto,alt:'Capa da Liguinha #24',crop:{ratio:1.5,zoom:zoom,x:0,y:y,fill:'blur'}}));
+}
+ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
+  capa(0.6,0),capa(1,0.1),capa(1.6,-0.1),
+  caixa(h(E.CroppedImage,{src:quebrada,alt:'Capa da Liguinha #25',loading:'lazy'}))));
 </script>
 </body>
 </html>
