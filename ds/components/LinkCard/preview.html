@@ -1,0 +1,19 @@
+<!-- @dsCard group="Content" height=230 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>LinkCard</title></head>
+<body>
+<div id="r" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:24px"></div>
+<script>
+var E=window.Eternatus,h=React.createElement;
+function card(nome,meta,r,rt,feitas,total){
+var pronta=feitas===total,status=pronta?'Pronta para fechar':'Em andamento',rodada='Rodada '+r+' de '+rt;
+return h(E.LinkCard,{key:nome,href:'#',title:nome,meta:meta,status:status,statusTone:pronta?'ready':'info','aria-label':nome+', '+rodada+', '+feitas+' de '+total+' mesas reportadas, '+status.toLowerCase()+'. Abrir a rodada.'},
+h(E.ProgressLine,{label:rodada,detail:feitas+' de '+total+' mesas',value:feitas,max:total}));}
+ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
+card('Liguinha Eternatus #24','19h30 · Standard · Bo3 · 17\u00a0ativos',3,4,5,8),
+card('GLC de quinta','19h · GLC · Bo1 · 12\u00a0ativos',2,4,6,6),
+card('Liguinha Iniciante #03','20h · Standard · Bo1 · 8\u00a0ativos',1,3,1,4)));
+</script>
+</body>
+</html>
