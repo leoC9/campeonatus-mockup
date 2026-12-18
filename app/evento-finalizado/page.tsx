@@ -1,4 +1,5 @@
 import {
+  CroppedImage,
   Eyebrow,
   SiteHeader,
   StandingsRow,
@@ -16,24 +17,24 @@ import { Button } from "@/components/ui/button"
 // O standings público nunca mostra crédito, nome completo nem POPID.
 
 const players: StandingsPlayer[] = [
-  { position: 1, name: "rafa.nog", record: "4–0–0", points: 12, owr: "61,1%", oowr: "55,8%" },
-  { position: 2, name: "nanda.tcg", record: "3–1–0", points: 9, owr: "58,3%", oowr: "54,2%" },
-  { position: 3, name: "lipe.pkm", record: "3–1–0", points: 9, owr: "55,0%", oowr: "51,7%" },
-  { position: 4, name: "pedro.hbk", record: "3–1–0", points: 9, owr: "52,4%", oowr: "50,1%" },
-  { position: 5, name: "bia.charizard", record: "2–2–0", points: 6, owr: "49,0%", oowr: "48,3%" },
-  { position: 6, name: "duda.ttar", record: "2–2–0", points: 6, owr: "47,2%", oowr: "49,0%" },
-  { position: 7, name: "kaio.mew", record: "2–2–0", points: 6, owr: "46,8%", oowr: "50,6%" },
-  { position: 8, name: "thi.gardevoir", record: "2–2–0", points: 6, owr: "44,4%", oowr: "47,1%" },
-  { position: 9, name: "vini.miraidon", record: "2–2–0", points: 6, owr: "42,6%", oowr: "46,0%" },
-  { position: 10, name: "ana.dragapult", record: "2–2–0", points: 6, owr: "41,9%", oowr: "45,2%" },
-  { position: 11, name: "tati.snorlax", record: "1–2–1", points: 4, owr: "46,1%", oowr: "47,6%" },
-  { position: 12, name: "caio.lostbox", record: "1–3–0", points: 3, owr: "53,8%", oowr: "50,9%" },
-  { position: 13, name: "fe.raging", record: "1–3–0", points: 3, owr: "51,2%", oowr: "49,4%" },
-  { position: 14, name: "gui.gholdengo", record: "1–3–0", points: 3, owr: "48,7%", oowr: "48,8%" },
-  { position: 15, name: "joao.ptcg", record: "1–1–0", points: 3, owr: "40,2%", oowr: "44,9%", dropped: true },
-  { position: 16, name: "mari.arceus", record: "0–3–1", points: 1, owr: "43,9%", oowr: "46,5%" },
-  { position: 17, name: "rick.pidgeot", record: "0–4–0", points: 0, owr: "52,0%", oowr: "45,8%" },
-  { position: 18, name: "leo.pidgey", record: "0–4–0", points: 0, owr: "55,6%", oowr: "49,3%" },
+  { position: 1, name: "rafa.nog", record: "4–0–0", points: 12, owr: "61.10%", oowr: "55.80%" },
+  { position: 2, name: "nanda.tcg", record: "3–1–0", points: 9, owr: "58.30%", oowr: "54.20%" },
+  { position: 3, name: "lipe.pkm", record: "3–1–0", points: 9, owr: "55.00%", oowr: "51.70%" },
+  { position: 4, name: "pedro.hbk", record: "3–1–0", points: 9, owr: "52.40%", oowr: "50.10%" },
+  { position: 5, name: "bia.charizard", record: "2–2–0", points: 6, owr: "49.00%", oowr: "48.30%" },
+  { position: 6, name: "duda.ttar", record: "2–2–0", points: 6, owr: "47.20%", oowr: "49.00%" },
+  { position: 7, name: "kaio.mew", record: "2–2–0", points: 6, owr: "46.80%", oowr: "50.60%" },
+  { position: 8, name: "thi.gardevoir", record: "2–2–0", points: 6, owr: "44.40%", oowr: "47.10%" },
+  { position: 9, name: "vini.miraidon", record: "2–2–0", points: 6, owr: "42.60%", oowr: "46.00%" },
+  { position: 10, name: "ana.dragapult", record: "2–2–0", points: 6, owr: "41.90%", oowr: "45.20%" },
+  { position: 11, name: "tati.snorlax", record: "1–2–1", points: 4, owr: "46.10%", oowr: "47.60%" },
+  { position: 12, name: "caio.lostbox", record: "1–3–0", points: 3, owr: "53.80%", oowr: "50.90%" },
+  { position: 13, name: "fe.raging", record: "1–3–0", points: 3, owr: "51.20%", oowr: "49.40%" },
+  { position: 14, name: "gui.gholdengo", record: "1–3–0", points: 3, owr: "48.70%", oowr: "48.80%" },
+  { position: 15, name: "joao.ptcg", record: "1–1–0", points: 3, owr: "40.20%", oowr: "44.90%", dropped: true },
+  { position: 16, name: "mari.arceus", record: "0–3–1", points: 1, owr: "43.90%", oowr: "46.50%" },
+  { position: 17, name: "rick.pidgeot", record: "0–4–0", points: 0, owr: "55.60%", oowr: "49.30%" },
+  { position: 18, name: "leo.pidgey", record: "0–4–0", points: 0, owr: "52.00%", oowr: "45.80%" },
 ]
 
 export default function EventoFinalizado() {
@@ -48,6 +49,9 @@ export default function EventoFinalizado() {
       <main className="flex-1 px-6 py-12 md:px-8">
         <div className="mx-auto max-w-[1120px]">
           <div className="flex max-w-2xl flex-col gap-6">
+            <div className="overflow-hidden rounded-lg border border-line">
+              <CroppedImage src="/demo/capa-evento.svg" alt="" />
+            </div>
             <header className="flex flex-col gap-2">
               <Eyebrow>Quinta, 18/09 · 19h30</Eyebrow>
               <h1 className="m-0 type-h1 text-balance wrap-anywhere">Liguinha Eternatus #24</h1>
@@ -64,14 +68,18 @@ export default function EventoFinalizado() {
             </header>
 
             <p className="m-0 type-body text-pretty wrap-anywhere">
-              Liguinha semanal da casa, em suíço com partidas em melhor de 3.
+              Liguinha semanal da casa, em suíço com partidas em melhor de 3. Pagamento no balcão até
+              19h15, antes da chamada de presença.
             </p>
 
-            <section id="standings" className="flex scroll-mt-24 flex-col gap-4">
+            <section id="standings" className="flex scroll-mt-6 flex-col gap-4">
               <div className="flex flex-col gap-1">
-                <h2 className="m-0 type-h2">Standings final</h2>
+                <h2 className="m-0 type-h3">Standings final</h2>
                 <p className="m-0 type-small text-ink-muted">
                   Desempate: pontos, OWR, OOWR, confronto direto e sorteio.
+                </p>
+                <p className="m-0 type-small text-ink-muted md:hidden">
+                  Toque no jogador para ver OWR e OOWR.
                 </p>
               </div>
 
