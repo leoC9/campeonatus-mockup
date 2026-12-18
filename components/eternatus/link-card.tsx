@@ -19,8 +19,14 @@ function LinkCard({
   children,
   className,
   ...props
-}: Omit<React.ComponentProps<"a">, "href" | "title" | "children"> & {
+}: Omit<React.ComponentProps<"a">, "href" | "title" | "children" | "aria-label"> & {
   href: string
+  /**
+   * Obrigatório. Sem ele o nome do link junta o texto do cartão inteiro e o rótulo da
+   * barra sai duplicado. "Liguinha Eternatus #24, Rodada 3 de 4, 5 de 8 mesas
+   * reportadas, em andamento. Abrir a rodada."
+   */
+  "aria-label": string
   /** "Liguinha Eternatus #24". */
   title: string
   /** "19h30 · Standard · Bo3 · 17 ativos". */
