@@ -10,5 +10,6 @@ Navegação lateral do backoffice, em navy: o menu, os campeonatos ao vivo, o si
 - O item atual não tem fundo: fica em `on-navy`, peso 500, com o traço do ícone mais grosso. O hover só clareia o texto e engrossa o traço.
 - **Ao vivo:** campeonatos com rodada em jogo, na ordem em que você passar. Sem nenhum, a seção some. O ponto é azul (`on-navy-info`) com a rodada em andamento e verde (`on-navy-ready`) quando a rodada está pronta para fechar ou fechada, esperando o lojista. O status também vai por escrito para o leitor de tela e na dica: a cor nunca é o único sinal. O nome corta com "…" antes do número da edição, que nunca some.
 - Ícones da Lucide em 16px, traço 1.5. Um item por área do backoffice; na Entrega 1, só Eventos.
+- Recolhida, a dica do perfil é "Admin Eternatus · Meu perfil" quando ele tem `href`, e o papel quando não tem.
 - O Sair é um botão só com ícone ao lado do perfil, com a dica "Sair da conta". No app, `onSignOut` chama a server action de saída.
 - Só desktop: o backoffice não tem versão de celular.

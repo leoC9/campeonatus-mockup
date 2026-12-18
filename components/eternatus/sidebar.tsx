@@ -175,7 +175,9 @@ function Sidebar({
   // Ctrl+B no Windows e no Linux, ⌘+B no Mac. Em texto editável, continua sendo negrito.
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.repeat || event.shiftKey || event.altKey || event.key.toLowerCase() !== "b") return
+      // O preenchimento automático do Chrome dispara `keydown` sem `key`.
+      const key = event.key?.toLowerCase()
+      if (event.repeat || event.shiftKey || event.altKey || key !== "b") return
       if (mac ? !event.metaKey || event.ctrlKey : !event.ctrlKey || event.metaKey) return
       if (event.target instanceof HTMLElement && event.target.isContentEditable) return
       event.preventDefault()
@@ -310,7 +312,7 @@ function Sidebar({
 
         {/* Perfil e Sair lado a lado; recolhida, um embaixo do outro, no eixo dos ícones. */}
         <div className="relative h-17.25 shrink-0 border-t border-on-navy/10 transition-[height] duration-200 group-data-collapsed/sidebar:h-28.25 motion-reduce:transition-none">
-          <Account account={account} hint={whenCollapsed(`${account.name} · ${account.role}`)} />
+          <Account account={account} hint={whenCollapsed(accountHint(account))} />
           {onSignOut ? (
             <Hint text="Sair da conta">
               <button
@@ -379,6 +381,11 @@ function LiveItem({ tournament }: { tournament: SidebarLiveTournament }) {
       </Hint>
     </li>
   )
+}
+
+// Recolhida, a dica do perfil diz para onde o link leva; sem link, diz o papel.
+function accountHint({ name, role, href }: SidebarAccount): string {
+  return `${name} · ${href ? "Meu perfil" : role}`
 }
 
 function Account({ account, hint }: { account: SidebarAccount; hint?: string }) {
