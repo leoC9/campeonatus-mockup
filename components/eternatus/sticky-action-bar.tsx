@@ -59,14 +59,18 @@ function StickyActionBar({
 
 /** Verdadeiro enquanto alguma parte do elemento `id` está na tela, acima da barra. */
 function useInView(id: string | undefined) {
-  const [inView, setInView] = React.useState(false)
+  // Com id, começa oculta: o servidor não sabe onde o elemento está, e a barra não pisca sobre ele
+  // antes da hidratação. O observer mostra a barra se o elemento não estiver na tela.
+  const [inView, setInView] = React.useState(Boolean(id))
 
   React.useEffect(() => {
     if (!id) return
     const target = document.getElementById(id)
     if (!target) return
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        // Numa rolagem rápida, um callback traz várias mudanças do mesmo alvo: vale a última.
+        const entry = entries.at(-1)
         if (entry) setInView(entry.isIntersecting)
       },
       // A faixa de baixo é a da barra (com hint, ~90px): o que fica atrás dela não conta.
