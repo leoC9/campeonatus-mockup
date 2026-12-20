@@ -31,7 +31,7 @@ Lendo assim: o sistema do Campeonatus para lojistas e jogadores de TCG, linguage
 
 ```design-tokens
 fonts: Inter
-colors: #e7e3d8, #f7f4ed, #fcfbf8, #eceff3, #dedad0, #8f8a7c, #141d3e, #1d2a56, #2b3a6e, #424773, #1c2344, #5b5f70, #7c2934, #c8903a, #8a5d17, #f3e6cc, #5c6270, #e6e8ec, #7d4a2a, #efdfd3, #b9bfd6, #d9e1ee, #2f3f75, #f5d0d8, #8a2436, #eae9e5, #5f5e5a, #dbe9dd, #23563a, #6ea8fe, #34d399, #faf8f3, #1b2a4a, #74183c
+colors: #e7e3d8, #f7f4ed, #fcfbf8, #eceff3, #dedad0, #8f8a7c, #141d3e, #1d2a56, #2b3a6e, #424773, #1c2344, #5b5f70, #7c2934, #c8903a, #8a5d17, #f3e6cc, #5c6270, #e6e8ec, #7d4a2a, #efdfd3, #b9bfd6, #d9e1ee, #2f3f75, #f5d0d8, #8a2436, #eae9e5, #5f5e5a, #dbe9dd, #23563a, #6ea8fe, #34d399, #faf8f3, #1b2a4a
 radii: 0, 6px, 8px, 12px, 16px, 999px
 ```
 
@@ -57,7 +57,7 @@ O `npm run ds:build` falha se este bloco divergir de `ds/tokens.json`. Papéis e
 Só troca de cor em hover e foco (`transition-colors`), a barra de progresso e a seta que gira ao abrir um menu; tudo com `motion-reduce`.
 
 ## 9. Imagem e conteúdo
-Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo (cabeçalho e rodapé do site) e o brasão do padrão do site (`ds/assets/Logos`). Voz em `ds/README.md`.
+Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo (no cabeçalho e no rodapé do site e, apagado, na capa padrão do `EventCard`) e o brasão do padrão do site (`ds/assets/Logos`). Voz em `ds/README.md`.
 
 ## 10. Faça / Não faça
 | Faça | Não faça |
@@ -65,7 +65,7 @@ Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo (cabe
 | Status em `Badge` com palavra | Cor sozinha dizendo o estado |
 | Valores em reais só onde o jogador paga | Crédito ou valor na tabela pública |
 | Um botão `primary` por tela | Dois botões preenchidos na mesma tela |
-| Verde (`ready`) só no que está pronto para avançar | Verde como sucesso geral |
+| Verde (`ready`) só no que está pronto para avançar ou ao vivo | Verde como sucesso geral |
 | Texto puro | Emoji em botão, badge ou lista |
 
 ## 11. Decision log
@@ -93,6 +93,10 @@ Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo (cabe
 - **2026-12-18 · Limpar filtros na faixa e motivo legível no Switch travado.** Com busca ou filtro em uso, "Limpar filtros" fica também no fim da faixa do `DataTable`, como `ghost` `sm` com texto. No `Switch` desabilitado só o label apaga: a descrição diz o motivo da trava e precisa ser lida, como na prancha Editar evento.
 - **2026-12-18 · Cartões da grade com a mesma altura.** O site igualava a altura dos cartões de evento com seletores que entravam no `EventCard` (`data-slot=card-footer` e o `div` do corpo), e uma mudança de estrutura no DS quebraria isso calado. O `EventCard` ganha `stretch`: ocupa a altura da célula, a sobra fica sob o meta e o rodapé desce, com e sem capa, em `block` e `split`. Na fileira, o botão fica alinhado no pé.
 - **2026-12-20 · Superfície do site público.** O detalhe do evento e o standings público (ADR 0016 do app, "Detalhe do evento e standings público"; CAM-125) pediam o chão e o rodapé da loja, e o site usava o mesmo `paper`/`cream` do backoffice. Entram o `SiteSurface` (token `site`, com o brasão da loja repetido a 7% num `::before` que sai na impressão e com `prefers-contrast: more`; `overflow-clip` para não quebrar o `sticky`) e o `SiteFooter` (`site-footer` com a régua `site-rule` de 3px, nome em `on-navy`, apoio e links em `on-navy-muted`, foco `gold`, links com 44px no celular). O selo vai num quadrado `card` com `radius-md`, nunca direto no azul-marinho, como pede a regra do logo. Os dois e os três tokens são só do site público; o backoffice continua `paper`/`cream`.
+- **2026-12-20 · Rodapé do site sem régua.** A Home nova do site público (ADR 0017 do app, "Home pública e peças do site público"; CAM-127) fecha a página com o `SiteFooter` liso, e a decisão vale para todo o site público: a troca do chão claro para o `site-footer` já marca o fim da página. O `SiteFooter` perde a `border-t-[3px] border-site-rule` em todo o site, e o token `site-rule`, sem outro uso, sai do `globals.css`, do `ds/tokens.json` e do bloco `design-tokens`. Ficam só `site` e `site-footer`.
+- **2026-12-20 · Faixa do formato e capa padrão no EventCard.** A Home e a Agenda do site (ADR 0017 do app, linhas "Card de evento" e "Prévia do formulário"; CAM-127) usam o mesmo cartão em toda a grade e na prévia do formulário. O `EventCard` ganha `accent` (`maroon`, `gold`, `navy`): uma faixa de 4px no topo, dentro do cartão, que o raio corta; sem `accent`, sem faixa. O app escolhe a cor: vinho por padrão, `gold` no GLC, `navy-800` no evento sem campeonato. Sem `cover`, o topo 5:2 passa a mostrar a capa padrão: `cream`, borda `line` e o selo da loja com 56px a 15% de opacidade, `alt=""`. Isso substitui a decisão de 2026-12-18 ("sem capa, o mesmo cartão, só sem o topo, sem arte nem bloco no lugar"): na grade, o cartão sem capa deixava a fileira com topos diferentes. O cartão sem topo e o rodapé `split` (preço e link) saem do DS, junto com a prop `footer`: o cartão tem sempre topo e uma ação larga.
+- **2026-12-20 · Card ao vivo do site.** A Home pública mostra o campeonato em andamento num evento publicado (ADR 0017 do app, "Card ao vivo", "Quando o card aparece", "Vários campeonatos no ar" e "Cor do card ao vivo"; CAM-127). Entra o `LiveEventCard`: cabeçalho `ready-soft` com "Ao vivo agora" e a rodada em `ready-ink`, borda superior de 2px em `ready-ink`, nome e meta, a barra de 4px do `Progress` com "5 de 8 mesas reportadas" e, no pé, o link largo "Ver evento" em `maroon`, que abre o detalhe do evento. O tom `ready` passa a valer também para "ao vivo", além de "pronto para avançar". O ponto é parado: o card não tem animação, e a seção de movimento não muda. Com `active={false}` o card não renderiza nada; antes de parear a primeira rodada, sem `progress`, a barra e a linha das mesas somem. Na Home, só um card: o campeonato que começou primeiro.
+- **2026-12-20 · Título de seção com traço.** A Home nova do site público (ADR 0017 do app, "Home pública e peças do site público"; CAM-127) abre as seções com o título e um traço vinho à esquerda, sem eyebrow. O `SectionHeading` ganha `variant="bar"`: `h2` com traço `maroon` de 3×20px em `radius-pill`, a 12px do texto, no alto da 1ª linha; `description` opcional; e `action` (`{ label, href }`), um link `maroon` com seta à direita, centrado na linha do título (o "Ver todos" da agenda). O DS não tinha link vinho; ele fica dentro do componente para não virar uma variante solta do `Button`. O `rule` continua o padrão, com o eyebrow obrigatório; no `bar` o tipo não aceita eyebrow.
 - **2026-12-20 · Cabeçalho do site igual à Topbar.** A Topbar da Home nova vale para todas as telas públicas (ADR 0017 do app, "Home pública e peças do site público"; CAM-127), e o `SiteHeader` trazia o logo sobre `cream` com botões `link`. Ele passa a ter fundo `site`, 64px e borda `line`, com um link para a home (`homeHref`) com o selo de 32px e o nome (`name`) em `h3` `ink`, que some abaixo de `sm`; o selo deixa de ser só do rodapé. Entra o `SiteNavLink` (com `asChild`): `ui` médio em `ink-muted`, hover `ink` sobre `card-hover`, página atual (`aria-current="page"`) em `ink` semibold sobre `info-soft`, foco `navy-800` e alvo de 44px abaixo de `md` e 36px no desktop, como os segmentos de 28/10. As páginas de exemplo do mockup trocam os `Button variant="link"` do cabeçalho por ele.
 
 ## 12. Referências
