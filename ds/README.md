@@ -22,7 +22,7 @@ Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a in
 ## Cor
 
 - Chão: `paper` para a página, `cream` para a tela, `card` para o que se destaca dentro dela (cartão, input, linha de standings).
-- Site público: o chão é `site` (creme com o padrão de brasões, no `SiteSurface`) e o rodapé é `site-footer` (azul-marinho, régua `site-rule`, no `SiteFooter`). Só no site público: o backoffice continua `paper`/`cream`.
+- Site público: o chão é `site` (creme com o padrão de brasões, no `SiteSurface`) e o rodapé é `site-footer` (azul-marinho liso, sem régua, no `SiteFooter`). Só no site público: o backoffice continua `paper`/`cream`.
 - Texto em `ink`; apoio, metadados e cabeçalhos de tabela em `ink-muted`.
 - `maroon` é o acento de identidade no claro: eyebrows, régua de seção, ponto da legenda Público. Não use em botões nem em blocos grandes.
 - `gold` só sobre o escuro (hero, botão outline do hero, destaque do 1º lugar dentro de cartão). Sobre claro, dourado em texto é `gold-deep`.
