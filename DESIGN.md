@@ -57,7 +57,7 @@ O `npm run ds:build` falha se este bloco divergir de `ds/tokens.json`. Papéis e
 Só troca de cor em hover e foco (`transition-colors`), a barra de progresso e a seta que gira ao abrir um menu; tudo com `motion-reduce`.
 
 ## 9. Imagem e conteúdo
-Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo do rodapé e o brasão do padrão do site (`ds/assets/Logos`). Voz em `ds/README.md`.
+Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo (no rodapé do site e, apagado, na capa padrão do `EventCard`) e o brasão do padrão do site (`ds/assets/Logos`). Voz em `ds/README.md`.
 
 ## 10. Faça / Não faça
 | Faça | Não faça |
@@ -93,6 +93,7 @@ Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo do ro
 - **2026-12-18 · Limpar filtros na faixa e motivo legível no Switch travado.** Com busca ou filtro em uso, "Limpar filtros" fica também no fim da faixa do `DataTable`, como `ghost` `sm` com texto. No `Switch` desabilitado só o label apaga: a descrição diz o motivo da trava e precisa ser lida, como na prancha Editar evento.
 - **2026-12-18 · Cartões da grade com a mesma altura.** O site igualava a altura dos cartões de evento com seletores que entravam no `EventCard` (`data-slot=card-footer` e o `div` do corpo), e uma mudança de estrutura no DS quebraria isso calado. O `EventCard` ganha `stretch`: ocupa a altura da célula, a sobra fica sob o meta e o rodapé desce, com e sem capa, em `block` e `split`. Na fileira, o botão fica alinhado no pé.
 - **2026-12-20 · Superfície do site público.** O detalhe do evento e o standings público (ADR 0016 do app, "Detalhe do evento e standings público"; CAM-125) pediam o chão e o rodapé da loja, e o site usava o mesmo `paper`/`cream` do backoffice. Entram o `SiteSurface` (token `site`, com o brasão da loja repetido a 7% num `::before` que sai na impressão e com `prefers-contrast: more`; `overflow-clip` para não quebrar o `sticky`) e o `SiteFooter` (`site-footer` com a régua `site-rule` de 3px, nome em `on-navy`, apoio e links em `on-navy-muted`, foco `gold`, links com 44px no celular). O selo vai num quadrado `card` com `radius-md`, nunca direto no azul-marinho, como pede a regra do logo. Os dois e os três tokens são só do site público; o backoffice continua `paper`/`cream`.
+- **2026-12-20 · Faixa do formato e capa padrão no EventCard.** A Home e a Agenda do site (ADR 0017 do app, linhas "Card de evento" e "Prévia do formulário"; CAM-127) usam o mesmo cartão em toda a grade e na prévia do formulário. O `EventCard` ganha `accent` (`maroon`, `gold`, `navy`): uma faixa de 4px no topo, dentro do cartão, que o raio corta; sem `accent`, sem faixa. O app escolhe a cor: vinho por padrão, `gold` no GLC, `navy-800` no evento sem campeonato. Sem `cover`, o topo 5:2 passa a mostrar a capa padrão: `cream`, borda `line` e o selo da loja com 56px a 15% de opacidade, `alt=""`. Isso substitui a decisão de 2026-12-18 ("sem capa, o mesmo cartão, só sem o topo, sem arte nem bloco no lugar"): na grade, o cartão sem capa deixava a fileira com topos diferentes. O cartão sem topo continua disponível com `cover={false}`, e o padrão do `footer` passa a ser `block` com topo e `split` com `cover={false}`.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42

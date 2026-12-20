@@ -177,6 +177,7 @@ export default async function Home() {
               statusTone="info"
               title="Liguinha Eternatus #24"
               meta="Standard · Suíço 4 · Bo3"
+              cover={false}
             >
               <span>R$ 25,00 · 18/24</span>
               <Button variant="link">Inscrever-se</Button>
@@ -187,6 +188,7 @@ export default async function Home() {
               statusTone="danger"
               title="Gym Leader Challenge #08"
               meta="GLC · Suíço 3 · Bo1"
+              cover={false}
             >
               <span>R$ 20,00 · 14/16</span>
               <Button variant="link">Inscrever-se</Button>
@@ -197,16 +199,18 @@ export default async function Home() {
               statusTone="neutral"
               title="Liguinha Eternatus #26"
               meta="Standard · Suíço 4 · Bo3"
+              cover={false}
             >
               <span>R$ 25,00</span>
               <Button variant="link">Avise-me</Button>
             </EventCard>
           </div>
-          {/* Site: cartões com e sem capa e nome longo; `stretch` iguala a fileira e alinha a ação. */}
+          {/* Site: capa enviada, capa padrão e nome longo, com a faixa do formato; `stretch` iguala a fileira e alinha a ação. */}
           <div data-demo="event-card-stretch" className="grid gap-4 md:grid-cols-3">
             <EventCard
               stretch
               footer="block"
+              accent="maroon"
               when="Sexta, 25/09 · 19h30"
               status="Inscrições abertas"
               title="Liguinha Eternatus #25"
@@ -220,6 +224,7 @@ export default async function Home() {
             <EventCard
               stretch
               footer="block"
+              accent="navy"
               when="Sábado, 26/09 · 14h"
               status="Últimas vagas"
               statusTone="danger"
@@ -236,6 +241,7 @@ export default async function Home() {
               status="Abertas"
               title="Liguinha Eternatus #24"
               meta="Standard · Suíço 4 · Bo3"
+              cover={false}
             >
               <span>R$ 25,00 · 18/24</span>
               <Button variant="link">Inscrever-se</Button>
