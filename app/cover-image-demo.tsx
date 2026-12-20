@@ -6,6 +6,7 @@ import { CroppedImage, EventCard, ImageCropField, type ImageCropValue } from "@/
 import { Button } from "@/components/ui/button"
 
 // Demo da home: o campo à esquerda, o cartão do site à direita com o mesmo corte.
+// Sem imagem, a prévia mostra a capa padrão do EventCard.
 export function CoverImageDemo() {
   const [image, setImage] = useState<ImageCropValue | null>(null)
 
@@ -20,15 +21,8 @@ export function CoverImageDemo() {
           meta="Standard · Bo3 · R$ 25,00 · 24 vagas"
           status="Rascunho"
           statusTone="neutral"
-          cover={
-            image ? (
-              <CroppedImage src={image.src} crop={image.crop} alt="" />
-            ) : (
-              <p className="m-0 flex size-full items-center justify-center bg-neutral-soft type-small text-ink-muted">
-                Sem imagem
-              </p>
-            )
-          }
+          accent="maroon"
+          cover={image ? <CroppedImage src={image.src} crop={image.crop} alt="" /> : undefined}
         >
           <Button variant="secondary" block>
             Ver evento
