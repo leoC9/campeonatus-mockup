@@ -1,12 +1,19 @@
-<!-- @dsCard group="Content" height=300 -->
+<!-- @dsCard group="Content" height=560 -->
 <!doctype html>
 <html lang="pt-BR">
 <head><meta charset="utf-8"><title>Hero</title></head>
-<body>
-<div id="r"></div>
+<body style="margin:0">
+<div id="r" style="display:flex;flex-direction:column;gap:8px;padding:16px 0"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
-ReactDOM.createRoot(document.getElementById('r')).render(h(E.Hero,{eyebrow:'Liga Eternatus · Pokémon TCG',title:'O circuito da casa começa toda quinta-feira.',lede:'Liguinha semanal, ranking e crédito da loja. Inscrição no balcão ou pelo link do evento.'},h(E.Button,{variant:'hero'},'Ver próximos eventos'),h(E.Button,{variant:'hero-ghost'},'Standings')));
+function label(t){return h('div',{style:{padding:'0 16px'}},h(E.Eyebrow,{tone:'muted'},t))}
+var vivo=h(E.LiveEventCard,{title:'Liguinha Eternatus #24',meta:'Standard · Bo3 · 17\u00a0jogadores',round:'Rodada 3 de 4',progress:{reported:5,tables:8},href:'#'});
+ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
+  label('Com botão'),
+  h(E.Hero,{title:'Pokémon TCG competitivo, toda semana na loja.',lede:'Liguinha às quintas, GLC e pré-releases. Inscreva-se pelo site e pague no balcão antes da 1ª rodada.'},
+    h(E.Button,null,'Inscrever-se no próximo evento')),
+  label('Com aside (campeonato no ar)'),
+  h(E.Hero,{title:'Pokémon TCG competitivo, toda semana na loja.',lede:'Liguinha às quintas, GLC e pré-releases. Inscreva-se pelo site e pague no balcão antes da 1ª rodada.',aside:vivo})));
 </script>
 </body>
 </html>

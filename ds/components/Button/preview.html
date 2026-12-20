@@ -4,11 +4,11 @@
 <head><meta charset="utf-8"><title>Button</title></head>
 <body>
 <div id="a" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:24px"></div>
-<div id="b" style="display:flex;gap:12px;padding:20px 24px;background:var(--navy-950)"></div>
+<div id="b" style="display:flex;gap:12px;padding:20px 24px;background:var(--navy-800)"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
 ReactDOM.createRoot(document.getElementById('a')).render(h(React.Fragment,null,h(E.Button,null,'Confirmar inscrição'),h(E.Button,{variant:'secondary'},'Cancelar'),h(E.Button,{variant:'link'},'Inscrever-se'),h(E.Button,{size:'sm'},'Novo campeonato'),h(E.Button,{variant:'danger-ghost',size:'sm'},'Remover'),h(E.Button,{variant:'ghost',size:'icon','aria-label':'Publicar'},h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('circle',{cx:12,cy:12,r:10}),h('path',{d:'M2 12h20M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20'}))),h(E.Button,{disabled:true},'Encerrado')));
-ReactDOM.createRoot(document.getElementById('b')).render(h(React.Fragment,null,h(E.Button,{variant:'hero'},'Ver eventos'),h(E.Button,{variant:'hero-ghost'},'Standings')));
+ReactDOM.createRoot(document.getElementById('b')).render(h(React.Fragment,null,h(E.Button,{variant:'hero-ghost',size:'sm'},'Sair')));
 </script>
 </body>
 </html>

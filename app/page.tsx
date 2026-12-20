@@ -96,8 +96,8 @@ export default async function Home() {
         title="O circuito da casa começa toda quinta-feira."
         lede="Liguinha semanal, ranking e crédito da loja. Inscrição no balcão ou pelo link do evento."
       >
-        <Button variant="hero">Ver próximos eventos</Button>
-        <Button variant="hero-ghost">Standings</Button>
+        <Button>Ver próximos eventos</Button>
+        <Button variant="secondary">Standings</Button>
       </Hero>
 
       <main className="mx-auto flex w-full max-w-[1120px] flex-col gap-12 bg-cream px-6 py-12">

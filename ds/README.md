@@ -4,8 +4,8 @@ Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a in
 
 - Use `assets/Logos/eternatus-logo.png` (fundo transparente) em toda tela. A marca aparece **sempre colorida sobre `cream` ou `paper`**; nunca sobre `navy-950`, nunca recolorida, nunca em uma cor só.
 - No topo do site e do celular, o logo mede 32–40px de altura; em login e cabeçalho de tabela pública, 48–56px; na capa de uma proposta, até 72px.
-- O campo escuro fica só para o hero. O cabeçalho que carrega a marca é sempre claro, acima do hero; no site público, é o `SiteHeader`, com o selo e o nome da loja. Embaixo, só o rodapé do site (`SiteFooter`) é escuro.
-- `assets/Logos/eternatus-selo.png` aparece no `SiteHeader`, com 32px ao lado do nome da loja, direto sobre `site`; no `SiteFooter`, sobre um quadrado `card` arredondado; e na capa padrão do `EventCard`, apagado (15%) sobre `cream`. Nunca direto no azul-marinho.
+- O site público é claro: o cabeçalho, o hero e as seções. O cabeçalho que carrega a marca é o `SiteHeader`, com o selo e o nome da loja. O único campo escuro é o rodapé do site (`SiteFooter`).
+- `assets/Logos/eternatus-selo.png` aparece no `SiteHeader`, com 32px ao lado do nome da loja, direto sobre `site`; no `SiteFooter`, sobre um quadrado `card` arredondado; como marca d'água a 8% no `Hero`, sobre `site`; e na capa padrão do `EventCard`, apagado (15%) sobre `cream`. Nunca direto no azul-marinho.
 - `eternatus-logo-original.png` é o arquivo enviado, com fundo branco: guarde como fonte, não use sobre creme.
 
 ## Tom de voz
@@ -25,9 +25,9 @@ Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a in
 - Site público: o chão é `site` (creme com o padrão de brasões, no `SiteSurface`) e o rodapé é `site-footer` (azul-marinho liso, sem régua, no `SiteFooter`). Só no site público: o backoffice continua `paper`/`cream`.
 - Texto em `ink`; apoio, metadados e cabeçalhos de tabela em `ink-muted`.
 - `maroon` é o acento de identidade no claro: eyebrows, régua de seção, ponto da legenda Público. Não use em botões nem em blocos grandes.
-- `gold` só sobre o escuro (hero, botão outline do hero, destaque do 1º lugar dentro de cartão). Sobre claro, dourado em texto é `gold-deep`.
-- Estrutura escura: `navy-950` no hero, `navy-800` na sidebar do backoffice e no botão principal, `navy-700` no hover do botão principal, `navy-600` na barra de progresso. Na sidebar, os pontos dos campeonatos ao vivo usam `on-navy-info` (rodada em andamento) e `on-navy-ready` (espera o lojista).
-- Status sempre em par fundo/texto e sempre com palavra: `info-soft`/`info-ink` (Abertas, Finalizado, Rodada 3 de 4, Link), `danger-soft`/`danger-ink` (Últimas vagas, Falta reportar), `neutral-soft`/`neutral-ink` (Em breve, Balcão), `gold-soft`/`gold-deep` (Late reg), `ready-soft`/`ready-ink` (Pronta para fechar e o que está pronto para avançar; no site público, também "ao vivo": o `LiveEventCard`, com o ponto parado).
+- `gold` só sobre o escuro (foco no rodapé e na sidebar, destaque do 1º lugar dentro de cartão). Sobre claro, dourado em texto é `gold-deep`.
+- Estrutura escura: `navy-800` na sidebar do backoffice e no botão principal, `navy-700` no hover do botão principal, `navy-600` na barra de progresso. Na sidebar, os pontos dos campeonatos ao vivo usam `on-navy-info` (rodada em andamento) e `on-navy-ready` (espera o lojista).
+- Status sempre em par fundo/texto e sempre com palavra: `info-soft`/`info-ink` (Abertas, Finalizado, Rodada 3 de 4, Link), `danger-soft`/`danger-ink` (Últimas vagas, Falta reportar), `neutral-soft`/`neutral-ink` (Em breve, Balcão), `gold-soft`/`gold-deep` (Late reg), `ready-soft`/`ready-ink` (Pronta para fechar, e só o que está pronto para avançar).
 - Pódio do standings, só para posições 1–3: linha em `gold-soft`, `silver-soft` ou `bronze-soft` e medalha em `gold-deep`, `silver-deep` ou `bronze-deep` a 18% sobre ela, texto deep. Cor nunca é o único sinal: o número da posição fica sempre no chip.
 
 ## Tipografia
@@ -47,9 +47,9 @@ Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a in
 
 ## Controles
 
-- Botão principal: fundo `navy-800` com texto `on-navy`, um por tela. Os outros: outline `control-border` ou sem borda. No hero, outline `gold` com texto `gold` (principal) e outline `on-navy-muted` com texto `on-navy` (secundário).
+- Botão principal: fundo `navy-800` com texto `on-navy`, um por tela. Os outros: outline `control-border` ou sem borda.
 - Inputs: fundo `card`, borda `control-border`, `radius-md`, 44px de altura, label `small` `ink-muted` acima.
-- Foco: anel sólido de 2px `navy-800` com 2px de folga — 12.6:1 sobre `cream`; no hero, `gold`.
+- Foco: anel sólido de 2px `navy-800` com 2px de folga — 12.6:1 sobre `cream`; sobre o escuro (sidebar e rodapé), `gold`.
 - Segmentos (Em andamento · Agendados · Finalizados) e escolhas de rodada/partida são grupos de botões encostados, borda `control-border`, selecionado em `info-soft`.
 
 ## Layout
