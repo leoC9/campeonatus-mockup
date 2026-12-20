@@ -18,7 +18,7 @@ The design system is organized in two layers:
 
 **`eternatus/`** — custom components that carry the Campeonatus identity:
 
-`hero` · `sidebar` · `site-header` · `data-table` · `standings-row` · `event-card` · `progress-card` · `section-heading` · `segmented` · `eyebrow` · `text-field` · `logo`
+`hero` · `sidebar` · `site-header` · `site-surface` · `site-footer` · `data-table` · `standings-row` · `event-card` · `progress-card` · `section-heading` · `segmented` · `eyebrow` · `text-field` · `logo`
 
 **`ui/`** — base primitives built on top of Radix UI:
 
