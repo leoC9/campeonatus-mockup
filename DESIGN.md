@@ -65,7 +65,7 @@ Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo do ro
 | Status em `Badge` com palavra | Cor sozinha dizendo o estado |
 | Valores em reais só onde o jogador paga | Crédito ou valor na tabela pública |
 | Um botão `primary` por tela | Dois botões preenchidos na mesma tela |
-| Verde (`ready`) só no que está pronto para avançar | Verde como sucesso geral |
+| Verde (`ready`) só no que está pronto para avançar ou ao vivo | Verde como sucesso geral |
 | Texto puro | Emoji em botão, badge ou lista |
 
 ## 11. Decision log
@@ -93,6 +93,7 @@ Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo do ro
 - **2026-12-18 · Limpar filtros na faixa e motivo legível no Switch travado.** Com busca ou filtro em uso, "Limpar filtros" fica também no fim da faixa do `DataTable`, como `ghost` `sm` com texto. No `Switch` desabilitado só o label apaga: a descrição diz o motivo da trava e precisa ser lida, como na prancha Editar evento.
 - **2026-12-18 · Cartões da grade com a mesma altura.** O site igualava a altura dos cartões de evento com seletores que entravam no `EventCard` (`data-slot=card-footer` e o `div` do corpo), e uma mudança de estrutura no DS quebraria isso calado. O `EventCard` ganha `stretch`: ocupa a altura da célula, a sobra fica sob o meta e o rodapé desce, com e sem capa, em `block` e `split`. Na fileira, o botão fica alinhado no pé.
 - **2026-12-20 · Superfície do site público.** O detalhe do evento e o standings público (ADR 0016 do app, "Detalhe do evento e standings público"; CAM-125) pediam o chão e o rodapé da loja, e o site usava o mesmo `paper`/`cream` do backoffice. Entram o `SiteSurface` (token `site`, com o brasão da loja repetido a 7% num `::before` que sai na impressão e com `prefers-contrast: more`; `overflow-clip` para não quebrar o `sticky`) e o `SiteFooter` (`site-footer` com a régua `site-rule` de 3px, nome em `on-navy`, apoio e links em `on-navy-muted`, foco `gold`, links com 44px no celular). O selo vai num quadrado `card` com `radius-md`, nunca direto no azul-marinho, como pede a regra do logo. Os dois e os três tokens são só do site público; o backoffice continua `paper`/`cream`.
+- **2026-12-20 · Card ao vivo do site.** A Home pública mostra o campeonato em andamento num evento publicado (ADR 0017 do app, "Card ao vivo", "Quando o card aparece", "Vários campeonatos no ar" e "Cor do card ao vivo"; CAM-127). Entra o `LiveEventCard`: cabeçalho `ready-soft` com "Ao vivo agora" e a rodada em `ready-ink`, borda superior de 2px em `ready-ink`, nome e meta, a barra de 4px do `Progress` com "5 de 8 mesas reportadas" e, no pé, o link largo "Ver evento" em `maroon`, que abre o detalhe do evento. O tom `ready` passa a valer também para "ao vivo", além de "pronto para avançar". O ponto é parado: o card não tem animação, e a seção de movimento não muda. Com `active={false}` o card não renderiza nada; antes de parear a primeira rodada, sem `progress`, a barra e a linha das mesas somem. Na Home, só um card: o campeonato que começou primeiro.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42
