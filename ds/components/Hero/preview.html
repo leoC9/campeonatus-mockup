@@ -7,8 +7,7 @@
 <script>
 var E=window.Eternatus,h=React.createElement;
 function label(t){return h('div',{style:{padding:'0 16px'}},h(E.Eyebrow,{tone:'muted'},t))}
-var vivo=h(E.LinkCard,{href:'#',title:'Liguinha Eternatus #24',meta:'Standard · Bo3 · 17\u00a0jogadores',status:'Ao vivo agora',statusTone:'ready','aria-label':'Liguinha Eternatus #24, rodada 3 de 4, 5 de 8 mesas reportadas. Ver evento.'},
-  h(E.ProgressLine,{label:'Rodada 3 de 4',detail:'5 de 8 mesas',value:5,max:8}));
+var vivo=h(E.LiveEventCard,{title:'Liguinha Eternatus #24',meta:'Standard · Bo3 · 17\u00a0jogadores',round:'Rodada 3 de 4',progress:{reported:5,tables:8},href:'#'});
 ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
   label('Com botão'),
   h(E.Hero,{title:'Pokémon TCG competitivo, toda semana na loja.',lede:'Liguinha às quintas, GLC e pré-releases. Inscreva-se pelo site e pague no balcão antes da 1ª rodada.'},

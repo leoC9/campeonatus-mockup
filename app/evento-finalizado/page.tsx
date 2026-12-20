@@ -1,7 +1,10 @@
+import Link from "next/link"
+
 import {
   CroppedImage,
   Eyebrow,
   SiteHeader,
+  SiteNavLink,
   StandingsRow,
   StandingsTable,
   StickyActionBar,
@@ -44,7 +47,14 @@ export default function EventoFinalizado() {
   return (
     <div className="flex flex-1 flex-col bg-paper max-md:has-[[data-slot=sticky-action-bar]:not([data-hidden])]:pb-[calc(68px+env(safe-area-inset-bottom))] [&_[data-slot=sticky-action-bar-spacer]]:hidden">
       <SiteHeader>
-        <Button variant="link">Eventos</Button>
+        <SiteNavLink asChild>
+          <Link href="/evento-finalizado" aria-current="page">
+            Eventos
+          </Link>
+        </SiteNavLink>
+        <SiteNavLink asChild>
+          <Link href="/#sobre">Sobre</Link>
+        </SiteNavLink>
       </SiteHeader>
 
       <main className="flex-1 px-6 py-12 md:px-8">

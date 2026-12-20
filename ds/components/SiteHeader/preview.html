@@ -1,12 +1,31 @@
-<!-- @dsCard group="Navigation" height=90 -->
+<!-- @dsCard group="Navigation" height=300 -->
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><title>SiteHeader</title></head>
-<body>
-<div id="r"></div>
+<head>
+<meta charset="utf-8"><title>SiteHeader</title>
+<style>
+/* Só para o preview: o nome some e o alvo cresce abaixo de sm/md pela largura da
+   tela; aqui o quadro estreito simula o celular. */
+.celular [data-slot=site-header] a > span{display:none}
+.celular [data-slot=site-nav-link]{min-height:44px;padding-left:8px;padding-right:8px}
+</style>
+</head>
+<body style="margin:0;background:var(--site)">
+<div id="r" style="display:flex;flex-direction:column;gap:8px;padding:16px 0"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
-ReactDOM.createRoot(document.getElementById('r')).render(h(E.SiteHeader,null,h(E.Button,{variant:'link'},'Eventos'),h(E.Button,{variant:'link'},'Standings'),h(E.Button,{size:'sm'},'Entrar')));
+function label(t){return h('div',{style:{padding:'0 16px'}},h(E.Eyebrow,{tone:'muted'},t))}
+function nav(atual){return [
+  h(E.SiteNavLink,{key:'e',href:'#eventos','aria-current':atual==='eventos'?'page':undefined},'Eventos'),
+  h(E.SiteNavLink,{key:'s',href:'#sobre','aria-current':atual==='sobre'?'page':undefined},'Sobre')]}
+ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
+  label('Desktop · Eventos atual'),
+  h(E.SiteHeader,{homeHref:'#'},nav('eventos')),
+  label('Home · nenhum link atual'),
+  h(E.SiteHeader,{homeHref:'#'},nav(null)),
+  label('Celular · só o selo'),
+  h('div',{className:'celular',style:{width:'360px',maxWidth:'100%'}},
+    h(E.SiteHeader,{homeHref:'#'},nav('sobre')))));
 </script>
 </body>
 </html>

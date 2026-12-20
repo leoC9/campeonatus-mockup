@@ -4,8 +4,8 @@ Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a in
 
 - Use `assets/Logos/eternatus-logo.png` (fundo transparente) em toda tela. A marca aparece **sempre colorida sobre `cream` ou `paper`**; nunca sobre `navy-950`, nunca recolorida, nunca em uma cor só.
 - No topo do site e do celular, o logo mede 32–40px de altura; em login e cabeçalho de tabela pública, 48–56px; na capa de uma proposta, até 72px.
-- O site público é claro: o cabeçalho, o hero e as seções. O único campo escuro é o rodapé do site (`SiteFooter`).
-- `assets/Logos/eternatus-selo.png` aparece no `SiteFooter`, sobre um quadrado `card` arredondado (nunca direto no azul-marinho), e como marca d'água a 8% no `Hero` `light`, sobre `site`.
+- O site público é claro: o cabeçalho, o hero e as seções. O cabeçalho que carrega a marca é o `SiteHeader`, com o selo e o nome da loja. O único campo escuro é o rodapé do site (`SiteFooter`).
+- `assets/Logos/eternatus-selo.png` aparece no `SiteHeader`, com 32px ao lado do nome da loja, direto sobre `site`; no `SiteFooter`, sobre um quadrado `card` arredondado; como marca d'água a 8% no `Hero`, sobre `site`; e na capa padrão do `EventCard`, apagado (15%) sobre `cream`. Nunca direto no azul-marinho.
 - `eternatus-logo-original.png` é o arquivo enviado, com fundo branco: guarde como fonte, não use sobre creme.
 
 ## Tom de voz
@@ -22,7 +22,7 @@ Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a in
 ## Cor
 
 - Chão: `paper` para a página, `cream` para a tela, `card` para o que se destaca dentro dela (cartão, input, linha de standings).
-- Site público: o chão é `site` (creme com o padrão de brasões, no `SiteSurface`) e o rodapé é `site-footer` (azul-marinho, régua `site-rule`, no `SiteFooter`). Só no site público: o backoffice continua `paper`/`cream`.
+- Site público: o chão é `site` (creme com o padrão de brasões, no `SiteSurface`) e o rodapé é `site-footer` (azul-marinho liso, sem régua, no `SiteFooter`). Só no site público: o backoffice continua `paper`/`cream`.
 - Texto em `ink`; apoio, metadados e cabeçalhos de tabela em `ink-muted`.
 - `maroon` é o acento de identidade no claro: eyebrows, régua de seção, ponto da legenda Público. Não use em botões nem em blocos grandes.
 - `gold` só sobre o escuro (foco no rodapé e na sidebar, destaque do 1º lugar dentro de cartão). Sobre claro, dourado em texto é `gold-deep`.
