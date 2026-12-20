@@ -31,7 +31,7 @@ Lendo assim: o sistema do Campeonatus para lojistas e jogadores de TCG, linguage
 
 ```design-tokens
 fonts: Inter
-colors: #e7e3d8, #f7f4ed, #fcfbf8, #eceff3, #dedad0, #8f8a7c, #141d3e, #1d2a56, #2b3a6e, #424773, #1c2344, #5b5f70, #7c2934, #c8903a, #8a5d17, #f3e6cc, #5c6270, #e6e8ec, #7d4a2a, #efdfd3, #b9bfd6, #d9e1ee, #2f3f75, #f5d0d8, #8a2436, #eae9e5, #5f5e5a, #dbe9dd, #23563a, #6ea8fe, #34d399, #faf8f3, #1b2a4a, #74183c
+colors: #e7e3d8, #f7f4ed, #fcfbf8, #eceff3, #dedad0, #8f8a7c, #141d3e, #1d2a56, #2b3a6e, #424773, #1c2344, #5b5f70, #7c2934, #c8903a, #8a5d17, #f3e6cc, #5c6270, #e6e8ec, #7d4a2a, #efdfd3, #b9bfd6, #d9e1ee, #2f3f75, #f5d0d8, #8a2436, #eae9e5, #5f5e5a, #dbe9dd, #23563a, #6ea8fe, #34d399, #faf8f3, #1b2a4a
 radii: 0, 6px, 8px, 12px, 16px, 999px
 ```
 
@@ -93,6 +93,7 @@ Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo do ro
 - **2026-12-18 · Limpar filtros na faixa e motivo legível no Switch travado.** Com busca ou filtro em uso, "Limpar filtros" fica também no fim da faixa do `DataTable`, como `ghost` `sm` com texto. No `Switch` desabilitado só o label apaga: a descrição diz o motivo da trava e precisa ser lida, como na prancha Editar evento.
 - **2026-12-18 · Cartões da grade com a mesma altura.** O site igualava a altura dos cartões de evento com seletores que entravam no `EventCard` (`data-slot=card-footer` e o `div` do corpo), e uma mudança de estrutura no DS quebraria isso calado. O `EventCard` ganha `stretch`: ocupa a altura da célula, a sobra fica sob o meta e o rodapé desce, com e sem capa, em `block` e `split`. Na fileira, o botão fica alinhado no pé.
 - **2026-12-20 · Superfície do site público.** O detalhe do evento e o standings público (ADR 0016 do app, "Detalhe do evento e standings público"; CAM-125) pediam o chão e o rodapé da loja, e o site usava o mesmo `paper`/`cream` do backoffice. Entram o `SiteSurface` (token `site`, com o brasão da loja repetido a 7% num `::before` que sai na impressão e com `prefers-contrast: more`; `overflow-clip` para não quebrar o `sticky`) e o `SiteFooter` (`site-footer` com a régua `site-rule` de 3px, nome em `on-navy`, apoio e links em `on-navy-muted`, foco `gold`, links com 44px no celular). O selo vai num quadrado `card` com `radius-md`, nunca direto no azul-marinho, como pede a regra do logo. Os dois e os três tokens são só do site público; o backoffice continua `paper`/`cream`.
+- **2026-12-20 · Rodapé do site sem régua.** A Home nova do site público (ADR 0017 do app, "Home pública e peças do site público"; CAM-127) fecha a página com o `SiteFooter` liso, e a decisão vale para todo o site público: a troca do chão claro para o `site-footer` já marca o fim da página. O `SiteFooter` perde a `border-t-[3px] border-site-rule` em todo o site, e o token `site-rule`, sem outro uso, sai do `globals.css`, do `ds/tokens.json` e do bloco `design-tokens`. Ficam só `site` e `site-footer`.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42
