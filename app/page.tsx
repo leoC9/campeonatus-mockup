@@ -172,44 +172,48 @@ export default async function Home() {
           <SectionHeading eyebrow="Vitrine" title="Próximos eventos" />
           <div className="grid gap-4 md:grid-cols-3">
             <EventCard
+              stretch
+              accent="maroon"
               when="Quinta · 19h30"
-              status="Abertas"
-              statusTone="info"
+              status="Inscrições abertas"
               title="Liguinha Eternatus #24"
-              meta="Standard · Suíço 4 · Bo3"
-              cover={false}
+              meta="Standard · Bo3 · R$ 25,00 · 24 vagas"
             >
-              <span>R$ 25,00 · 18/24</span>
-              <Button variant="link">Inscrever-se</Button>
+              <Button variant="secondary" block>
+                Ver evento
+              </Button>
             </EventCard>
             <EventCard
+              stretch
+              accent="gold"
               when="Sábado · 14h"
               status="Últimas vagas"
               statusTone="danger"
               title="Gym Leader Challenge #08"
-              meta="GLC · Suíço 3 · Bo1"
-              cover={false}
+              meta="GLC · Bo1 · R$ 20,00 · 16 vagas"
             >
-              <span>R$ 20,00 · 14/16</span>
-              <Button variant="link">Inscrever-se</Button>
+              <Button variant="secondary" block>
+                Ver evento
+              </Button>
             </EventCard>
             <EventCard
+              stretch
+              accent="maroon"
               when="Quinta, 02/10 · 19h30"
               status="Em breve"
               statusTone="neutral"
               title="Liguinha Eternatus #26"
-              meta="Standard · Suíço 4 · Bo3"
-              cover={false}
+              meta="Standard · Bo3 · R$ 25,00"
             >
-              <span>R$ 25,00</span>
-              <Button variant="link">Avise-me</Button>
+              <Button variant="secondary" block>
+                Avise-me
+              </Button>
             </EventCard>
           </div>
-          {/* Site: capa enviada, capa padrão e nome longo, com a faixa do formato; `stretch` iguala a fileira e alinha a ação. */}
+          {/* Capa enviada e capa padrão com nome longo; `stretch` iguala a fileira e alinha a ação. */}
           <div data-demo="event-card-stretch" className="grid gap-4 md:grid-cols-3">
             <EventCard
               stretch
-              footer="block"
               accent="maroon"
               when="Sexta, 25/09 · 19h30"
               status="Inscrições abertas"
@@ -223,7 +227,6 @@ export default async function Home() {
             </EventCard>
             <EventCard
               stretch
-              footer="block"
               accent="navy"
               when="Sábado, 26/09 · 14h"
               status="Últimas vagas"
@@ -234,17 +237,6 @@ export default async function Home() {
               <Button variant="secondary" block>
                 Ver evento
               </Button>
-            </EventCard>
-            <EventCard
-              stretch
-              when="Quinta · 19h30"
-              status="Abertas"
-              title="Liguinha Eternatus #24"
-              meta="Standard · Suíço 4 · Bo3"
-              cover={false}
-            >
-              <span>R$ 25,00 · 18/24</span>
-              <Button variant="link">Inscrever-se</Button>
             </EventCard>
           </div>
         </section>

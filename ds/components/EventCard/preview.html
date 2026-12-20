@@ -1,11 +1,11 @@
-<!-- @dsCard group="Content" height=1320 -->
+<!-- @dsCard group="Content" height=1000 -->
 <!doctype html>
 <html lang="pt-BR">
 <head><meta charset="utf-8"><title>EventCard</title></head>
 <body>
 <div id="a" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px;align-items:start"></div>
 <div id="d" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 24px 24px;align-items:start"></div>
-<div id="g" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 24px 24px"></div>
+<div id="g" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:0 24px 24px;max-width:640px"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
 var capa='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="600"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#2b3a6e"/><stop offset="1" stop-color="#c8903a"/></linearGradient></defs><rect width="1500" height="600" fill="url(#g)"/><rect x="480" y="90" width="150" height="210" rx="16" fill="#7c2934"/><rect x="675" y="135" width="150" height="210" rx="16" fill="#f7f4ed"/><rect x="870" y="180" width="150" height="210" rx="16" fill="#141d3e"/></svg>');
@@ -21,11 +21,10 @@ function cards(extra){return ev.map(function(e,i){return h(E.EventCard,Object.as
 ReactDOM.createRoot(document.getElementById('a')).render(h(React.Fragment,null,cards({cover:h(E.CroppedImage,{src:capa,alt:''})})));
 // Sem capa: a capa padrão (o selo apagado sobre cream).
 ReactDOM.createRoot(document.getElementById('d')).render(h(React.Fragment,null,cards({})));
-// Grade com stretch: capa, capa padrão com nome longo e o cartão sem topo (cover={false}, rodapé split).
+// Grade com stretch: capa e capa padrão com nome longo, a ação alinhada no pé.
 ReactDOM.createRoot(document.getElementById('g')).render(h(React.Fragment,null,
 h(E.EventCard,{stretch:true,accent:'maroon',when:'Sexta, 25/09 · 19h30',status:'Inscrições abertas',title:'Liguinha Eternatus #25',meta:'Standard · Bo3 · R$ 25,00 · 24 vagas',cover:h(E.CroppedImage,{src:capa,alt:''})},ver()),
-h(E.EventCard,{stretch:true,accent:'maroon',when:'Sábado, 26/09 · 14h',status:'Últimas vagas',statusTone:'danger',title:'Pré-release Destinos Ancestrais com troca de pacotes',meta:'Selado · Bo1 · R$ 160,00 · 32 vagas'},ver()),
-h(E.EventCard,{stretch:true,cover:false,when:'Quinta · 19h30',status:'Abertas',title:'Liguinha Eternatus #24',meta:'Standard · Suíço 4 · Bo3'},h('span',null,'R$ 25,00 · 18/24'),h(E.Button,{variant:'link'},'Inscrever-se'))));
+h(E.EventCard,{stretch:true,accent:'maroon',when:'Sábado, 26/09 · 14h',status:'Últimas vagas',statusTone:'danger',title:'Pré-release Destinos Ancestrais com troca de pacotes',meta:'Selado · Bo1 · R$ 160,00 · 32 vagas'},ver())));
 </script>
 </body>
 </html>
