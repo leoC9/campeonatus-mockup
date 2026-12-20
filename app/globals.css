@@ -46,7 +46,6 @@
   /* Só o site público (SiteSurface, SiteFooter); o backoffice continua paper/cream. */
   --site: #faf8f3;
   --site-footer: #1b2a4a;
-  --site-rule: #74183c;
 
   /* ── Papéis do shadcn apontando para a marca ─────── */
   --background: var(--cream);
@@ -149,10 +148,9 @@
   --color-neutral-ink: var(--neutral-ink);
   --color-ready-soft: var(--ready-soft);
   --color-ready-ink: var(--ready-ink);
-  /* site público: bg-site, bg-site-footer, border-site-rule */
+  /* site público: bg-site, bg-site-footer */
   --color-site: var(--site);
   --color-site-footer: var(--site-footer);
-  --color-site-rule: var(--site-rule);
 
   /* Tipografia: uma família, Inter */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

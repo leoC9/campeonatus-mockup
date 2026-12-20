@@ -7,7 +7,11 @@ A marca tem várias cores (azul-marinho, bordô, branco) e não tem versão mono
 
 ## Site público
 
-- `eternatus-selo.png` — o selo da loja, só no `SiteFooter`. Mede 32px dentro de um quadrado `card` de 40px com `radius-md`: o selo nunca fica direto sobre `site-footer` nem sobre `navy-950`/`navy-800`, pela mesma regra do logo. Nunca recolorido.
+- `eternatus-selo.png` — o selo da loja, em dois lugares:
+  - no `SiteFooter`, com 32px dentro de um quadrado `card` de 40px com `radius-md`: o selo nunca fica direto sobre `site-footer` nem sobre `navy-950`/`navy-800`, pela mesma regra do logo;
+  - na capa padrão do `EventCard` (o evento sem capa enviada), com 56px e 15% de opacidade, centralizado sobre `cream`. Ali é marca d'água, não logo: não aumente a opacidade nem o tamanho.
+
+  Nunca recolorido.
 - `eternatus-pattern.png` — o brasão da loja em 224px, repetido a 112px e 7% de opacidade pelo `SiteSurface` sobre o token `site`. É textura de fundo, nunca logo: não use solto, em outro tamanho nem atrás de texto que precise de contraste fino.
 
-Os dois são só do site público; o backoffice continua `paper`/`cream`. No código ficam em `public/brand/`.
+O selo e o brasão são só do site público (a capa padrão do `EventCard` aparece no site e na prévia do cartão no formulário de evento); o backoffice continua `paper`/`cream`. No código ficam em `public/brand/`.

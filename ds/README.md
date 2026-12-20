@@ -5,7 +5,7 @@ Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a in
 - Use `assets/Logos/eternatus-logo.png` (fundo transparente) em toda tela. A marca aparece **sempre colorida sobre `cream` ou `paper`**; nunca sobre `navy-950`, nunca recolorida, nunca em uma cor só.
 - No topo do site e do celular, o logo mede 32–40px de altura; em login e cabeçalho de tabela pública, 48–56px; na capa de uma proposta, até 72px.
 - O campo escuro fica só para o hero. O cabeçalho que carrega o logo é sempre claro, acima do hero. Embaixo, só o rodapé do site (`SiteFooter`) é escuro.
-- `assets/Logos/eternatus-selo.png` só aparece no `SiteFooter`, sobre um quadrado `card` arredondado; nunca direto no azul-marinho.
+- `assets/Logos/eternatus-selo.png` só aparece no `SiteFooter`, sobre um quadrado `card` arredondado, e na capa padrão do `EventCard`, apagado (15%) sobre `cream`; nunca direto no azul-marinho.
 - `eternatus-logo-original.png` é o arquivo enviado, com fundo branco: guarde como fonte, não use sobre creme.
 
 ## Tom de voz
@@ -22,12 +22,12 @@ Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a in
 ## Cor
 
 - Chão: `paper` para a página, `cream` para a tela, `card` para o que se destaca dentro dela (cartão, input, linha de standings).
-- Site público: o chão é `site` (creme com o padrão de brasões, no `SiteSurface`) e o rodapé é `site-footer` (azul-marinho, régua `site-rule`, no `SiteFooter`). Só no site público: o backoffice continua `paper`/`cream`.
+- Site público: o chão é `site` (creme com o padrão de brasões, no `SiteSurface`) e o rodapé é `site-footer` (azul-marinho liso, sem régua, no `SiteFooter`). Só no site público: o backoffice continua `paper`/`cream`.
 - Texto em `ink`; apoio, metadados e cabeçalhos de tabela em `ink-muted`.
 - `maroon` é o acento de identidade no claro: eyebrows, régua de seção, ponto da legenda Público. Não use em botões nem em blocos grandes.
 - `gold` só sobre o escuro (hero, botão outline do hero, destaque do 1º lugar dentro de cartão). Sobre claro, dourado em texto é `gold-deep`.
 - Estrutura escura: `navy-950` no hero, `navy-800` na sidebar do backoffice e no botão principal, `navy-700` no hover do botão principal, `navy-600` na barra de progresso. Na sidebar, os pontos dos campeonatos ao vivo usam `on-navy-info` (rodada em andamento) e `on-navy-ready` (espera o lojista).
-- Status sempre em par fundo/texto e sempre com palavra: `info-soft`/`info-ink` (Abertas, Finalizado, Rodada 3 de 4, Link), `danger-soft`/`danger-ink` (Últimas vagas, Falta reportar), `neutral-soft`/`neutral-ink` (Em breve, Balcão), `gold-soft`/`gold-deep` (Late reg), `ready-soft`/`ready-ink` (Pronta para fechar, e só o que está pronto para avançar).
+- Status sempre em par fundo/texto e sempre com palavra: `info-soft`/`info-ink` (Abertas, Finalizado, Rodada 3 de 4, Link), `danger-soft`/`danger-ink` (Últimas vagas, Falta reportar), `neutral-soft`/`neutral-ink` (Em breve, Balcão), `gold-soft`/`gold-deep` (Late reg), `ready-soft`/`ready-ink` (Pronta para fechar e o que está pronto para avançar; no site público, também "ao vivo": o `LiveEventCard`, com o ponto parado).
 - Pódio do standings, só para posições 1–3: linha em `gold-soft`, `silver-soft` ou `bronze-soft` e medalha em `gold-deep`, `silver-deep` ou `bronze-deep` a 18% sobre ela, texto deep. Cor nunca é o único sinal: o número da posição fica sempre no chip.
 
 ## Tipografia
