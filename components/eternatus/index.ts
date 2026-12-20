@@ -21,7 +21,7 @@ export { ProgressCard } from "./progress-card"
 export { ProgressLine } from "./progress-line"
 export { RoundTimer } from "./round-timer"
 export { SearchField } from "./search-field"
-export { SectionHeading } from "./section-heading"
+export { SectionHeading, type SectionHeadingProps } from "./section-heading"
 export { Segmented, type SegmentedOption } from "./segmented"
 export {
   Sidebar,
