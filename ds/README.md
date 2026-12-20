@@ -27,7 +27,7 @@ Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a in
 - `maroon` é o acento de identidade no claro: eyebrows, régua de seção, ponto da legenda Público. Não use em botões nem em blocos grandes.
 - `gold` só sobre o escuro (hero, botão outline do hero, destaque do 1º lugar dentro de cartão). Sobre claro, dourado em texto é `gold-deep`.
 - Estrutura escura: `navy-950` no hero, `navy-800` na sidebar do backoffice e no botão principal, `navy-700` no hover do botão principal, `navy-600` na barra de progresso. Na sidebar, os pontos dos campeonatos ao vivo usam `on-navy-info` (rodada em andamento) e `on-navy-ready` (espera o lojista).
-- Status sempre em par fundo/texto e sempre com palavra: `info-soft`/`info-ink` (Abertas, Finalizado, Rodada 3 de 4, Link), `danger-soft`/`danger-ink` (Últimas vagas, Falta reportar), `neutral-soft`/`neutral-ink` (Em breve, Balcão), `gold-soft`/`gold-deep` (Late reg), `ready-soft`/`ready-ink` (Pronta para fechar, e só o que está pronto para avançar).
+- Status sempre em par fundo/texto e sempre com palavra: `info-soft`/`info-ink` (Abertas, Finalizado, Rodada 3 de 4, Link), `danger-soft`/`danger-ink` (Últimas vagas, Falta reportar), `neutral-soft`/`neutral-ink` (Em breve, Balcão), `gold-soft`/`gold-deep` (Late reg), `ready-soft`/`ready-ink` (Pronta para fechar e o que está pronto para avançar; no site público, também "ao vivo": o `LiveEventCard`, com o ponto parado).
 - Pódio do standings, só para posições 1–3: linha em `gold-soft`, `silver-soft` ou `bronze-soft` e medalha em `gold-deep`, `silver-deep` ou `bronze-deep` a 18% sobre ela, texto deep. Cor nunca é o único sinal: o número da posição fica sempre no chip.
 
 ## Tipografia
