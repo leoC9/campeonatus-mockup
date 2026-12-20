@@ -11,7 +11,7 @@ ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
   h('div',{style:{padding:'24px'}},label('rule · documento (padrão)'),
     h(E.SectionHeading,{eyebrow:'Inscrição',title:'O que o jogador vê',description:'Sem senha e sem conta. Três campos e você entra na lista do lojista.'})),
   h('div',{style:{background:'var(--site)',padding:'24px',borderTop:'1px solid var(--line)'}},label('bar · site público, com ação'),
-    h(E.SectionHeading,{variant:'bar',title:'Próximos eventos',action:h(E.Button,{variant:'link',asChild:true},h('a',{href:'#agenda'},'Ver todos'))})),
+    h(E.SectionHeading,{variant:'bar',title:'Próximos eventos',action:{label:'Ver todos',href:'#agenda'}})),
   h('div',{style:{background:'var(--site)',padding:'24px',borderTop:'1px solid var(--line)'}},label('bar · com descrição'),
     h(E.SectionHeading,{variant:'bar',title:'Sobre a loja',description:'Liguinha às quintas, GLC e pré-releases. Inscreva-se pelo site e pague no balcão antes da 1ª rodada.'}))));
 </script>

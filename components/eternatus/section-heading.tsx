@@ -1,4 +1,5 @@
 import * as React from "react"
+import Link from "next/link"
 import { cn } from "cn"
 
 import { Eyebrow } from "./eyebrow"
@@ -20,14 +21,15 @@ type SectionHeadingProps =
       /** Seção do site público: traço vinho à esquerda do título, sem eyebrow. */
       variant: "bar"
       eyebrow?: never
-      /** Ação curta à direita, na linha do título ("Ver todos"). */
-      action?: React.ReactNode
+      /** Link curto à direita, na linha do título: `{ label: "Ver todos", href: "/agenda" }`. Sai em vinho, com a seta. */
+      action?: { label: string; href: string }
     })
 
 // `rule` (padrão): seção de documento, eyebrow `maroon` + régua `line` à
 // direita, título `h2`, parágrafo `ink-muted` de até 620px.
 // `bar`: seção do site público, sem eyebrow; o `h2` leva um traço `maroon` de
-// 3×20px à esquerda e, opcionalmente, uma ação à direita na linha do título.
+// 3×20px à esquerda e, opcionalmente, um link `maroon` com seta à direita, na
+// linha do título.
 function SectionHeading(props: SectionHeadingProps) {
   const { title, description, className } = props
 
@@ -49,7 +51,15 @@ function SectionHeading(props: SectionHeadingProps) {
             <span aria-hidden className="mt-1.25 h-5 w-0.75 flex-none rounded-pill bg-maroon" />
             <span className="min-w-0">{title}</span>
           </h2>
-          {props.action ? <div className="flex flex-none items-center">{props.action}</div> : null}
+          {props.action ? (
+            <Link
+              href={props.action.href}
+              className="flex-none rounded-sm type-ui font-medium text-maroon underline-offset-3 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800"
+            >
+              {props.action.label}
+              <span aria-hidden> →</span>
+            </Link>
+          ) : null}
         </div>
         {descriptionNode}
       </header>
