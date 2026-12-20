@@ -7,7 +7,8 @@ A marca tem várias cores (azul-marinho, bordô, branco) e não tem versão mono
 
 ## Site público
 
-- `eternatus-selo.png` — o selo da loja, em dois lugares:
+- `eternatus-selo.png` — o selo da loja, em três lugares:
+  - no `SiteHeader`, com 32px direto sobre `site`, ao lado do nome da loja, como link para a home;
   - no `SiteFooter`, com 32px dentro de um quadrado `card` de 40px com `radius-md`: o selo nunca fica direto sobre `site-footer` nem sobre `navy-950`/`navy-800`, pela mesma regra do logo;
   - na capa padrão do `EventCard` (o evento sem capa enviada), com 56px e 15% de opacidade, centralizado sobre `cream`. Ali é marca d'água, não logo: não aumente a opacidade nem o tamanho.
 

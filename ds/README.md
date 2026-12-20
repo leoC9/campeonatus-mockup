@@ -4,8 +4,8 @@ Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a in
 
 - Use `assets/Logos/eternatus-logo.png` (fundo transparente) em toda tela. A marca aparece **sempre colorida sobre `cream` ou `paper`**; nunca sobre `navy-950`, nunca recolorida, nunca em uma cor só.
 - No topo do site e do celular, o logo mede 32–40px de altura; em login e cabeçalho de tabela pública, 48–56px; na capa de uma proposta, até 72px.
-- O campo escuro fica só para o hero. O cabeçalho que carrega o logo é sempre claro, acima do hero. Embaixo, só o rodapé do site (`SiteFooter`) é escuro.
-- `assets/Logos/eternatus-selo.png` só aparece no `SiteFooter`, sobre um quadrado `card` arredondado, e na capa padrão do `EventCard`, apagado (15%) sobre `cream`; nunca direto no azul-marinho.
+- O campo escuro fica só para o hero. O cabeçalho que carrega a marca é sempre claro, acima do hero; no site público, é o `SiteHeader`, com o selo e o nome da loja. Embaixo, só o rodapé do site (`SiteFooter`) é escuro.
+- `assets/Logos/eternatus-selo.png` aparece no `SiteHeader`, com 32px ao lado do nome da loja, direto sobre `site`; no `SiteFooter`, sobre um quadrado `card` arredondado; e na capa padrão do `EventCard`, apagado (15%) sobre `cream`. Nunca direto no azul-marinho.
 - `eternatus-logo-original.png` é o arquivo enviado, com fundo branco: guarde como fonte, não use sobre creme.
 
 ## Tom de voz

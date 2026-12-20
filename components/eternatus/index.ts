@@ -31,7 +31,7 @@ export {
 } from "./sidebar"
 export { SIDEBAR_COOKIE, SIDEBAR_COOKIE_MAX_AGE, isSidebarCollapsed } from "./sidebar-state"
 export { SiteFooter, type SiteFooterLink } from "./site-footer"
-export { SiteHeader } from "./site-header"
+export { SiteHeader, SiteNavLink } from "./site-header"
 export { SiteSurface } from "./site-surface"
 export { StandingsRow } from "./standings-row"
 export { StandingsTable, type StandingsPlayer } from "./standings-table"

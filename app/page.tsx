@@ -41,6 +41,7 @@ import {
   SIDEBAR_COOKIE,
   Sidebar,
   SiteHeader,
+  SiteNavLink,
   StandingsRow,
   StandingsTable,
   Stepper,
@@ -82,8 +83,12 @@ export default async function Home() {
   return (
     <div className="flex flex-1 flex-col bg-paper">
       <SiteHeader>
-        <Button variant="link">Eventos</Button>
-        <Button variant="link">Standings</Button>
+        <SiteNavLink asChild>
+          <Link href="/evento-finalizado">Eventos</Link>
+        </SiteNavLink>
+        <SiteNavLink asChild>
+          <Link href="#sobre">Sobre</Link>
+        </SiteNavLink>
       </SiteHeader>
 
       <Hero
