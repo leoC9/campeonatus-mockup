@@ -57,7 +57,7 @@ O `npm run ds:build` falha se este bloco divergir de `ds/tokens.json`. Papéis e
 Só troca de cor em hover e foco (`transition-colors`), a barra de progresso e a seta que gira ao abrir um menu; tudo com `motion-reduce`.
 
 ## 9. Imagem e conteúdo
-Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo do rodapé e o brasão do padrão do site (`ds/assets/Logos`). Voz em `ds/README.md`.
+Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo (rodapé e marca d'água do hero claro) e o brasão do padrão do site (`ds/assets/Logos`). Voz em `ds/README.md`.
 
 ## 10. Faça / Não faça
 | Faça | Não faça |
@@ -93,6 +93,7 @@ Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo do ro
 - **2026-12-18 · Limpar filtros na faixa e motivo legível no Switch travado.** Com busca ou filtro em uso, "Limpar filtros" fica também no fim da faixa do `DataTable`, como `ghost` `sm` com texto. No `Switch` desabilitado só o label apaga: a descrição diz o motivo da trava e precisa ser lida, como na prancha Editar evento.
 - **2026-12-18 · Cartões da grade com a mesma altura.** O site igualava a altura dos cartões de evento com seletores que entravam no `EventCard` (`data-slot=card-footer` e o `div` do corpo), e uma mudança de estrutura no DS quebraria isso calado. O `EventCard` ganha `stretch`: ocupa a altura da célula, a sobra fica sob o meta e o rodapé desce, com e sem capa, em `block` e `split`. Na fileira, o botão fica alinhado no pé.
 - **2026-12-20 · Superfície do site público.** O detalhe do evento e o standings público (ADR 0016 do app, "Detalhe do evento e standings público"; CAM-125) pediam o chão e o rodapé da loja, e o site usava o mesmo `paper`/`cream` do backoffice. Entram o `SiteSurface` (token `site`, com o brasão da loja repetido a 7% num `::before` que sai na impressão e com `prefers-contrast: more`; `overflow-clip` para não quebrar o `sticky`) e o `SiteFooter` (`site-footer` com a régua `site-rule` de 3px, nome em `on-navy`, apoio e links em `on-navy-muted`, foco `gold`, links com 44px no celular). O selo vai num quadrado `card` com `radius-md`, nunca direto no azul-marinho, como pede a regra do logo. Os dois e os três tokens são só do site público; o backoffice continua `paper`/`cream`.
+- **2026-12-20 · Hero claro.** A Home nova do site público (ADR 0017 do app, "Home pública e peças do site público"; CAM-127) troca o hero escuro por uma faixa clara com o brasão da loja de marca d'água e, com campeonato no ar, o card ao vivo à direita. O `Hero` ganha `variant="light"`: fundo `site`, título `ink` em `type-hero` (`type-hero-mobile` no celular), lede `ink-muted`, eyebrow opcional em `maroon`, `Button` comuns no lugar de `hero`/`hero-ghost` e `aside` numa grade 1.25fr/1fr a partir de `md`, que empilha no celular. A marca d'água é o selo a 8%, com 480px (420px abaixo de `lg`), saindo pelo canto inferior direito e escondido abaixo de `md`; o selo deixa de ser só do rodapé. O `dark` continua o padrão e o único campo escuro das telas públicas.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42

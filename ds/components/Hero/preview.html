@@ -1,12 +1,23 @@
-<!-- @dsCard group="Content" height=300 -->
+<!-- @dsCard group="Content" height=900 -->
 <!doctype html>
 <html lang="pt-BR">
 <head><meta charset="utf-8"><title>Hero</title></head>
-<body>
-<div id="r"></div>
+<body style="margin:0">
+<div id="r" style="display:flex;flex-direction:column;gap:8px;padding:16px 0"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
-ReactDOM.createRoot(document.getElementById('r')).render(h(E.Hero,{eyebrow:'Liga Eternatus · Pokémon TCG',title:'O circuito da casa começa toda quinta-feira.',lede:'Liguinha semanal, ranking e crédito da loja. Inscrição no balcão ou pelo link do evento.'},h(E.Button,{variant:'hero'},'Ver próximos eventos'),h(E.Button,{variant:'hero-ghost'},'Standings')));
+function label(t){return h('div',{style:{padding:'0 16px'}},h(E.Eyebrow,{tone:'muted'},t))}
+var vivo=h(E.LinkCard,{href:'#',title:'Liguinha Eternatus #24',meta:'Standard · Bo3 · 17\u00a0jogadores',status:'Ao vivo agora',statusTone:'ready','aria-label':'Liguinha Eternatus #24, rodada 3 de 4, 5 de 8 mesas reportadas. Ver evento.'},
+  h(E.ProgressLine,{label:'Rodada 3 de 4',detail:'5 de 8 mesas',value:5,max:8}));
+ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
+  label('dark · padrão'),
+  h(E.Hero,{eyebrow:'Liga Eternatus · Pokémon TCG',title:'O circuito da casa começa toda quinta-feira.',lede:'Liguinha semanal, ranking e crédito da loja. Inscrição no balcão ou pelo link do evento.'},
+    h(E.Button,{variant:'hero'},'Ver próximos eventos'),h(E.Button,{variant:'hero-ghost'},'Standings')),
+  label('light · com botão'),
+  h(E.Hero,{variant:'light',title:'Pokémon TCG competitivo, toda semana na loja.',lede:'Liguinha às quintas, GLC e pré-releases. Inscreva-se pelo site e pague no balcão antes da 1ª rodada.'},
+    h(E.Button,null,'Inscrever-se no próximo evento')),
+  label('light · com aside (campeonato no ar)'),
+  h(E.Hero,{variant:'light',title:'Pokémon TCG competitivo, toda semana na loja.',lede:'Liguinha às quintas, GLC e pré-releases. Inscreva-se pelo site e pague no balcão antes da 1ª rodada.',aside:vivo})));
 </script>
 </body>
 </html>
