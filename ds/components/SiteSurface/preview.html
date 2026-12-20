@@ -1,0 +1,21 @@
+<!-- @dsCard group="Brand" height=300 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>SiteSurface</title></head>
+<body style="margin:0">
+<div id="r" style="display:flex;flex-direction:column;min-height:300px"></div>
+<script>
+var E=window.Eternatus,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('r')).render(
+  h(E.SiteSurface,{style:{padding:'32px 24px'}},
+    h('div',{style:{display:'flex',flexDirection:'column',gap:'12px',maxWidth:'480px',margin:'0 auto'}},
+      h(E.Eyebrow,{tone:'muted'},'Só no site público'),
+      h(E.Card,null,
+        h(E.CardHeader,null,
+          h(E.CardTitle,null,'Liguinha Eternatus #24'),
+          h(E.CardDescription,null,'Standard · Suíço 4 · Bo3 · R$ 25,00')),
+        h(E.CardContent,null,
+          h('p',{style:{margin:0,color:'var(--ink-muted)'}},'O chão creme com os brasões fica atrás; o cartão continua card. O backoffice segue paper e cream.'))))));
+</script>
+</body>
+</html>

@@ -23,7 +23,7 @@ Lendo assim: o sistema do Campeonatus para lojistas e jogadores de TCG, linguage
 ## 3. Direção visual e proibições
 - Bordas antes de sombra; cantos suaves, nunca pílula em botão.
 - Fundo sólido só no botão `primary` (`navy-800`), um por tela, e no confirmar de uma janela (`danger-ink` quando não volta). Os outros botões são outline ou sem borda.
-- O único campo escuro das telas públicas é o `Hero`.
+- O único campo escuro das telas públicas é o `Hero`; embaixo, só o rodapé do site (`SiteFooter`, em `site-footer`) fecha a página no escuro.
 - **Exceção ao catálogo, com motivo:** o eyebrow acima do título é padrão da marca porque carrega dado (data e hora do evento, nome da liga, rótulo de painel), nunca enfeite como "NOVO" ou "INTRODUCING".
 - **Exceção ao catálogo, com motivo:** uma família só (a fonte Inter) em todo o sistema; o contraste vem de peso e tamanho. É superfície de operação, densa, onde uma display com personalidade atrapalharia a leitura.
 
@@ -31,7 +31,7 @@ Lendo assim: o sistema do Campeonatus para lojistas e jogadores de TCG, linguage
 
 ```design-tokens
 fonts: Inter
-colors: #e7e3d8, #f7f4ed, #fcfbf8, #eceff3, #dedad0, #8f8a7c, #141d3e, #1d2a56, #2b3a6e, #424773, #1c2344, #5b5f70, #7c2934, #c8903a, #8a5d17, #f3e6cc, #5c6270, #e6e8ec, #7d4a2a, #efdfd3, #b9bfd6, #d9e1ee, #2f3f75, #f5d0d8, #8a2436, #eae9e5, #5f5e5a, #dbe9dd, #23563a, #6ea8fe, #34d399
+colors: #e7e3d8, #f7f4ed, #fcfbf8, #eceff3, #dedad0, #8f8a7c, #141d3e, #1d2a56, #2b3a6e, #424773, #1c2344, #5b5f70, #7c2934, #c8903a, #8a5d17, #f3e6cc, #5c6270, #e6e8ec, #7d4a2a, #efdfd3, #b9bfd6, #d9e1ee, #2f3f75, #f5d0d8, #8a2436, #eae9e5, #5f5e5a, #dbe9dd, #23563a, #6ea8fe, #34d399, #faf8f3, #1b2a4a, #74183c
 radii: 0, 6px, 8px, 12px, 16px, 999px
 ```
 
@@ -57,7 +57,7 @@ O `npm run ds:build` falha se este bloco divergir de `ds/tokens.json`. Papéis e
 Só troca de cor em hover e foco (`transition-colors`), a barra de progresso e a seta que gira ao abrir um menu; tudo com `motion-reduce`.
 
 ## 9. Imagem e conteúdo
-Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `ds/README.md`.
+Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo do rodapé e o brasão do padrão do site (`ds/assets/Logos`). Voz em `ds/README.md`.
 
 ## 10. Faça / Não faça
 | Faça | Não faça |
@@ -92,6 +92,7 @@ Sem ilustração nem foto de banco. O logo é o único asset da marca. Voz em `d
 - **2026-12-18 · Capa salva e cartão do site.** O servidor passa a guardar a capa já cortada (JPG 1500 × 600), e não o ajuste. No `ImageCropField`, um `value` sem `file` mostra essa capa pronta, só com "Trocar" e "Remover": sem zoom, sem arrastar e sem medir a imagem; para mudar, envia-se outra. O site troca o cartão antigo pelo da prévia do formulário: o `EventCard` ganha `footer` (`block`: uma ação larga, sem divisória; `split`: preço e link, com divisória). Com capa, topo 5:2 e "Ver evento" em `block`; sem capa, o mesmo cartão, só sem o topo, sem arte nem bloco no lugar. O `CroppedImage` passa `loading` e `fetchPriority` à `<img>` e deixa a `<img>` com `alt=""`, com o nome no quadro (`role="img"`). Só `alt=""` não basta: o Chromium ainda desenha o ícone de imagem quebrada numa `<img>` com tamanho. Quem o cobre é o `::before` da `<img>` em `neutral-soft`, que o navegador só desenha quando ela não abre. Sendo só CSS, o componente continua sem `"use client"`.
 - **2026-12-18 · Limpar filtros na faixa e motivo legível no Switch travado.** Com busca ou filtro em uso, "Limpar filtros" fica também no fim da faixa do `DataTable`, como `ghost` `sm` com texto. No `Switch` desabilitado só o label apaga: a descrição diz o motivo da trava e precisa ser lida, como na prancha Editar evento.
 - **2026-12-18 · Cartões da grade com a mesma altura.** O site igualava a altura dos cartões de evento com seletores que entravam no `EventCard` (`data-slot=card-footer` e o `div` do corpo), e uma mudança de estrutura no DS quebraria isso calado. O `EventCard` ganha `stretch`: ocupa a altura da célula, a sobra fica sob o meta e o rodapé desce, com e sem capa, em `block` e `split`. Na fileira, o botão fica alinhado no pé.
+- **2026-12-20 · Superfície do site público.** O detalhe do evento e o standings público (ADR 0016 do app, "Detalhe do evento e standings público"; CAM-125) pediam o chão e o rodapé da loja, e o site usava o mesmo `paper`/`cream` do backoffice. Entram o `SiteSurface` (token `site`, com o brasão da loja repetido a 7% num `::before` que sai na impressão e com `prefers-contrast: more`; `overflow-clip` para não quebrar o `sticky`) e o `SiteFooter` (`site-footer` com a régua `site-rule` de 3px, nome em `on-navy`, apoio e links em `on-navy-muted`, foco `gold`, links com 44px no celular). O selo vai num quadrado `card` com `radius-md`, nunca direto no azul-marinho, como pede a regra do logo. Os dois e os três tokens são só do site público; o backoffice continua `paper`/`cream`.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42
