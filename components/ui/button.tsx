@@ -24,9 +24,7 @@ const buttonVariants = cva(
         // Tira algo que dá para pôr de volta ("Remover" a imagem). O que não volta usa ConfirmDialog.
         "danger-ghost":
           "border-transparent bg-transparent text-danger-ink hover:bg-danger-soft/45",
-        // hero: só dentro de Hero, sobre navy-950. hero-ghost: no Hero e, em size="sm", no Sair
-        // do rodapé da Sidebar, sobre navy-800.
-        hero: "border-gold bg-transparent text-gold hover:bg-gold/12 focus-visible:outline-gold",
+        // hero-ghost: só no Sair do rodapé da Sidebar, em size="sm", sobre navy-800.
         "hero-ghost":
           "border-on-navy-muted bg-transparent text-on-navy hover:bg-on-navy/8 focus-visible:outline-gold",
       },
