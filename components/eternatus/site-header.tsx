@@ -6,7 +6,7 @@ import { Slot } from "radix-ui"
 
 import selo from "@/public/brand/eternatus-selo.png"
 
-// Cabeçalho do site público (a Topbar do ADR 0017 do app): fundo `site`, 64px,
+// Cabeçalho do site público (a Topbar do ADR 0018 do app): fundo `site`, 64px,
 // borda `line` embaixo, até 1120px. À esquerda, o link para a home com o selo
 // de 32px e o nome da loja em `h3` (o nome some abaixo de `sm`); à direita, a
 // navegação com `SiteNavLink`.

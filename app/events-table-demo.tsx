@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { GlobeCheckIcon, GlobeIcon } from "lucide-react"
+import { GlobeCheckIcon, GlobeIcon, SearchXIcon } from "lucide-react"
 
 import {
   ActionMenu,
@@ -163,23 +163,23 @@ export function EventsTableDemo() {
         ]}
       />
       {sorted.length ? null : (
-        <div className="px-4 pb-2 md:px-6 md:pb-4">
-          <EmptyState
-            title="Nenhum evento encontrado"
-            description="Tente outro nome ou troque o filtro."
+        <EmptyState
+          variant="inline"
+          icon={<SearchXIcon />}
+          title="Nenhum evento encontrado"
+          description="Ajuste a busca ou limpe os filtros para ver outros eventos."
+        >
+          <Button
+            variant="secondary"
+            onClick={() => {
+              clearFilters()
+              // O botão some com o filtro: o foco segue para a busca.
+              filters.current?.querySelector("input")?.focus()
+            }}
           >
-            <Button
-              variant="secondary"
-              onClick={() => {
-                clearFilters()
-                // O botão some com o filtro: o foco segue para a busca.
-                filters.current?.querySelector("input")?.focus()
-              }}
-            >
-              Limpar filtros
-            </Button>
-          </EmptyState>
-        </div>
+            Limpar filtros
+          </Button>
+        </EmptyState>
       )}
       <ConfirmDialog
         open={asking?.action === "publish"}

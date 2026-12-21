@@ -275,6 +275,13 @@ export default async function Home() {
             <StandingsRow position={4} name="pedro.hbk" owr="52,4%" points={9} record="3–1–0" me />
             <StandingsRow position={17} name="joao.dropou" owr="40,2%" points={3} record="1–1–0" dropped />
           </div>
+          <Card className="max-w-[360px] md:hidden">
+            <div className="flex flex-col">
+              <StandingsRow variant="inline" position={1} name="rafa.nog" owr="61,1%" oowr="55,8%" points={12} record="4–0–0" highlight />
+              <StandingsRow variant="inline" position={2} name="nanda.tcg" owr="58,3%" oowr="54,2%" points={10} record="3–0–1" />
+              <StandingsRow variant="inline" position={4} name="pedro.hbk" owr="52,4%" oowr="50,1%" points={9} record="3–1–0" />
+            </div>
+          </Card>
         </section>
 
         <section className="flex flex-col gap-6">

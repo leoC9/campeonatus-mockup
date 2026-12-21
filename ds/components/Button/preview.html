@@ -1,4 +1,4 @@
-<!-- @dsCard group="Actions" height=150 -->
+<!-- @dsCard group="Actions" height=220 -->
 <!doctype html>
 <html lang="pt-BR">
 <head><meta charset="utf-8"><title>Button</title></head>
@@ -7,7 +7,7 @@
 <div id="b" style="display:flex;gap:12px;padding:20px 24px;background:var(--navy-800)"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
-ReactDOM.createRoot(document.getElementById('a')).render(h(React.Fragment,null,h(E.Button,null,'Confirmar inscrição'),h(E.Button,{variant:'secondary'},'Cancelar'),h(E.Button,{variant:'link'},'Inscrever-se'),h(E.Button,{size:'sm'},'Novo campeonato'),h(E.Button,{variant:'danger-ghost',size:'sm'},'Remover'),h(E.Button,{variant:'ghost',size:'icon','aria-label':'Publicar'},h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('circle',{cx:12,cy:12,r:10}),h('path',{d:'M2 12h20M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20'}))),h(E.Button,{disabled:true},'Encerrado')));
+ReactDOM.createRoot(document.getElementById('a')).render(h(React.Fragment,null,h(E.Button,null,'Confirmar inscrição'),h(E.Button,{variant:'secondary'},'Cancelar'),h(E.Button,{variant:'link'},'Inscrever-se'),h(E.Button,{size:'sm'},'Novo campeonato'),h(E.Button,{variant:'danger-ghost',size:'sm'},'Remover'),h(E.Button,{variant:'ghost',size:'icon','aria-label':'Publicar'},h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('circle',{cx:12,cy:12,r:10}),h('path',{d:'M2 12h20M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20'}))),h(E.Button,{variant:'secondary',size:'icon-md','aria-label':'Editar evento'},h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M4 7h9M17 7h3M4 17h3M11 17h9'}),h('circle',{cx:15,cy:7,r:2}),h('circle',{cx:9,cy:17,r:2}))),h(E.Button,{disabled:true},'Encerrado')));
 ReactDOM.createRoot(document.getElementById('b')).render(h(React.Fragment,null,h(E.Button,{variant:'hero-ghost',size:'sm'},'Sair')));
 </script>
 </body>

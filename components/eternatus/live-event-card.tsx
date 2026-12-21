@@ -6,7 +6,7 @@ import Link from "next/link"
 
 import { Progress } from "@/components/ui/progress"
 
-// Card ao vivo do site público (ADR 0017 do app): o campeonato em andamento num
+// Card ao vivo do site público (ADR 0018 do app): o campeonato em andamento num
 // evento publicado. Cabeçalho `ready-soft` com "Ao vivo agora" e a rodada, nome e
 // meta, a barra das mesas reportadas e, no pé, o link largo "Ver evento".
 // O tom `ready` vale aqui para "ao vivo"; o ponto é parado, sem animação.

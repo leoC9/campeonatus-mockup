@@ -7,7 +7,7 @@ import selo from "@/public/brand/eternatus-selo.png"
 
 type SiteFooterLink = { label: string; href: string }
 
-// Rodapé do site público: fundo `site-footer` liso, sem régua (ADR 0017 do app).
+// Rodapé do site público: fundo `site-footer` liso, sem régua (ADR 0018 do app).
 // Dentro, até 1120px como o SiteHeader: o selo, o nome da loja e a linha de
 // apoio à esquerda; os links à direita. No celular empilha (marca em cima,
 // links embaixo) e cada link tem 44px de alvo. Só no site público.
