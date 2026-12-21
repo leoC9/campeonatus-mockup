@@ -33,6 +33,9 @@ const buttonVariants = cva(
         sm: "h-8 px-3 type-small font-medium",
         // Só ícone, com `aria-label`: 44px no celular, 32px no desktop.
         icon: "size-11 md:size-8",
+        // Só ícone, ao lado de botões `md` (a engrenagem do cabeçalho do Hub): 44px em todas as
+        // larguras, com o ícone em 20px para não sumir no quadrado.
+        "icon-md": "size-11 [&_svg:not([class*='size-'])]:size-5",
       },
       block: {
         true: "flex w-full",

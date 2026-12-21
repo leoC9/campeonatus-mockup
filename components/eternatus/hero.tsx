@@ -17,7 +17,7 @@ type HeroProps = {
   className?: string
 }
 
-// O topo da Home do site (ADR 0017 do app): faixa clara `site` com o selo de
+// O topo da Home do site (ADR 0018 do app): faixa clara `site` com o selo de
 // marca d'água no canto inferior direito, só a partir de `md`. Não leva o logo:
 // o `SiteHeader` já traz a marca.
 function Hero({ eyebrow, title, lede, children, aside, className }: HeroProps) {

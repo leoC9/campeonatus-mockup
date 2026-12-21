@@ -10,7 +10,8 @@ import { keyboardOutline, keyboardOutlineItem } from "@/components/ui/keyboard-o
 type FilterOption = { value: string; label: string }
 
 // Filtro de lista com opção única: "Situação: Todos". A primeira opção é o
-// padrão; com outra escolhida, a borda fica navy.
+// padrão; com outra escolhida, o filtro em uso fica em `info-soft`, texto
+// `info-ink` e borda `info-ink` a 20%.
 function FilterSelect({
   label,
   options,
@@ -41,7 +42,7 @@ function FilterSelect({
         data-active={active || undefined}
         aria-label={`${label}: ${current?.label ?? ""}`}
         className={cn(
-          "group inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-control-border bg-card pr-3.5 pl-4 type-ui whitespace-nowrap text-ink transition-colors hover:bg-info-soft/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800 disabled:pointer-events-none disabled:opacity-45 data-active:border-navy-800 data-active:text-navy-800 data-[state=open]:border-navy-800 data-[state=open]:bg-card md:h-9",
+          "group inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-control-border bg-card pr-3.5 pl-4 type-ui whitespace-nowrap text-ink transition-colors hover:bg-info-soft/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800 disabled:pointer-events-none disabled:opacity-45 not-data-active:data-[state=open]:border-navy-800 not-data-active:data-[state=open]:bg-card data-active:border-info-ink/20 data-active:bg-info-soft data-active:text-info-ink data-active:hover:bg-info-soft-hover md:h-9",
           className
         )}
       >

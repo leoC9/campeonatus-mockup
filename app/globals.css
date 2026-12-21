@@ -37,6 +37,8 @@
   --on-navy-ready: #34d399;
   --info-soft: #d9e1ee;
   --info-ink: #2f3f75;
+  /* Hover do filtro em uso: info-ink a 8% sobre info-soft. */
+  --info-soft-hover: #cbd4e4;
   --danger-soft: #f5d0d8;
   --danger-ink: #8a2436;
   --neutral-soft: #eae9e5;
@@ -142,6 +144,7 @@
   --color-on-navy-ready: var(--on-navy-ready);
   --color-info-soft: var(--info-soft);
   --color-info-ink: var(--info-ink);
+  --color-info-soft-hover: var(--info-soft-hover);
   --color-danger-soft: var(--danger-soft);
   --color-danger-ink: var(--danger-ink);
   --color-neutral-soft: var(--neutral-soft);

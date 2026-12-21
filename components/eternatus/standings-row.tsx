@@ -14,7 +14,18 @@ import { podium, PositionChip } from "./podium"
 // Top 3 com medalha e moldura tingida (ouro, prata, bronze); `highlight`
 // reforça o líder. `credit` só no standings final.
 // Com `oowr`, a linha expande (Radix Collapsible) para mostrar OWR e OOWR.
+// `card`: moldura própria, solta na página. `inline`: sem moldura, dentro de um
+// Card; a borda de cima divide as linhas e o top 3 mantém o fundo e o filete.
+const VARIANT_CLASS = {
+  card: { frame: "rounded-lg", plain: "" },
+  inline: {
+    frame: "rounded-none border-r-0 border-b-0",
+    plain: "border-l-0 bg-transparent",
+  },
+} as const
+
 function StandingsRow({
+  variant = "card",
   position,
   name,
   owr,
@@ -27,6 +38,8 @@ function StandingsRow({
   me = false,
   className,
 }: {
+  /** `card` (padrão): moldura própria. `inline`: sem moldura, dentro de um Card, com as linhas coladas. */
+  variant?: keyof typeof VARIANT_CLASS
   position: number
   /** Nickname do jogador. */
   name: string
@@ -97,16 +110,18 @@ function StandingsRow({
   )
 
   const frame = cn(
-    "rounded-lg border bg-card",
+    "border bg-card",
+    VARIANT_CLASS[variant].frame,
     me && "outline-2 -outline-offset-1 outline-navy-800",
     place ? [place.row, "border-l-[3px]", place.rail] : "border-line",
     highlight ? "border-gold" : place && "border-line",
+    !place && VARIANT_CLASS[variant].plain,
     className
   )
 
   if (!expandable) {
     return (
-      <div data-slot="standings-row" className={frame}>
+      <div data-slot="standings-row" data-variant={variant} className={frame}>
         {summary}
       </div>
     )
@@ -115,6 +130,7 @@ function StandingsRow({
   return (
     <CollapsiblePrimitive.Root
       data-slot="standings-row"
+      data-variant={variant}
       open={open}
       onOpenChange={setOpen}
       className={frame}
