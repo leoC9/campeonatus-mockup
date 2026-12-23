@@ -6,10 +6,11 @@
 <div id="r" style="min-height:120px"></div>
 <script>
 var E=window.Eternatus,h=React.createElement;
-// No preview, o aviso recomeça antes de sumir.
-function avisar(){E.notify({title:'Cópia criada como rascunho',text:'Liguinha Eternatus #25'})}
+// Um por vez: no preview, o sucesso e o erro se alternam antes de sumir.
+var avisos=[{title:'Cópia criada como rascunho',text:'Liguinha Eternatus #25'},{tone:'danger',title:'Não foi possível enviar',text:'Confira sua internet e tente de novo.'}],vez=0;
+function avisar(){E.notify(avisos[vez++%2])}
 ReactDOM.createRoot(document.getElementById('r')).render(h(E.FloatingAlert));
-avisar();setInterval(avisar,7000);
+avisar();setInterval(avisar,5000);
 </script>
 </body>
 </html>
