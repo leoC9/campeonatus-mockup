@@ -14,8 +14,8 @@ ReactDOM.createRoot(document.getElementById('r')).render(
         h(E.DialogTitle,null,'Editar inscrição'),
         h(E.DialogDescription,null,'A alteração vale só para a Liguinha #24. O histórico do jogador não muda.')),
       h('div',{style:{display:'flex',flexDirection:'column',gap:'16px'}},
-        h(E.TextField,{label:'Nickname na liga',defaultValue:'rafa.nog'}),
-        h(E.TextField,{label:'POPID',defaultValue:'4128907'})),
+        h(E.TextField,{label:'Nickname na liga',defaultValue:'rafa.nog',required:true}),
+        h(E.TextField,{label:'POPID',defaultValue:'4128907',required:true})),
       h(E.DialogFooter,null,
         h(E.DialogClose,{asChild:true},h(E.Button,{variant:'secondary'},'Cancelar')),
         h(E.Button,null,'Salvar')))));
