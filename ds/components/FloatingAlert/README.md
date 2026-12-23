@@ -3,7 +3,7 @@ Aviso que flutua no topo da tela: a confirmação some sozinha em 8 segundos, o 
 **Você fornece:** `<FloatingAlert />` uma vez no layout e, na hora de avisar, `notify({ title, text?, action?, tone? })`. Para tirar o aviso, `dismissNotice()`. Opcional: `className`, para a posição.
 
 - **Sucesso, só no backoffice:** para todo sucesso que a tela seguinte não deixa claro: criar e voltar para a lista ("Evento criado"), duplicar, salvar o evento e cair no Hub ("Evento salvo"). Se a tela já mostra o resultado, sem aviso.
-- **Erro, só no site:** `tone: "danger"`, só para a falha de envio de um formulário (as vagas acabaram, sem internet). Fica até a pessoa fechar ou reenviar: ao reenviar, a tela chama `dismissNotice()`.
+- **Erro, só no site:** `tone: "danger"`, só para a falha de envio de um formulário (as vagas acabaram, sem internet). Fica até a pessoa fechar ou reenviar: ao reenviar, a tela chama `dismissNotice()`. O layout continua montado quando a página muda, então o formulário chama também ao desmontar.
 - **No backoffice, erro continua no `Alert` em linha**, como toda pendência. O lojista está atendendo no balcão e pode não estar olhando.
 - **Erro de campo continua no campo**, no site e no backoffice.
 - No site, sucesso não vai aqui: o jogador já tem a tela de confirmação da inscrição.

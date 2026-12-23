@@ -19,41 +19,29 @@ type FloatingNotice = {
   action?: { label: string; onClick: () => void }
 }
 
-const ID = "floating-alert"
-
-// O aviso mais novo. Fica aqui, e não na fila da lib, para valer também quando
-// vários chegam antes de o `FloatingAlert` montar.
-let latest: { notice: FloatingNotice; turn: number } | undefined
+// Um id por aviso: o react-toastify tira do DOM por id, depois de renderizar. Com
+// um id só, a saída do aviso antigo levaria junto o novo.
+let turn = 0
+const currentId = () => `floating-alert-${turn}`
 
 // Mostra o aviso no `FloatingAlert` da página. Um por vez: o novo troca o que
 // está na tela e recomeça a contagem. Pode vir antes de navegar, com o
 // `FloatingAlert` no layout.
 function notify(notice: FloatingNotice) {
-  latest = { notice, turn: (latest?.turn ?? 0) + 1 }
-  // A `key` nova faz o leitor de tela anunciar até um aviso igual ao anterior.
-  const render = ({ closeToast }: ToastContentProps) =>
-    latest ? <Notice key={latest.turn} notice={latest.notice} close={closeToast} /> : null
-  const options = {
-    toastId: ID,
+  dismissNotice()
+  turn += 1
+  toast(({ closeToast }: ToastContentProps) => <Notice notice={notice} close={closeToast} />, {
+    toastId: currentId(),
     ariaLabel: "Aviso",
     // Sem a animação não há contagem: o erro fica. No sucesso, vale a do `ToastContainer`.
     progressClassName: notice.tone === "danger" ? "animate-none" : undefined,
-    // O `update` espera 100 ms por padrão, e um `dismissNotice` nesse meio-tempo se perderia.
-    delay: undefined,
-  }
-  // Vale também para o aviso que acabou de fechar e ainda não saiu da lib, que
-  // recusaria um novo com o mesmo id. Sem aviso, não faz nada.
-  toast.update(ID, { ...options, render })
-  if (toast.isActive(ID)) return
-  // Antes de o `FloatingAlert` montar, só o mais novo fica na fila, com o tom dele.
-  toast.dismiss(ID)
-  toast(render, options)
+  })
 }
 
 // Tira o aviso da tela, ou da fila se o `FloatingAlert` ainda não montou. A tela
-// chama quando a pessoa reenvia o formulário. Sem aviso, não faz nada.
+// chama quando a pessoa reenvia o formulário ou sai dele. Sem aviso, não faz nada.
 function dismissNotice() {
-  toast.dismiss(ID)
+  toast.dismiss(currentId())
 }
 
 // Aviso que flutua no topo. O sucesso, só no backoffice, some sozinho em 8
@@ -73,17 +61,20 @@ function FloatingAlert({
     <div
       data-slot="floating-alert"
       onFocus={(e) => {
-        toast.pause({ id: ID })
+        toast.pause()
         const from = e.relatedTarget
         if (from instanceof HTMLElement && !e.currentTarget.contains(from)) cameFrom.current = from
       }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.querySelector(":hover"))
-          toast.play({ id: ID })
+          toast.play()
       }}
+      // O react-toastify pausa no `mouseenter`, que o React não dispara quando o aviso
+      // troca com o mouse parado em cima.
+      onMouseOver={() => toast.pause()}
       onMouseLeave={(e) => {
         // O react-toastify retoma ao sair o mouse; com o foco dentro, segue parado.
-        if (e.currentTarget.contains(document.activeElement)) toast.pause({ id: ID })
+        if (e.currentTarget.contains(document.activeElement)) toast.pause()
       }}
       onKeyDown={(e) => {
         // No Esc, o react-toastify retoma a contagem mesmo com o foco no aviso.
@@ -141,8 +132,9 @@ function Notice({ notice, close }: { notice: FloatingNotice; close: () => void }
               variant="link"
               size="sm"
               onClick={() => {
-                action.onClick()
+                // Antes da ação, que pode mostrar outro aviso.
                 close()
+                action.onClick()
               }}
             >
               {action.label}

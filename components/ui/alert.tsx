@@ -14,7 +14,7 @@ const alertVariants = cva(
         info: "border-info-ink/20 bg-info-soft text-info-ink",
         // Atenção: late reg, prazo apertado.
         warn: "border-gold-deep/20 bg-gold-soft text-gold-deep",
-        // Erro ou pendência que trava: falta reportar, inscrição recusada.
+        // Erro ou pendência que trava: falta reportar, evento que não salvou.
         danger: "border-danger-ink/20 bg-danger-soft text-danger-ink",
         // Nota sem urgência: evento fechado, regra da casa.
         neutral: "border-neutral-ink/20 bg-neutral-soft text-neutral-ink",
