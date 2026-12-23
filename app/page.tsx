@@ -112,7 +112,7 @@ export default async function Home() {
             <Button variant="secondary">Cancelar</Button>
             <Button variant="link">Inscrever-se</Button>
             <Button size="sm">Novo campeonato</Button>
-            <Button disabled>Indisponível</Button>
+            <Button disabled>Vagas esgotadas</Button>
             <Button variant="danger-ghost" size="sm">
               Remover
             </Button>
@@ -144,10 +144,11 @@ export default async function Home() {
           />
           <div className="grid gap-6 md:grid-cols-2">
             <div className="flex flex-col gap-4">
-              <TextField label="Nome" placeholder="Seu nome completo" />
-              <TextField label="Nickname na liga" defaultValue="rafa.nog" />
+              <TextField label="Nome" placeholder="Seu nome completo" required />
+              <TextField label="Nickname na liga" defaultValue="rafa.nog" required />
               <TextField
                 label="POPID"
+                required
                 defaultValue="4128907"
                 inputMode="numeric"
                 hint="Usado para o seu histórico na liga."
@@ -294,7 +295,7 @@ export default async function Home() {
             <div className="flex flex-col gap-4">
               <NumberField label="Vagas" defaultValue={24} min={4} max={64} step={2} hint="Até 64 jogadores." />
               <NumberField label="Rodadas" defaultValue={4} min={3} max={6} hint="Sugerido: 4 para 18 jogadores." />
-              <NumberField label="Mesas" defaultValue={0} min={0} max={40} error="Informe pelo menos 1 mesa." />
+              <NumberField label="Mesas" defaultValue={0} min={0} max={40} hint="Uma para cada 2 jogadores." error="Informe pelo menos 1 mesa." />
               <div className="flex flex-col gap-2">
                 <Label htmlFor="obs">Observações do evento</Label>
                 <Textarea
@@ -484,8 +485,8 @@ export default async function Home() {
                   </DialogDescription>
                 </DialogHeader>
                 <div className="flex flex-col gap-4">
-                  <TextField label="Nickname na liga" defaultValue="rafa.nog" />
-                  <TextField label="POPID" defaultValue="4128907" />
+                  <TextField label="Nickname na liga" defaultValue="rafa.nog" required />
+                  <TextField label="POPID" defaultValue="4128907" required />
                 </div>
                 <DialogFooter>
                   <DialogClose asChild>
@@ -567,9 +568,9 @@ export default async function Home() {
               <div className="flex flex-col gap-4 px-4 py-5">
                 <h3 className="m-0 type-h3">Inscrição · Liguinha #24</h3>
                 <p className="m-0 type-small text-ink-muted tabular-nums">R$ 25,00 no balcão · 18 de 24 vagas</p>
-                <TextField label="Nome" placeholder="Seu nome completo" />
-                <TextField label="Nickname na liga" defaultValue="rafa.nog" />
-                <TextField label="POPID" defaultValue="4128907" inputMode="numeric" />
+                <TextField label="Nome" placeholder="Seu nome completo" required />
+                <TextField label="Nickname na liga" defaultValue="rafa.nog" required />
+                <TextField label="POPID" defaultValue="4128907" inputMode="numeric" required />
               </div>
               <StickyActionBar
                 className="static md:border-t md:border-line md:bg-cream md:px-4 md:pt-3 md:pb-3"
