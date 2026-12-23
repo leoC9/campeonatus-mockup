@@ -23,7 +23,7 @@ Lendo assim: o sistema do Campeonatus para lojistas e jogadores de TCG, linguage
 ## 3. Direção visual e proibições
 - Bordas antes de sombra; cantos suaves, nunca pílula em botão.
 - Fundo sólido só no botão `primary` (`navy-800`), um por tela, e no confirmar de uma janela (`danger-ink` quando não volta). Os outros botões são outline ou sem borda.
-- O único campo escuro das telas públicas é o rodapé do site (`SiteFooter`, em `site-footer`), que fecha a página. O `Hero` é claro.
+- O único campo escuro das telas públicas é o rodapé do site (`SiteFooter`, em `site-footer`), que fecha a página a partir de 768px. No celular não há rodapé. O `Hero` é claro.
 - **Exceção ao catálogo, com motivo:** o eyebrow acima do título é padrão da marca porque carrega dado (data e hora do evento, nome da liga, rótulo de painel), nunca enfeite como "NOVO" ou "INTRODUCING".
 - **Exceção ao catálogo, com motivo:** uma família só (a fonte Inter) em todo o sistema; o contraste vem de peso e tamanho. É superfície de operação, densa, onde uma display com personalidade atrapalharia a leitura.
 
@@ -106,6 +106,7 @@ Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo (no c
 - **2026-12-22 · Campo obrigatório com "*" e erro no lugar da dica.** A inscrição pelo link (CAM-133) pedia para ver de cara o que falta preencher, e o campo com erro mostrava duas linhas embaixo: a dica e o erro. O `TextField` com `required` ganha um "*" em `danger-ink` no rótulo, em todo formulário, do site e do backoffice; isso substitui a regra "sem asterisco". O "*" é CSS com texto alternativo vazio, então o nome acessível não muda. No `TextField` e no `NumberField`, o `error` entra no lugar do `hint`, e o campo não muda de altura quando a mensagem tem uma linha.
 - **2026-12-22 · Principal desabilitado legível e `sm` de 44px no celular.** "Vagas esgotadas" e "Inscrições encerradas" são o recado da tela num botão `primary` desabilitado, e a 45% de opacidade o texto dava 2,6:1. Desabilitado, o `primary` passa a `neutral-soft`, borda `line` e texto `neutral-ink` (5,3:1), em todo o produto (CAM-133). As outras variantes continuam a 45%. O `size="sm"` tinha 32px também no celular, abaixo do alvo de toque, no "Voltar" do site: fica com 44px abaixo de `md` e 32px no desktop, como o `icon`.
 - **2026-12-22 · Barra do botão para acima do rodapé.** A `StickyActionBar` era fixa na tela e, no fim da página, o rodapé ficava acima do botão, no meio da tela. Ela passa a `sticky`: acompanha a rolagem presa ao fim da tela, à frente do conteúdo, e para no próprio lugar, logo acima do rodapé, que é sempre a última coisa da página (CAM-136). Sai o espaçador. A barra vai por último na página, fora das margens; dentro de um `Card`, ela pararia no fim do card.
+- **2026-12-23 · Celular sem rodapé, botão sempre no fim da tela.** Com o rodapé logo abaixo, a `StickyActionBar` subia no fim da página e ficava no meio da tela numa página curta. O `SiteFooter` passa a existir só a partir de 768px, em todo o site público, e a barra fica no fim da tela, à frente do conteúdo, durante toda a rolagem (CAM-139). Os links Eventos e Sobre já estão no `SiteHeader`. Substitui a decisão de 2026-12-22 ("Barra do botão para acima do rodapé") na parte em que a barra para acima do rodapé.
 
 ## 12. Referências
 - DS publicado: https://claude.ai/code/artifact/83624133-8752-4305-a3d1-efef319a8d42

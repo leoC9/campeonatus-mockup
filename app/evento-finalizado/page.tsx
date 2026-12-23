@@ -127,7 +127,7 @@ export default function EventoFinalizado() {
           </div>
         </div>
 
-        {/* Fora das margens: vai de ponta a ponta e para acima do rodapé. */}
+        {/* Fora das margens: vai de ponta a ponta, no fim da tela. */}
         <StickyActionBar className="md:hidden" hideWhenInView="standings">
           <Button asChild block>
             <a href="#standings">Ver standings</a>
@@ -135,7 +135,7 @@ export default function EventoFinalizado() {
         </StickyActionBar>
       </main>
 
-      <footer className="border-t border-line bg-cream px-6 py-6 md:px-8">
+      <footer className="hidden border-t border-line bg-cream px-8 py-6 md:block">
         <div className="mx-auto flex max-w-[1120px] flex-col gap-1">
           <p className="m-0 type-small font-medium text-ink">Eternatus Card House</p>
           <p className="m-0 type-small text-ink-muted">Campeonatos de Pokémon TCG</p>

@@ -9,8 +9,8 @@ type SiteFooterLink = { label: string; href: string }
 
 // Rodapé do site público: fundo `site-footer` liso, sem régua (ADR 0018 do app).
 // Dentro, até 1120px como o SiteHeader: o selo, o nome da loja e a linha de
-// apoio à esquerda; os links à direita. No celular empilha (marca em cima,
-// links embaixo) e cada link tem 44px de alvo. Só no site público.
+// apoio à esquerda; os links à direita. Só no site público, e só a partir de
+// 768px: no celular não há rodapé, e os links ficam no SiteHeader.
 function SiteFooter({
   name,
   tagline = "Campeonatos de Pokémon TCG",
@@ -28,11 +28,11 @@ function SiteFooter({
   return (
     <footer
       className={cn(
-        "bg-site-footer px-6 text-on-navy md:px-8",
+        "hidden bg-site-footer px-8 text-on-navy md:block",
         className
       )}
     >
-      <div className="mx-auto flex max-w-[1120px] flex-col items-start gap-3 py-7 md:flex-row md:items-center md:justify-between md:gap-4">
+      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-4 py-7">
         <div className="flex items-center gap-3">
           <span className="flex size-10 flex-none items-center justify-center rounded-md bg-card p-1">
             <Image
@@ -54,7 +54,7 @@ function SiteFooter({
               <Link
                 key={link.href}
                 href={link.href}
-                className="flex min-h-11 items-center rounded-sm type-ui text-on-navy-muted no-underline hover:text-on-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:min-h-0 md:py-1"
+                className="flex items-center rounded-sm py-1 type-ui text-on-navy-muted no-underline hover:text-on-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 {link.label}
               </Link>

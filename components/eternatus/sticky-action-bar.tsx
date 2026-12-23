@@ -3,11 +3,12 @@
 import * as React from "react"
 import { cn } from "cn"
 
-// Barra do CTA das telas públicas. No celular acompanha a rolagem presa ao fim
-// da tela, à frente do conteúdo, e para no próprio lugar, logo acima do rodapé; a
-// partir de 768px é uma linha comum da página.
+// Barra do CTA das telas públicas. No celular fica no fim da tela, à frente do
+// conteúdo, durante toda a rolagem, do começo ao fim da página; a partir de 768px
+// é uma linha comum da página.
 // `children`: um `Button block`. A barra vai por último, fora das margens da
-// página: ela só gruda dentro do elemento pai, e o rodapé vem depois dele.
+// página, num pai que ocupa a tela toda: ela só gruda dentro dele, e no celular
+// nada vem depois (não há rodapé).
 // Com `hideWhenInView`, a barra some no celular enquanto qualquer parte do
 // elemento com esse id está na tela, acima da barra (ex.: o "Ver standings" some
 // quando o standings aparece). Volta quando ele sai.
