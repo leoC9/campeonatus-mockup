@@ -1,14 +1,11 @@
-<!-- @dsCard group="Brand" height=330 -->
+<!-- @dsCard group="Brand" height=200 -->
 <!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><title>SiteFooter</title>
 <style>
-/* Só para o preview: fundo `site`, o chão do site público que vem logo acima do
-   rodapé. O rodapé empilha abaixo de md pela largura da tela; aqui o
-   quadro estreito simula o celular. */
-.celular footer > div{flex-direction:column;align-items:flex-start;gap:12px}
-.celular footer nav a{min-height:44px;padding-top:0;padding-bottom:0}
+/* Só para o preview: o rodapé aparece também quando o quadro tem menos de 768px. */
+footer{display:block!important}
 </style>
 </head>
 <body style="margin:0;background:var(--site)">
@@ -18,11 +15,8 @@ var E=window.Eternatus,h=React.createElement;
 var links=[{label:'Eventos',href:'#eventos'},{label:'Sobre',href:'#sobre'},{label:'Legal e Termos',href:'#legal'}];
 function label(t){return h('div',{style:{padding:'0 16px'}},h(E.Eyebrow,{tone:'muted'},t))}
 ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
-  label('Só no site público · desktop'),
-  h(E.SiteFooter,{name:'Eternatus Card House',links:links}),
-  label('Celular · empilhado'),
-  h('div',{className:'celular',style:{width:'360px',maxWidth:'100%'}},
-    h(E.SiteFooter,{name:'Eternatus Card House',links:links}))));
+  label('Só no site público, a partir de 768px'),
+  h(E.SiteFooter,{name:'Eternatus Card House',links:links})));
 </script>
 </body>
 </html>

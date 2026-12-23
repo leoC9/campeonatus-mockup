@@ -564,7 +564,7 @@ export default async function Home() {
           </EmptyState>
           <div className="flex flex-col gap-3">
             <p className="m-0 max-w-[520px] type-small text-ink-muted">
-              A StickyActionBar é de celular: acompanha a rolagem presa ao fim da tela, à frente do formulário, e para acima do rodapé. Abaixo, uma tela de 360px de largura para ver isso no desktop.
+              A StickyActionBar é de celular: fica no fim da tela, à frente do formulário, durante toda a rolagem. Abaixo, uma tela de 360px de largura para ver isso no desktop.
             </p>
             <div className="flex w-full max-w-[360px] flex-col overflow-hidden rounded-xl border border-line bg-cream shadow-panel">
               <div className="flex flex-col gap-4 px-4 py-5">

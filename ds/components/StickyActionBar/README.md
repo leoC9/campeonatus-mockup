@@ -1,10 +1,10 @@
-Barra do CTA das telas públicas: no celular acompanha a rolagem presa ao fim da tela e para acima do rodapé; a partir de 768px fica estática no fluxo.
+Barra do CTA das telas públicas: no celular fica no fim da tela, à frente do conteúdo, durante toda a rolagem; a partir de 768px fica estática no fluxo.
 
 **Você fornece:** o `Button block` em `children` e, opcionalmente, `hint` ("R$ 25,00 no balcão · 18 de 24 vagas").
 
 - No celular: `cream` com borda `line` em cima, 16px de margem lateral e a área segura do aparelho (`safe-area-inset-bottom`) somada ao padding.
-- Coloque a barra por último na página, fora das margens do conteúdo: ela gruda no fim da tela só dentro do elemento pai. Dentro de um `Card`, para no fim do card.
-- O rodapé vem depois do elemento pai e é sempre a última coisa da página. A barra nunca fica embaixo dele nem o cobre, e não precisa de espaçador.
+- Coloque a barra por último na página, fora das margens do conteúdo, num pai que ocupa a altura da tela: ela gruda só dentro dele. Dentro de um `Card`, para no fim do card.
+- No celular nada vem depois da barra: o `SiteFooter` só aparece a partir de 768px. No fim da rolagem o conteúdo termina acima dela, sem espaçador.
 - Nenhum elemento em volta pode ter `overflow` `auto`, `scroll` ou `hidden`: a barra deixa de grudar na tela.
 - No desktop a barra perde fundo e borda e vira uma linha normal da página; o botão pode deixar de ser `block`.
 - Uma barra por tela, com uma ação. Hint com números em tabular.
