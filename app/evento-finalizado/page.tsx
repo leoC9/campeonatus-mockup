@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button"
 // Container de 1120px com padding 24/32, como app/(public)/(content)/eventos/[id]/page.tsx.
 // Até lg, uma coluna de leitura (max-w-2xl); no desktop, duas colunas: o evento à
 // esquerda e o standings à direita. Rodapé da loja com o link "Legal e Termos" (CAM-71).
-// Fica numa rota própria porque a StickyActionBar é fixa e cobriria a vitrine inteira.
+// Fica numa rota própria porque a StickyActionBar acompanha a rolagem da página inteira.
 // O standings público nunca mostra crédito, nome completo nem POPID.
 
 const players: StandingsPlayer[] = [
@@ -45,7 +45,7 @@ export default function EventoFinalizado() {
   const hasDrop = players.some((p) => p.dropped)
 
   return (
-    <div className="flex flex-1 flex-col bg-paper max-md:has-[[data-slot=sticky-action-bar]:not([data-hidden])]:pb-[calc(68px+env(safe-area-inset-bottom))] [&_[data-slot=sticky-action-bar-spacer]]:hidden">
+    <div className="flex flex-1 flex-col bg-paper">
       <SiteHeader>
         <SiteNavLink asChild>
           <Link href="/evento-finalizado" aria-current="page">
@@ -57,8 +57,8 @@ export default function EventoFinalizado() {
         </SiteNavLink>
       </SiteHeader>
 
-      <main className="flex-1 px-6 py-12 md:px-8">
-        <div className="mx-auto max-w-[1120px]">
+      <main className="flex flex-1 flex-col">
+        <div className="mx-auto w-full max-w-[1184px] flex-1 px-6 py-12 md:px-8">
           {/* Celular e tablet: uma coluna. Desktop (lg): o evento numa coluna de 340px que
               acompanha a rolagem, e o standings no resto da largura. */}
           <div className="flex max-w-2xl flex-col gap-6 lg:grid lg:max-w-none lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-14">
@@ -125,13 +125,14 @@ export default function EventoFinalizado() {
               ) : null}
             </section>
           </div>
-
-          <StickyActionBar className="md:hidden" hideWhenInView="standings">
-            <Button asChild block>
-              <a href="#standings">Ver standings</a>
-            </Button>
-          </StickyActionBar>
         </div>
+
+        {/* Fora das margens: vai de ponta a ponta e para acima do rodapé. */}
+        <StickyActionBar className="md:hidden" hideWhenInView="standings">
+          <Button asChild block>
+            <a href="#standings">Ver standings</a>
+          </Button>
+        </StickyActionBar>
       </main>
 
       <footer className="border-t border-line bg-cream px-6 py-6 md:px-8">

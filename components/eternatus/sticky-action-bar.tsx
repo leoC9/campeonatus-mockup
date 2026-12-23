@@ -3,12 +3,14 @@
 import * as React from "react"
 import { cn } from "cn"
 
-// Barra do CTA das telas públicas. No celular fica fixa no rodapé, acima da
-// área segura do aparelho; a partir de 768px entra no fluxo da página.
-// `children`: um `Button block`. O espaçador evita que a barra cubra o fim
-// do conteúdo. Com `hideWhenInView`, a barra some no celular enquanto
-// qualquer parte do elemento com esse id está na tela, acima da barra (ex.: o
-// "Ver standings" some quando o standings aparece). Volta quando ele sai.
+// Barra do CTA das telas públicas. No celular acompanha a rolagem presa ao fim
+// da tela, à frente do conteúdo, e para no próprio lugar, logo acima do rodapé; a
+// partir de 768px é uma linha comum da página.
+// `children`: um `Button block`. A barra vai por último, fora das margens da
+// página: ela só gruda dentro do elemento pai, e o rodapé vem depois dele.
+// Com `hideWhenInView`, a barra some no celular enquanto qualquer parte do
+// elemento com esse id está na tela, acima da barra (ex.: o "Ver standings" some
+// quando o standings aparece). Volta quando ele sai.
 function StickyActionBar({
   hint,
   hideWhenInView,
@@ -25,35 +27,21 @@ function StickyActionBar({
   const hidden = useInView(hideWhenInView)
 
   return (
-    <>
-      <div
-        aria-hidden
-        data-slot="sticky-action-bar-spacer"
-        className={cn(
-          "md:hidden",
-          // Sem a barra, o espaço reservado para ela também sai.
-          hidden && "hidden",
-          hint
-            ? "h-[calc(90px+env(safe-area-inset-bottom))]"
-            : "h-[calc(68px+env(safe-area-inset-bottom))]"
-        )}
-      />
-      <div
-        data-slot="sticky-action-bar"
-        data-hidden={hidden ? "" : undefined}
-        className={cn(
-          "fixed inset-x-0 bottom-0 z-40 flex flex-col gap-1 border-t border-line bg-cream px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] max-md:data-hidden:hidden md:static md:z-auto md:border-0 md:bg-transparent md:p-0",
-          className
-        )}
-      >
-        {hint ? (
-          <p className="m-0 type-small text-ink-muted tabular-nums">{hint}</p>
-        ) : null}
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          {children}
-        </div>
+    <div
+      data-slot="sticky-action-bar"
+      data-hidden={hidden ? "" : undefined}
+      className={cn(
+        "sticky bottom-0 z-40 flex flex-col gap-1 border-t border-line bg-cream px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] max-md:data-hidden:hidden md:static md:z-auto md:border-0 md:bg-transparent md:p-0",
+        className
+      )}
+    >
+      {hint ? (
+        <p className="m-0 type-small text-ink-muted tabular-nums">{hint}</p>
+      ) : null}
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        {children}
       </div>
-    </>
+    </div>
   )
 }
 

@@ -552,8 +552,8 @@ export default async function Home() {
         <section className="flex flex-col gap-6">
           <SectionHeading
             eyebrow="Vazio"
-            title="Estado vazio e barra fixa"
-            description="EmptyState quando não há campeonato. StickyActionBar prende o CTA no rodapé do celular."
+            title="Estado vazio e barra do botão"
+            description="EmptyState quando não há campeonato. StickyActionBar prende o CTA ao fim da tela do celular."
           />
           <EmptyState
             icon={<InboxIcon />}
@@ -564,7 +564,7 @@ export default async function Home() {
           </EmptyState>
           <div className="flex flex-col gap-3">
             <p className="m-0 max-w-[520px] type-small text-ink-muted">
-              A StickyActionBar é de celular: fica presa no rodapé da tela, acima da área segura do aparelho, e o formulário fica atrás dela. Abaixo, uma tela de 360px de largura para ver isso no desktop.
+              A StickyActionBar é de celular: acompanha a rolagem presa ao fim da tela, à frente do formulário, e para acima do rodapé. Abaixo, uma tela de 360px de largura para ver isso no desktop.
             </p>
             <div className="flex w-full max-w-[360px] flex-col overflow-hidden rounded-xl border border-line bg-cream shadow-panel">
               <div className="flex flex-col gap-4 px-4 py-5">
