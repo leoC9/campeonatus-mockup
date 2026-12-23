@@ -47,7 +47,7 @@ Sistema visual da Eternatus Card House e do Campeonatus — o site da loja, a in
 
 ## Controles
 
-- Botão principal: fundo `navy-800` com texto `on-navy`, um por tela. Os outros: outline `control-border` ou sem borda.
+- Botão principal: fundo `navy-800` com texto `on-navy`, um por tela; desabilitado, fundo `neutral-soft` com texto `neutral-ink`. Os outros: outline `control-border` ou sem borda.
 - Inputs: fundo `card`, borda `control-border`, `radius-md`, 44px de altura, label `small` `ink-muted` acima.
 - Foco: anel sólido de 2px `navy-800` com 2px de folga — 12.6:1 sobre `cream`; sobre o escuro (sidebar e rodapé), `gold`.
 - Segmentos (Em andamento · Agendados · Finalizados) e escolhas de rodada/partida são grupos de botões encostados, borda `control-border`, selecionado em `info-soft`.

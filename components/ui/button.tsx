@@ -9,9 +9,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // A ação principal da tela. Uma por tela.
+        // A ação principal da tela. Uma por tela. Desabilitado, vira neutro em vez de apagar:
+        // o texto pode ser o próprio recado ("Vagas esgotadas") e precisa ser lido.
         primary:
-          "border-navy-800 bg-navy-800 text-on-navy hover:border-navy-700 hover:bg-navy-700",
+          "border-navy-800 bg-navy-800 text-on-navy hover:border-navy-700 hover:bg-navy-700 disabled:border-line disabled:bg-neutral-soft disabled:text-neutral-ink disabled:opacity-100",
         // "Cancelar", "Importar da anterior".
         secondary:
           "border-control-border bg-card text-ink hover:bg-neutral-soft",
@@ -30,7 +31,8 @@ const buttonVariants = cva(
       },
       size: {
         md: "h-11 px-6 type-body font-medium",
-        sm: "h-8 px-3 type-small font-medium",
+        // 44px no celular, 32px no desktop, como o `icon`.
+        sm: "h-11 px-3 type-small font-medium md:h-8",
         // Só ícone, com `aria-label`: 44px no celular, 32px no desktop.
         icon: "size-11 md:size-8",
         // Só ícone, ao lado de botões `md` (a engrenagem do cabeçalho do Hub): 44px em todas as

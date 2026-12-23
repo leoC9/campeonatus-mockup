@@ -9,7 +9,7 @@ var E=window.Eternatus,h=React.createElement;
 ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
   h(E.NumberField,{label:'Vagas',defaultValue:24,min:4,max:64,step:2,hint:'Até 64 jogadores.'}),
   h(E.NumberField,{label:'Timer da rodada (min)',defaultValue:50,min:20,max:90,step:5,hint:'Padrão do Bo3: 50 min.',help:'Relógio de cada rodada. O padrão muda com a partida: Bo1 30 min, Bo3 50 min, Bo5 70 min.',helpLabel:'Ajuda sobre o timer da rodada'}),
-  h(E.NumberField,{label:'Mesas',defaultValue:0,min:0,max:40,error:'Informe pelo menos 1 mesa.'})));
+  h(E.NumberField,{label:'Mesas',defaultValue:0,min:0,max:40,hint:'Uma para cada 2 jogadores.',error:'Informe pelo menos 1 mesa.'})));
 </script>
 </body>
 </html>
