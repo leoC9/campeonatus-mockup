@@ -53,6 +53,7 @@ import { ActionMenuDemo } from "./action-menu-demo"
 import { CoverImageDemo } from "./cover-image-demo"
 import { EventsTableDemo } from "./events-table-demo"
 import { RoundTimerDemo } from "./round-timer-demo"
+import { SendErrorDemo } from "./send-error-demo"
 
 type Championship = {
   id: number
@@ -382,6 +383,7 @@ export default async function Home() {
               Ainda dá para inscrever no balcão até 19h15.
             </Alert>
           </div>
+          <SendErrorDemo />
         </section>
 
         <section className="flex flex-col gap-6">

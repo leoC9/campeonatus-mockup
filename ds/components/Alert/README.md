@@ -4,6 +4,6 @@ Aviso em linha, no par fundo/texto do status, sempre com palavra.
 
 - `info` — confirmação, próximo passo, aviso do evento. Confirmação usa `info` com o ícone de check: não há tom de sucesso. O verde do sistema é o `ready` da `Badge`, só para o que está pronto para avançar.
 - `warn` (`gold-soft`/`gold-deep`) — atenção: late reg, prazo apertado.
-- `danger` — erro ou pendência que trava: falta reportar, inscrição recusada. Tem `role="alert"`.
+- `danger` — erro ou pendência que trava: falta reportar, evento que não salvou. Falha de envio no site vai no `FloatingAlert`. Tem `role="alert"`.
 - `neutral` — nota sem urgência: evento fechado, regra da casa.
 - Título em `body` peso 500, texto em `small`; a borda é o próprio tom a 20%.

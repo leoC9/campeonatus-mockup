@@ -2,44 +2,53 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { CheckIcon, XIcon } from "lucide-react"
+import { CheckIcon, CircleAlertIcon, XIcon } from "lucide-react"
 import { ToastContainer, toast, type ToastContentProps } from "react-toastify/unstyled"
 
 import { Alert } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 
 type FloatingNotice = {
+  /** Só para a falha de envio de um formulário do site: fica até fechar ou `dismissNotice()`. */
+  tone?: "danger"
   /** O que aconteceu: "Evento criado". */
   title: string
-  /** Em quê, numa linha: "Liguinha #25 ficou como rascunho.". */
+  /** Em quê, numa linha: "Liguinha #25 ficou como rascunho.". No erro, o que fazer. */
   text?: string
   /** Só quando o resultado não está à vista: "Ver na lista". */
   action?: { label: string; onClick: () => void }
 }
 
-const ID = "floating-alert"
-
-// O aviso mais novo. Fica aqui, e não na fila da lib, para valer também quando
-// vários chegam antes de o `FloatingAlert` montar.
-let latest: { notice: FloatingNotice; turn: number } | undefined
+// Um id por aviso: o react-toastify tira do DOM por id, depois de renderizar. Com
+// um id só, a saída do aviso antigo levaria junto o novo.
+let turn = 0
+const currentId = () => `floating-alert-${turn}`
 
 // Mostra o aviso no `FloatingAlert` da página. Um por vez: o novo troca o que
 // está na tela e recomeça a contagem. Pode vir antes de navegar, com o
 // `FloatingAlert` no layout.
 function notify(notice: FloatingNotice) {
-  latest = { notice, turn: (latest?.turn ?? 0) + 1 }
-  // A `key` nova faz o leitor de tela anunciar até um aviso igual ao anterior.
-  const render = ({ closeToast }: ToastContentProps) =>
-    latest ? <Notice key={latest.turn} notice={latest.notice} close={closeToast} /> : null
-  if (toast.isActive(ID)) toast.update(ID, { render })
-  else toast(render, { toastId: ID, ariaLabel: "Aviso" })
+  dismissNotice()
+  turn += 1
+  toast(({ closeToast }: ToastContentProps) => <Notice notice={notice} close={closeToast} />, {
+    toastId: currentId(),
+    ariaLabel: "Aviso",
+    // Sem a animação não há contagem: o erro fica. No sucesso, vale a do `ToastContainer`.
+    progressClassName: notice.tone === "danger" ? "animate-none" : undefined,
+  })
 }
 
-// Só no backoffice e só para sucesso: erro nunca some sozinho, vai no `Alert`.
-// Confirmação que flutua no topo e some sozinha em 8 segundos. Espera enquanto
-// o mouse ou o foco está em cima. Fila, tempo e atalho (Alt+T) são do
-// react-toastify, na versão sem estilo; o visual é o `Alert`. Uma vez por
-// layout, montado sempre: é a região que o leitor de tela acompanha.
+// Tira o aviso da tela, ou da fila se o `FloatingAlert` ainda não montou. A tela
+// chama quando a pessoa reenvia o formulário ou sai dele. Sem aviso, não faz nada.
+function dismissNotice() {
+  toast.dismiss(currentId())
+}
+
+// Aviso que flutua no topo. O sucesso, só no backoffice, some sozinho em 8
+// segundos e espera enquanto o mouse ou o foco está em cima. O erro, só na falha
+// de envio de um formulário do site, fica até fechar ou `dismissNotice`. Fila,
+// tempo e atalho (Alt+T) são do react-toastify, na versão sem estilo; o visual é
+// o `Alert`. Uma vez por layout, montado sempre: é a região que o leitor de tela acompanha.
 function FloatingAlert({
   className,
 }: {
@@ -52,17 +61,20 @@ function FloatingAlert({
     <div
       data-slot="floating-alert"
       onFocus={(e) => {
-        toast.pause({ id: ID })
+        toast.pause()
         const from = e.relatedTarget
         if (from instanceof HTMLElement && !e.currentTarget.contains(from)) cameFrom.current = from
       }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.querySelector(":hover"))
-          toast.play({ id: ID })
+          toast.play()
       }}
+      // O react-toastify pausa no `mouseenter`, que o React não dispara quando o aviso
+      // troca com o mouse parado em cima.
+      onMouseOver={() => toast.pause()}
       onMouseLeave={(e) => {
         // O react-toastify retoma ao sair o mouse; com o foco dentro, segue parado.
-        if (e.currentTarget.contains(document.activeElement)) toast.pause({ id: ID })
+        if (e.currentTarget.contains(document.activeElement)) toast.pause()
       }}
       onKeyDown={(e) => {
         // No Esc, o react-toastify retoma a contagem mesmo com o foco no aviso.
@@ -89,7 +101,7 @@ function FloatingAlert({
         role="group"
         aria-label="Avisos, Alt+T"
         hideProgressBar
-        // A contagem é esta animação: sem ela, o aviso não some.
+        // A contagem é esta animação: sem ela, como no erro, o aviso não some.
         progressClassName="animate-[floating-alert-timer_8s_linear_forwards]"
         className={cn(
           // Com a Sidebar fixa na lateral (`sticky`, o padrão), centraliza no conteúdo e acompanha
@@ -104,13 +116,15 @@ function FloatingAlert({
 }
 
 function Notice({ notice, close }: { notice: FloatingNotice; close: () => void }) {
-  const { title, text, action } = notice
+  const { tone, title, text, action } = notice
   return (
     <Alert
-      // A região que anuncia é a do `FloatingAlert`; duas fariam o leitor de tela repetir.
+      tone={tone}
+      // A região que anuncia, também o erro, é a do `FloatingAlert`; duas fariam o leitor
+      // de tela repetir.
       role={undefined}
       title={title}
-      icon={<CheckIcon aria-hidden />}
+      icon={tone === "danger" ? <CircleAlertIcon aria-hidden /> : <CheckIcon aria-hidden />}
       action={
         <>
           {action ? (
@@ -118,8 +132,9 @@ function Notice({ notice, close }: { notice: FloatingNotice; close: () => void }
               variant="link"
               size="sm"
               onClick={() => {
-                action.onClick()
+                // Antes da ação, que pode mostrar outro aviso.
                 close()
+                action.onClick()
               }}
             >
               {action.label}
@@ -130,12 +145,15 @@ function Notice({ notice, close }: { notice: FloatingNotice; close: () => void }
           </Button>
         </>
       }
-      // Compacto: texto à esquerda, X à direita.
-      className="py-2.5 pr-2 pl-4 wrap-anywhere [&_[data-slot=alert-action]]:col-start-2 [&_[data-slot=alert-action]]:row-span-2 [&_[data-slot=alert-action]]:row-start-1 [&_[data-slot=alert-action]]:mt-0 [&_[data-slot=alert-action]]:flex-nowrap [&_[data-slot=alert-action]]:items-center [&>div]:grid [&>div]:grid-cols-[minmax(0,1fr)_auto] [&>div]:items-center [&>div]:gap-x-4 [&>div]:gap-y-0 [&>svg]:mt-1 md:[&_[data-slot=alert-description]]:truncate"
+      // Compacto: texto à esquerda, X à direita. No desktop, só o sucesso corta o texto.
+      className={cn(
+        "py-2.5 pr-2 pl-4 wrap-anywhere [&_[data-slot=alert-action]]:col-start-2 [&_[data-slot=alert-action]]:row-span-2 [&_[data-slot=alert-action]]:row-start-1 [&_[data-slot=alert-action]]:mt-0 [&_[data-slot=alert-action]]:flex-nowrap [&_[data-slot=alert-action]]:items-center [&>div]:grid [&>div]:grid-cols-[minmax(0,1fr)_auto] [&>div]:items-center [&>div]:gap-x-4 [&>div]:gap-y-0 [&>svg]:mt-1",
+        tone !== "danger" && "md:[&_[data-slot=alert-description]]:truncate"
+      )}
     >
       {text}
     </Alert>
   )
 }
 
-export { FloatingAlert, notify, type FloatingNotice }
+export { FloatingAlert, dismissNotice, notify, type FloatingNotice }
