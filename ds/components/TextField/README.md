@@ -1,10 +1,11 @@
 Campo de texto com label acima, como no formulário de inscrição por link.
 
-**Você fornece:** `label`, `value`/`defaultValue`, `onChange`, e opcionalmente `hint`, `error`, `placeholder`, `type`, `id`, `help`, `helpLabel`.
+**Você fornece:** `label`, `value`/`defaultValue`, `onChange`, e opcionalmente `hint`, `error`, `placeholder`, `type`, `id`, `required`, `help`, `helpLabel`.
 
-- Label em `small` `ink-muted`, sem asterisco; o formulário já diz quantos campos são.
+- Label em `small` `ink-muted`. Com `required`, um "*" em `danger-ink` depois do texto. Marque todo campo que a pessoa precisa preencher, no site e no backoffice; opcional não leva "*" nem "(opcional)".
+- O "*" é só visual: o leitor de tela ouve "obrigatório" pelo `required` do campo, e o nome acessível continua só o rótulo. Use `noValidate` no `<form>`, para o erro sair no campo, e não no balão do navegador.
 - `hint` explica o porquê do campo ("Usado para o seu histórico na liga.").
-- `error` põe a borda do campo em `danger-ink` e a mensagem abaixo, em `small` `danger-ink`, ligada ao campo por `aria-invalid` e `aria-describedby`. A mensagem diz o que fazer ("POPID com 7 dígitos.").
+- `error` entra no lugar do `hint`, na mesma linha; sem erro, o `hint` volta. Põe a borda do campo em `danger-ink` e a mensagem abaixo, em `small` `danger-ink`, ligada ao campo por `aria-invalid` e `aria-describedby`. A mensagem diz o que fazer ("POPID com 7 dígitos.").
 - Formulários públicos pedem no máximo três campos: nome, nickname, POPID.
 
 **Ajuda no rótulo (`help`)** — igual no `NumberField`.

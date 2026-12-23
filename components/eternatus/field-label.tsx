@@ -8,6 +8,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // Rótulo comum do TextField e do NumberField. Com `help`, ganha um "?" ao lado
 // que abre a dica num `Tooltip`. O "?" fica fora do <label>: clicar no rótulo
 // não o aciona e ele não entra no nome acessível do campo.
+// Com `required`, um "*" em `danger-ink` depois do texto. Ele vem do CSS, com
+// texto alternativo vazio: o nome do campo continua só o rótulo, e quem avisa o
+// leitor de tela é o `required` do próprio campo.
+// Navegador sem suporte a esse texto alternativo (Safari antes do 17.4) fica com o
+// "*" simples.
 // Texto do "?" em `type-eyebrow` (11px, peso 500), o menor estilo da escala,
 // sem o caixa-alta e o espaçamento de eyebrow. O `before:` amplia a área de
 // clique para 32px sem mudar o desenho de 16px.
@@ -16,17 +21,31 @@ function FieldLabel({
   label,
   help,
   helpLabel,
+  required,
 }: {
   htmlFor: string
   label: string
   help?: string
   helpLabel?: string
+  required?: boolean
 }) {
-  if (!help) return <Label htmlFor={htmlFor}>{label}</Label>
+  const text = (
+    <Label
+      htmlFor={htmlFor}
+      className={
+        required
+          ? "after:-ml-1.25 after:text-danger-ink after:content-['*'] supports-[content:'*'/'']:after:content-['*'_/_'']"
+          : undefined
+      }
+    >
+      {label}
+    </Label>
+  )
+  if (!help) return text
 
   return (
     <div data-slot="field-label" className="flex min-w-0 items-center gap-1">
-      <Label htmlFor={htmlFor}>{label}</Label>
+      {text}
       <Tooltip>
         <TooltipTrigger
           type="button"

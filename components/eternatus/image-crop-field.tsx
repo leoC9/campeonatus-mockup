@@ -391,12 +391,11 @@ function ImageCropField({
             <Button
               variant="secondary"
               size="sm"
-              className="h-11 md:h-8"
               onClick={() => inputRef.current?.click()}
             >
               Trocar
             </Button>
-            <Button variant="danger-ghost" size="sm" className="h-11 md:h-8" onClick={remove}>
+            <Button variant="danger-ghost" size="sm" onClick={remove}>
               Remover
             </Button>
           </div>

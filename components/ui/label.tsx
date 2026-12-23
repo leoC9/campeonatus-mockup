@@ -4,7 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 import { Label as LabelPrimitive } from "radix-ui"
 
-// Label em `small` `ink-muted`, sem asterisco.
+// Label em `small` `ink-muted`, sem asterisco: o "*" do obrigatório é do `TextField`.
 function Label({
   className,
   ...props

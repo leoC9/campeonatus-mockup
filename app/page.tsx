@@ -112,7 +112,7 @@ export default async function Home() {
             <Button variant="secondary">Cancelar</Button>
             <Button variant="link">Inscrever-se</Button>
             <Button size="sm">Novo campeonato</Button>
-            <Button disabled>Indisponível</Button>
+            <Button disabled>Vagas esgotadas</Button>
             <Button variant="danger-ghost" size="sm">
               Remover
             </Button>
@@ -144,10 +144,11 @@ export default async function Home() {
           />
           <div className="grid gap-6 md:grid-cols-2">
             <div className="flex flex-col gap-4">
-              <TextField label="Nome" placeholder="Seu nome completo" />
-              <TextField label="Nickname na liga" defaultValue="rafa.nog" />
+              <TextField label="Nome" placeholder="Seu nome completo" required />
+              <TextField label="Nickname na liga" defaultValue="rafa.nog" required />
               <TextField
                 label="POPID"
+                required
                 defaultValue="4128907"
                 inputMode="numeric"
                 hint="Usado para o seu histórico na liga."

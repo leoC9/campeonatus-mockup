@@ -29,7 +29,7 @@ function NumberField({
   label: string
   /** "Até 32 jogadores por rodada." */
   hint?: string
-  /** Mensagem de erro; deixa a borda e o texto em `danger`. */
+  /** Mensagem de erro, no lugar do `hint`; deixa a borda e o texto em `danger`. */
   error?: string
   /** Dica no "?" ao lado do rótulo, num `Tooltip`. Só no backoffice. */
   help?: string
@@ -47,8 +47,7 @@ function NumberField({
 }) {
   const autoId = React.useId()
   const inputId = id ?? autoId
-  const hintId = hint ? `${inputId}-hint` : undefined
-  const errorId = error ? `${inputId}-error` : undefined
+  const messageId = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined
   const [inner, setInner] = React.useState(defaultValue)
   const current = value ?? inner
   // Enquanto a pessoa digita, o campo mostra o rascunho; fora disso, o valor.
@@ -95,7 +94,7 @@ function NumberField({
           aria-valuemax={max}
           aria-valuenow={current}
           aria-invalid={error ? true : undefined}
-          aria-describedby={[hintId, errorId].filter(Boolean).join(" ") || undefined}
+          aria-describedby={messageId}
           value={text}
           disabled={disabled}
           onChange={(e) => setDraft(e.target.value.replace(/[^\d-]/g, ""))}
@@ -131,14 +130,13 @@ function NumberField({
           <PlusIcon aria-hidden />
         </button>
       </div>
-      {hint ? (
-        <span id={hintId} className="type-small text-ink-muted">
-          {hint}
-        </span>
-      ) : null}
       {error ? (
-        <span id={errorId} className="type-small text-danger-ink">
+        <span id={messageId} className="type-small text-danger-ink">
           {error}
+        </span>
+      ) : hint ? (
+        <span id={messageId} className="type-small text-ink-muted">
+          {hint}
         </span>
       ) : null}
     </div>
