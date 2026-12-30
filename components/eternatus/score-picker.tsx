@@ -37,6 +37,11 @@ function ScorePicker<Value extends string = string>({
   disabled?: boolean
   className?: string
 }) {
+  // O Radix marca a opção quando o foco chega nela, num `setTimeout`, e só com a seta
+  // ainda apertada. Num toque muito rápido, ou com a página travada, a tecla já subiu:
+  // o foco andaria sem a escolha. `released` é esse caso, e só nele a opção é marcada aqui.
+  const arrow = React.useRef<"idle" | "pressed" | "released">("idle")
+
   return (
     <RadioGroupPrimitive.Root
       data-slot="score-picker"
@@ -45,6 +50,13 @@ function ScorePicker<Value extends string = string>({
       defaultValue={defaultValue}
       onValueChange={(next) => onChange?.(next as Value)}
       disabled={disabled}
+      onKeyDown={(event) => {
+        const modified = event.ctrlKey || event.metaKey || event.altKey || event.shiftKey
+        arrow.current = event.key.startsWith("Arrow") && !modified ? "pressed" : "idle"
+      }}
+      onKeyUp={() => {
+        if (arrow.current === "pressed") arrow.current = "released"
+      }}
       className={cn("relative grid w-full auto-cols-fr grid-flow-col gap-2", className)}
     >
       {options.map((option) => (
@@ -52,6 +64,11 @@ function ScorePicker<Value extends string = string>({
           key={option.value}
           value={option.value}
           aria-label={option.ariaLabel}
+          onFocus={(event) => {
+            const missed = arrow.current === "released"
+            arrow.current = "idle"
+            if (missed) event.currentTarget.click()
+          }}
           data-slot="score-picker-item"
           className={cn(
             "flex h-14 min-w-0 cursor-pointer items-center justify-center rounded-md border border-control-border bg-card text-ink tabular-nums transition-colors hover:bg-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800 disabled:pointer-events-none disabled:opacity-45 data-[state=checked]:border-2 data-[state=checked]:border-navy-800 data-[state=checked]:bg-info-soft data-[state=checked]:text-info-ink",

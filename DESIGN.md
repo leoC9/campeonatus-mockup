@@ -54,7 +54,7 @@ O `npm run ds:build` falha se este bloco divergir de `ds/tokens.json`. Papéis e
 - Kit: shadcn sobre Radix, em `components/ui`; identidade em `components/eternatus`.
 
 ## 8. Movimento
-Só troca de cor em hover e foco (`transition-colors`), a barra de progresso a seta que gira ao abrir um menu e a entrada da `Drawer` pela direita; tudo com `motion-reduce`.
+Só troca de cor em hover e foco (`transition-colors`), a barra de progresso, a seta que gira ao abrir um menu e a entrada da `Drawer` pela direita; tudo com `motion-reduce`.
 
 ## 9. Imagem e conteúdo
 Sem ilustração nem foto de banco. Os assets da marca são o logo, o selo (no cabeçalho e no rodapé do site, como marca d'água do hero e, apagado, na capa padrão do `EventCard`) e o brasão do padrão do site (`ds/assets/Logos`). Voz em `ds/README.md`.

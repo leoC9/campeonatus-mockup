@@ -34,6 +34,7 @@ function Drawer({
   onOpenChange?: (open: boolean) => void
   children: React.ReactNode
 }) {
+  const body = React.useRef<HTMLDivElement>(null)
   const returnFocus = useReturnFocus({ fallbackId: triggerId })
   const keepOpen = React.useRef(false)
 
@@ -49,6 +50,29 @@ function Drawer({
     return () => document.removeEventListener("pointerdown", check, true)
   }, [])
 
+  // Com o foco no topo, onde ele entra, as teclas de rolagem movem o conteúdo: uma
+  // gaveta só com texto não tem onde pôr o foco lá dentro.
+  function scrollBody(event: React.KeyboardEvent<HTMLElement>) {
+    const { target, currentTarget, key } = event
+    if (!body.current || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+    const onTop =
+      target === currentTarget ||
+      (target instanceof Element && target.closest("[data-slot=drawer-header]") !== null)
+    const { clientHeight, scrollHeight } = body.current
+    const steps: Record<string, number> = {
+      ArrowDown: 40,
+      ArrowUp: -40,
+      PageDown: clientHeight * 0.9,
+      PageUp: -clientHeight * 0.9,
+      End: scrollHeight,
+      Home: -scrollHeight,
+    }
+    const top = steps[key]
+    if (!onTop || top === undefined) return
+    event.preventDefault()
+    body.current.scrollBy({ top })
+  }
+
   return (
     <DialogPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {trigger ? <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger> : null}
@@ -63,6 +87,7 @@ function Drawer({
           onPointerDownOutside={(event) => {
             if (keepOpen.current) event.preventDefault()
           }}
+          onKeyDown={scrollBody}
           className="fixed inset-y-0 right-0 z-45 flex w-full max-w-[520px] flex-col border-l border-line bg-card text-ink shadow-panel outline-none motion-safe:data-[state=open]:animate-in data-[state=open]:duration-260 data-[state=open]:ease-out data-[state=open]:slide-in-from-right"
         >
           <div
@@ -95,6 +120,7 @@ function Drawer({
             </DialogPrimitive.Close>
           </div>
           <div
+            ref={body}
             data-slot="drawer-body"
             className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-6 pt-5 pb-6"
           >
