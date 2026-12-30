@@ -51,6 +51,7 @@ import {
 
 import { ActionMenuDemo } from "./action-menu-demo"
 import { CoverImageDemo } from "./cover-image-demo"
+import { DrawerDemo, ScorePickerDemo } from "./drawer-demo"
 import { EventsTableDemo } from "./events-table-demo"
 import { RoundTimerDemo } from "./round-timer-demo"
 import { SendErrorDemo } from "./send-error-demo"
@@ -511,6 +512,26 @@ export default async function Home() {
               confirmLabel="Encerrar rodada"
             />
           </div>
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Sobreposição"
+            title="Gaveta lateral"
+            description="Drawer para consultar ou mexer em algo sem sair da tela: o topo fica parado e o conteúdo rola. Menu e janela abrem por cima e fecham antes dela."
+          />
+          <div>
+            <DrawerDemo />
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Rodada"
+            title="Seletor de placar"
+            description="ScorePicker para o resultado da mesa em um clique. As setas trocam a escolha; sem resultado, nada fica marcado."
+          />
+          <ScorePickerDemo />
         </section>
 
         <section className="flex flex-col gap-6">

@@ -1,0 +1,21 @@
+<!-- @dsCard group="Actions" height=440 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Drawer</title></head>
+<body>
+<div id="r" style="padding:24px;min-height:392px"></div>
+<script>
+var E=window.Eternatus,h=React.createElement;
+var P=[['rafa.nog','Rafael Nogueira · 4128907'],['nanda.tcg','Fernanda Lima · 3390215'],['lipe.pkm','Felipe Araújo · 27811'],['pedro.hbk','Pedro Henrique · 5102338'],['bia.charizard','Beatriz Souza · 6023491'],['duda.ttar','Eduarda Castro · 1874420']];
+ReactDOM.createRoot(document.getElementById('r')).render(
+  h(E.Drawer,{defaultOpen:true,title:'Inscritos',description:'Drop e late reg sem sair das mesas.',
+    trigger:h(E.Button,{variant:'secondary'},'Inscritos')},
+    h(E.SearchField,{label:'Buscar inscrito',placeholder:'Buscar por nick, nome ou POPID…',value:'',onChange:function(){}}),
+    h('div',{style:{margin:'0 -24px'}},P.map(function(p,i){
+      return h('div',{key:p[0],style:{display:'flex',alignItems:'center',gap:'12px',minHeight:'56px',padding:'6px 24px',borderTop:i?'1px solid var(--line)':0}},
+        h('span',{style:{display:'flex',flexDirection:'column',flex:'1 1 auto'}},h('b',{style:{fontWeight:600}},p[0]),h('span',{style:{fontSize:'13px',color:'var(--ink-muted)'}},p[1])),
+        h(E.ActionMenu,{label:'Ações de '+p[0],items:[{label:'Editar',onSelect:function(){}},{label:'Dropar',tone:'danger',onSelect:function(){}}]}));
+    }))));
+</script>
+</body>
+</html>
