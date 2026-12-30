@@ -16,9 +16,14 @@ if (typeof window !== "undefined") {
 // O Radix só devolve o foco ao próprio Trigger. Uma janela controlada, sem
 // Trigger, deixaria o foco perdido no body: aqui ela guarda quem estava com o
 // foco ao abrir e devolve ao fechar. Se a linha de quem abriu foi excluída, o
-// foco vai para a tabela dela. O handler de quem usa vem antes e pode
-// assumir com `preventDefault`.
-function useReturnFocus({ onOpenAutoFocus, onCloseAutoFocus }: AutoFocusHandlers) {
+// foco vai para a tabela dela. Se ninguém estava com o foco (a página já carregou
+// com a janela aberta, pela URL), vai para o elemento de id `fallbackId`. O handler
+// de quem usa vem antes e pode assumir com `preventDefault`.
+function useReturnFocus({
+  onOpenAutoFocus,
+  onCloseAutoFocus,
+  fallbackId,
+}: AutoFocusHandlers & { fallbackId?: string }) {
   const opener = React.useRef<Element | null>(null)
   const table = React.useRef<HTMLTableElement | null>(null)
 
@@ -35,16 +40,19 @@ function useReturnFocus({ onOpenAutoFocus, onCloseAutoFocus }: AutoFocusHandlers
     },
     onCloseAutoFocus(event: Event) {
       onCloseAutoFocus?.(event)
+      if (event.defaultPrevented) return
       const element = opener.current
-      if (event.defaultPrevented || !(element instanceof HTMLElement)) return
-      if (element === document.body) return
-      if (element.isConnected) {
+      const fallback = fallbackId ? document.getElementById(fallbackId) : null
+      if (element instanceof HTMLElement && element !== document.body && element.isConnected) {
         event.preventDefault()
         element.focus()
       } else if (table.current?.isConnected) {
         event.preventDefault()
         table.current.tabIndex = -1
         table.current.focus()
+      } else if (fallback) {
+        event.preventDefault()
+        fallback.focus()
       }
     },
   }

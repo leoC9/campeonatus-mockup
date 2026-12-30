@@ -1,0 +1,18 @@
+<!-- @dsCard group="Forms" height=300 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>ScorePicker</title></head>
+<body>
+<div id="r" style="display:flex;flex-direction:column;gap:16px;max-width:478px;padding:24px"></div>
+<script>
+var E=window.Eternatus,h=React.createElement,A='pedro.hbk',B='bia.charizard';
+function win(a,b){return {value:a+'-'+b,label:a+'–'+b,ariaLabel:a+' a '+b+', vitória de '+(a>b?A:B)};}
+var D={value:'empate',label:'Empate',text:true};
+var bo3=[win(2,0),win(2,1),D,win(1,2),win(0,2)];
+ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
+  h(E.ScorePicker,{label:'Placar em Bo3',options:bo3,defaultValue:'2-1'}),
+  h(E.ScorePicker,{label:'Placar em Bo5',options:[win(3,0),win(3,1),win(3,2),D,win(2,3),win(1,3),win(0,3)]}),
+  h(E.ScorePicker,{label:'Placar gravado',options:bo3,defaultValue:'empate',disabled:true})));
+</script>
+</body>
+</html>
