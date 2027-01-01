@@ -55,6 +55,7 @@ import { DrawerDemo, ScorePickerDemo } from "./drawer-demo"
 import { EventsTableDemo } from "./events-table-demo"
 import { RoundTimerDemo } from "./round-timer-demo"
 import { SendErrorDemo } from "./send-error-demo"
+import { SwapBoardDemo } from "./swap-demo"
 
 type Championship = {
   id: number
@@ -532,6 +533,16 @@ export default async function Home() {
             description="ScorePicker para o resultado da mesa em um clique. As setas trocam a escolha; sem resultado, nada fica marcado."
           />
           <ScorePickerDemo />
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Rodada"
+            title="Troca por arrastar"
+            description="SwapBoard e SwapSlot para trocar duas peças de lugar. Arraste uma sobre a outra, ou use Espaço e as setas."
+          />
+          <SwapBoardDemo />
+          <SwapBoardDemo locked />
         </section>
 
         <section className="flex flex-col gap-6">

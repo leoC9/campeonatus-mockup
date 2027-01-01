@@ -1,0 +1,19 @@
+<!-- @dsCard group="Forms" height=260 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>SwapBoard</title></head>
+<body>
+<div id="r" style="max-width:520px;padding:24px"></div>
+<script>
+var E=window.Eternatus,h=React.createElement;
+var P=[['1A','mesa 1, jogador A'],['1B','mesa 1, jogador B'],['2A','mesa 2, jogador A'],['2B','mesa 2, jogador B']];
+function Demo(p){
+  var s=React.useState({'1A':'rafa.nog','1B':'nanda.tcg','2A':'lipe.pkm','2B':'pedro.hbk'}),v=s[0];
+  return h(E.SwapBoard,{locked:p.locked,onSwap:function(a,b){var n=Object.assign({},v);n[a]=v[b];n[b]=v[a];s[1](n);}},
+    h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginBottom:24}},
+      P.map(function(x){return h(E.SwapSlot,{key:x[0],id:x[0],label:v[x[0]],place:x[1]},v[x[0]]);})));
+}
+ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,h(Demo),h(Demo,{locked:true})));
+</script>
+</body>
+</html>
