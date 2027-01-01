@@ -39,21 +39,21 @@ export function SwapBoardDemo({ locked = false }: { locked?: boolean }) {
         <TableHeader>
           <TableRow>
             <TableHead className="w-20">Mesa</TableHead>
-            <TableHead className="text-right">Jogador A</TableHead>
-            <TableHead>Jogador B</TableHead>
+            <TableHead className="pr-3 text-right">Jogador A</TableHead>
+            <TableHead className="pl-3">Jogador B</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {["1", "2", "3"].map((table) => (
             <TableRow key={table}>
               <TableCell>{table}</TableCell>
-              <TableCell>{slot(`${table}A`, `mesa ${table}, jogador A`, "justify-end")}</TableCell>
-              <TableCell>{slot(`${table}B`, `mesa ${table}, jogador B`)}</TableCell>
+              <TableCell className="p-0">{slot(`${table}A`, `mesa ${table}, jogador A`, "justify-end")}</TableCell>
+              <TableCell className="p-0">{slot(`${table}B`, `mesa ${table}, jogador B`)}</TableCell>
             </TableRow>
           ))}
           <TableRow>
             <TableCell>Bye</TableCell>
-            <TableCell>{slot("bye", "bye", "justify-end")}</TableCell>
+            <TableCell className="p-0">{slot("bye", "bye", "justify-end")}</TableCell>
             <TableCell />
           </TableRow>
         </TableBody>
