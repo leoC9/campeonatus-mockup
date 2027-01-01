@@ -18,13 +18,17 @@ import {
   useSensors,
 } from "@dnd-kit/core"
 import { cn } from "cn"
+import { GripVerticalIcon } from "lucide-react"
 import { createPortal } from "react-dom"
 
 import { nextSlot, type SlotDirection } from "./swap-grid"
 
+type GripSide = "start" | "end"
+
 type SlotData = {
   label: string
   place: string
+  grip: GripSide
   className?: string
   content: React.ReactNode
   focus: () => void
@@ -66,6 +70,20 @@ const arrowCoordinates: KeyboardCoordinateGetter = (event, { active, context }) 
   const next = nextSlot(slots, String(context.over?.id ?? active), direction)
   const rect = next === null ? undefined : context.droppableRects.get(next)
   return rect ? { x: rect.left, y: rect.top } : undefined
+}
+
+// A alça e o recuo somam 24px: quem usa desconta isso da célula, e o texto não anda.
+const GRIP_PADDING: Record<GripSide, string> = { start: "pl-1 pr-3", end: "justify-end pr-1 pl-3" }
+
+function Piece({ grip, children }: { grip: GripSide; children: React.ReactNode }) {
+  const handle = <GripVerticalIcon aria-hidden className="size-4 shrink-0 text-control-border transition-colors group-hover/slot:text-ink group-focus-visible/slot:text-ink motion-reduce:transition-none" />
+  return (
+    <>
+      {grip === "start" ? handle : null}
+      <span className="flex min-w-0">{children}</span>
+      {grip === "end" ? handle : null}
+    </>
+  )
 }
 
 const slotData = (item: { data: { current?: unknown } }) => item.data.current as SlotData
@@ -139,12 +157,13 @@ function SwapBoard({
                 <div
                   data-slot="swap-overlay"
                   className={cn(
-                    "flex size-full min-w-0 cursor-grabbing items-center bg-card px-3 type-ui text-ink shadow-panel outline-1 -outline-offset-1 outline-navy-800",
+                    "flex size-full min-w-0 cursor-grabbing items-center gap-1 bg-card type-ui text-ink shadow-panel outline-1 -outline-offset-1 outline-navy-800",
+                    GRIP_PADDING[held.grip],
                     held.className,
                     "m-0"
                   )}
                 >
-                  {held.content}
+                  <Piece grip={held.grip}>{held.content}</Piece>
                 </div>
               </DragOverlay>,
               document.body
@@ -155,13 +174,14 @@ function SwapBoard({
   )
 }
 
-// Um lugar e a peça que está nele. Parado, não desenha nada: parece a célula comum da
+// Um lugar e a peça que está nele. Parado, só mostra a alça: parece a célula comum da
 // tabela e a ocupa inteira. Com a peça sobre um alvo, o lugar de origem mostra quem viria
 // para ele, porque a peça na mão cobre o alvo.
 function SwapSlot({
   id,
   label,
   place,
+  grip = "start",
   className,
   children,
 }: {
@@ -171,6 +191,8 @@ function SwapSlot({
   label: string
   /** Onde fica: "mesa 3, jogador A". Completa o nome para o leitor de tela. */
   place: string
+  /** O lado da alça de 6 pontos. `end` também alinha a peça à direita. */
+  grip?: GripSide
   className?: string
   children: React.ReactNode
 }) {
@@ -179,6 +201,7 @@ function SwapSlot({
   const data: SlotData = {
     label,
     place,
+    grip,
     className,
     content: children,
     focus: () => element.current?.focus(),
@@ -215,18 +238,21 @@ function SwapSlot({
       {...attributes}
       {...listeners}
       className={cn(
-        "flex min-h-11 min-w-0 cursor-grab touch-manipulation items-center px-3 select-none transition-colors motion-reduce:transition-none hover:bg-info-soft/45 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy-800",
-        "data-[state=dragging]:bg-info-soft/45",
+        "group/slot relative flex min-h-11 min-w-0 cursor-grab touch-manipulation items-center gap-1 select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy-800",
+        "data-[state=dragging]:bg-info-soft/45 data-[state=dragging]:outline-none",
         "data-[state=target]:bg-info-soft data-[state=target]:outline-2 data-[state=target]:-outline-offset-2 data-[state=target]:outline-navy-800",
-        "data-[state=locked]:cursor-default data-[state=locked]:opacity-45 data-[state=locked]:hover:bg-transparent",
+        "data-[state=locked]:cursor-default data-[state=locked]:opacity-45",
+        GRIP_PADDING[grip],
         className
       )}
     >
-      {isDragging && !incoming ? (
-        <span className="flex min-w-0 opacity-45">{children}</span>
-      ) : (
-        (incoming ?? children)
-      )}
+      <Piece grip={grip}>
+        {isDragging && !incoming ? (
+          <span className="flex min-w-0 opacity-45">{children}</span>
+        ) : (
+          (incoming ?? children)
+        )}
+      </Piece>
       <span className="sr-only">{`, ${place}`}</span>
     </div>
   )

@@ -24,8 +24,8 @@ const START: Record<string, string> = {
 
 export function SwapBoardDemo({ locked = false }: { locked?: boolean }) {
   const [seats, setSeats] = useState(START)
-  const slot = (id: string, place: string, className?: string) => (
-    <SwapSlot id={id} label={seats[id]!} place={place} className={className}>
+  const slot = (id: string, place: string, grip?: "end") => (
+    <SwapSlot id={id} label={seats[id]!} place={place} grip={grip}>
       <span className="truncate type-body font-medium">{seats[id]}</span>
     </SwapSlot>
   )
@@ -39,21 +39,21 @@ export function SwapBoardDemo({ locked = false }: { locked?: boolean }) {
         <TableHeader>
           <TableRow>
             <TableHead className="w-20">Mesa</TableHead>
-            <TableHead className="pr-3 text-right">Jogador A</TableHead>
-            <TableHead className="pl-3">Jogador B</TableHead>
+            <TableHead className="pr-6 text-right">Jogador A</TableHead>
+            <TableHead className="pl-6">Jogador B</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {["1", "2", "3"].map((table) => (
             <TableRow key={table}>
               <TableCell>{table}</TableCell>
-              <TableCell className="p-0">{slot(`${table}A`, `mesa ${table}, jogador A`, "justify-end")}</TableCell>
+              <TableCell className="p-0">{slot(`${table}A`, `mesa ${table}, jogador A`, "end")}</TableCell>
               <TableCell className="p-0">{slot(`${table}B`, `mesa ${table}, jogador B`)}</TableCell>
             </TableRow>
           ))}
           <TableRow>
             <TableCell>Bye</TableCell>
-            <TableCell className="p-0">{slot("bye", "bye", "justify-end")}</TableCell>
+            <TableCell className="p-0">{slot("bye", "bye", "end")}</TableCell>
             <TableCell />
           </TableRow>
         </TableBody>

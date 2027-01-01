@@ -5,7 +5,8 @@ Troca por arrastar: soltar uma peça sobre outra troca as duas de lugar.
 - O `id` é do lugar, não da peça: depois da troca, o lugar fica e o conteúdo muda. Quem guarda a ordem é a tela.
 - `SwapBoard` não desenha nada. Envolva a tabela inteira com ele, nunca só o `tbody`.
 - Soltar fora de um lugar, ou no próprio, não chama `onSwap`.
-- O `SwapSlot` ocupa a célula inteira e, parado, não desenha nada: a tabela fica igual à normal. Tire o recuo da célula (`p-0`); ele vem da peça.
+- O `SwapSlot` ocupa a célula inteira e, parado, só mostra a alça: a tabela fica igual à normal. Tire o recuo da célula (`p-0`); ele vem da peça.
+- A alça de 6 pontos fica à esquerda da peça; com `grip="end"`, à direita, e a peça alinha à direita. A peça toda arrasta, não só a alça. No hover e no foco, a alça escurece; nada pinta.
 - Quatro estados: parado, arrastando, alvo (`info-soft` com contorno `navy-800`) e travado. Sobre um alvo, o lugar de origem mostra quem viria para ele.
 - Teclado: Tab chega à peça, Espaço pega, as setas andam entre os lugares, Espaço troca e Esc desiste. O foco acompanha a peça.
 - `place` em minúsculas, como se fala: "mesa 3, jogador A". Os anúncios ao leitor de tela já saem em pt-BR.
