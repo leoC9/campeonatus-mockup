@@ -11,7 +11,7 @@ function Demo(p){
   var s=React.useState({'1A':'rafa.nog','1B':'nanda.tcg','2A':'lipe.pkm','2B':'pedro.hbk'}),v=s[0];
   return h(E.SwapBoard,{locked:p.locked,onSwap:function(a,b){var n=Object.assign({},v);n[a]=v[b];n[b]=v[a];s[1](n);}},
     h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',borderTop:'1px solid #d9d4c5',marginBottom:24}},
-      P.map(function(x){return h('div',{key:x[0],style:{borderBottom:'1px solid #d9d4c5'}},h(E.SwapSlot,{id:x[0],label:v[x[0]],place:x[1]},v[x[0]]));})));
+      P.map(function(x){return h('div',{key:x[0],style:{borderBottom:'1px solid #d9d4c5'}},h(E.SwapSlot,{id:x[0],label:v[x[0]],place:x[1]},h('span',{className:'type-body'},v[x[0]])));})));
 }
 ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,h(Demo),h(Demo,{locked:true})));
 </script>

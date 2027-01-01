@@ -9,6 +9,7 @@ import {
   DragOverlay,
   type KeyboardCoordinateGetter,
   KeyboardSensor,
+  type KeyboardSensorProps,
   MouseSensor,
   pointerWithin,
   TouchSensor,
@@ -46,6 +47,35 @@ const ARROWS: Record<string, SlotDirection | undefined> = {
 // O Tab desiste, como o Esc: sair com a peça na mão deixaria o foco longe dela.
 const KEYBOARD_CODES = { start: ["Space"], cancel: ["Escape", "Tab"], end: ["Space"] }
 
+// O sensor da lib só larga a peça com uma tecla: quem clica em outro ponto seguiria com ela na
+// mão, e o Espaço seguinte faria uma troca sem querer. Aqui, clicar ou perder o foco desiste.
+class FocusedKeyboardSensor extends KeyboardSensor {
+  constructor(props: KeyboardSensorProps) {
+    const over = new AbortController()
+    super({
+      ...props,
+      onEnd: () => {
+        over.abort()
+        props.onEnd()
+      },
+      onCancel: () => {
+        over.abort()
+        props.onCancel()
+      },
+    })
+    const piece = props.event.target as HTMLElement
+    const page = piece.ownerDocument
+    // `handleCancel` é privado só nos tipos. O evento novo poupa o clique do `preventDefault`.
+    const sensor = this as unknown as { handleCancel: (event: Event) => void }
+    const giveUp = () => sensor.handleCancel(new Event("cancel"))
+    const options = { capture: true, signal: over.signal }
+    piece.addEventListener("blur", giveUp, options)
+    page.addEventListener("pointerdown", giveUp, options)
+    // A peça pode ter saído da página sem avisar: a tecla é de quem está com o foco.
+    page.addEventListener("keydown", () => page.activeElement !== piece && giveUp(), options)
+  }
+}
+
 const INSTRUCTIONS = {
   draggable:
     "Aperte Espaço para pegar. Use as setas para escolher o lugar e Espaço para trocar. Esc desiste.",
@@ -76,7 +106,7 @@ const arrowCoordinates: KeyboardCoordinateGetter = (event, { active, context }) 
 const GRIP_PADDING: Record<GripSide, string> = { start: "pl-1 pr-3", end: "justify-end pr-1 pl-3" }
 
 function Piece({ grip, children }: { grip: GripSide; children: React.ReactNode }) {
-  const handle = <GripVerticalIcon aria-hidden className="size-4 shrink-0 text-control-border transition-colors group-hover/slot:text-ink group-focus-visible/slot:text-ink motion-reduce:transition-none" />
+  const handle = <GripVerticalIcon aria-hidden className="size-4 shrink-0 text-control-border transition-colors group-data-[state=idle]/slot:group-hover/slot:text-ink group-focus-visible/slot:text-ink motion-reduce:transition-none" />
   return (
     <>
       {grip === "start" ? handle : null}
@@ -107,7 +137,7 @@ function SwapBoard({
     useSensor(MouseSensor, { activationConstraint: { distance: 4 } }),
     // No toque, segurar pega a peça; deslizar continua rolando a página.
     useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } }),
-    useSensor(KeyboardSensor, {
+    useSensor(FocusedKeyboardSensor, {
       coordinateGetter: arrowCoordinates,
       keyboardCodes: KEYBOARD_CODES,
       scrollBehavior: "auto",
@@ -138,7 +168,7 @@ function SwapBoard({
             onDragStart: ({ active }) => `${slotData(active).label}, na mão.`,
             onDragOver: ({ active, over }) => {
               if (!over) return "Fora de um lugar."
-              if (over.id === active.id) return "No próprio lugar."
+              if (over.id === active.id) return `${slotData(active).label} na mão, no próprio lugar.`
               const { label, place } = slotData(over)
               return `Trocar com ${label}, ${place}.`
             },
