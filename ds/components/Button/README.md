@@ -3,6 +3,7 @@ Botão de ação: o principal preenchido em `navy-800`, os outros em outline ou 
 **Você fornece:** `children` (verbo no infinitivo: "Inscrever-se", "Confirmar inscrição"), `onClick`, e opcionalmente `variant`, `size`, `block`, `disabled`.
 
 - `primary` — fundo `navy-800`, texto `on-navy`; a ação principal da tela. Uma por tela. Desabilitado, fica em `neutral-soft` com borda `line` e texto `neutral-ink` (5,3:1), porque o texto pode ser o recado ("Vagas esgotadas"). As outras variantes apagam para 45%.
+  - Se o botão não pode perder o foco (o "Salvar" que fica sem nada para salvar), use `data-disabled=""` com `aria-disabled` no lugar de `disabled`: a cara é a mesma. O `data-disabled` só cuida do visual e do mouse; quem usa ignora o clique do teclado.
 - `secondary` — outline `control-border`, texto `ink` ("Cancelar", "Importar da anterior").
 - `link` — ação de linha em tabela ou cartão ("Abrir", "Standings", "Drop"). Em `size="sm"`, também o "Limpar filtros" no fim da faixa de filtros do `DataTable`.
 - `ghost` — sem borda, `ink-muted`, para botão só com ícone numa linha de tabela. Leva `aria-label` e `Tooltip`. Bloqueado com motivo: `aria-disabled` no lugar de `disabled`, para continuar no teclado.
