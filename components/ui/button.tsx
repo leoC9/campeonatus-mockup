@@ -11,8 +11,9 @@ const buttonVariants = cva(
       variant: {
         // A ação principal da tela. Uma por tela. Desabilitado, vira neutro em vez de apagar:
         // o texto pode ser o próprio recado ("Vagas esgotadas") e precisa ser lido.
+        // `data-disabled`: a mesma cara sem `disabled`, para o botão não perder o foco.
         primary:
-          "border-navy-800 bg-navy-800 text-on-navy hover:border-navy-700 hover:bg-navy-700 disabled:border-line disabled:bg-neutral-soft disabled:text-neutral-ink disabled:opacity-100",
+          "border-navy-800 bg-navy-800 text-on-navy hover:border-navy-700 hover:bg-navy-700 disabled:border-line disabled:bg-neutral-soft disabled:text-neutral-ink disabled:opacity-100 data-disabled:pointer-events-none data-disabled:border-line data-disabled:bg-neutral-soft data-disabled:text-neutral-ink",
         // "Cancelar", "Importar da anterior".
         secondary:
           "border-control-border bg-card text-ink hover:bg-neutral-soft",

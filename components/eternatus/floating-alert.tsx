@@ -9,7 +9,7 @@ import { Alert } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 
 type FloatingNotice = {
-  /** Só para a falha de envio de um formulário do site: fica até fechar ou `dismissNotice()`. */
+  /** Falha de envio de um formulário do site ou recusa na tela do campeonato: fica até fechar ou ser tirado. */
   tone?: "danger"
   /** O que aconteceu: "Evento criado". */
   title: string
@@ -26,16 +26,18 @@ const currentId = () => `floating-alert-${turn}`
 
 // Mostra o aviso no `FloatingAlert` da página. Um por vez: o novo troca o que
 // está na tela e recomeça a contagem. Pode vir antes de navegar, com o
-// `FloatingAlert` no layout.
-function notify(notice: FloatingNotice) {
+// `FloatingAlert` no layout. Devolve quem tira só este aviso, e nunca um mais novo.
+function notify(notice: FloatingNotice): () => void {
   dismissNotice()
   turn += 1
+  const id = currentId()
   toast(({ closeToast }: ToastContentProps) => <Notice notice={notice} close={closeToast} />, {
-    toastId: currentId(),
+    toastId: id,
     ariaLabel: "Aviso",
     // Sem a animação não há contagem: o erro fica. No sucesso, vale a do `ToastContainer`.
     progressClassName: notice.tone === "danger" ? "animate-none" : undefined,
   })
+  return () => toast.dismiss(id)
 }
 
 // Tira o aviso da tela, ou da fila se o `FloatingAlert` ainda não montou. A tela
@@ -45,8 +47,8 @@ function dismissNotice() {
 }
 
 // Aviso que flutua no topo. O sucesso, só no backoffice, some sozinho em 8
-// segundos e espera enquanto o mouse ou o foco está em cima. O erro, só na falha
-// de envio de um formulário do site, fica até fechar ou `dismissNotice`. Fila,
+// segundos e espera enquanto o mouse ou o foco está em cima. O erro, na falha
+// de envio de um formulário do site e nas recusas da tela do campeonato, fica até fechar ou a tela tirar. Fila,
 // tempo e atalho (Alt+T) são do react-toastify, na versão sem estilo; o visual é
 // o `Alert`. Uma vez por layout, montado sempre: é a região que o leitor de tela acompanha.
 function FloatingAlert({
